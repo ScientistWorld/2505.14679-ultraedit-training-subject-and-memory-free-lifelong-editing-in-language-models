@@ -1,15 +1,18 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- **Efficacy**: percentage of edited queries whose greedy generated answer exactly matches the target answer.
+- **Generalization**: percentage of equivalent paraphrase queries whose greedy generated answer exactly matches the same target answer.
+- **Specificity**: percentage of unrelated queries whose greedy generated answer still matches their unrelated target answer.
+- **n_edits**: number of edit records evaluated after the final editing turn.
+
+Higher is better for all metrics. Specificity is the key constraint metric: improving edited-query accuracy by broadly damaging unrelated facts should not score well.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper reports exact-match results on large factual editing benchmarks. The compact reference target in `scoring/reference.json` uses the UltraEditBench Mistral-7B-v0.3 result from Table 3 as the proposed-method target and the corresponding pre-edited Mistral-7B-v0.3 inference result from Table 5 as the vanilla baseline.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Evaluation is performed only after all editing turns are complete. The evaluator reads prediction artifacts from `outputs/*/predictions.jsonl`; it does not import the proposed method or rerun editing. Greedy decoding is used for reproducibility.

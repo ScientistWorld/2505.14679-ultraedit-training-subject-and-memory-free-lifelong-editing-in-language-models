@@ -10,5 +10,19 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/ultraedit_scaled}"
+MAX_EDITS="${MAX_EDITS:-8}"
+TURN_SIZE="${TURN_SIZE:-2}"
+ETA="${ETA:-1e-3}"
+EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.up_proj}"
+
+python -m method.ultraedit \
+  --model "$MODEL_PATH" \
+  --output-dir "$OUTPUT_DIR" \
+  --max-edits "$MAX_EDITS" \
+  --turn-size "$TURN_SIZE" \
+  --eta "$ETA" \
+  --module "$EDIT_MODULE"
+
+bash scripts/evaluate.sh

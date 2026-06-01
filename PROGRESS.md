@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented a scaled UltraEdit reproduction environment. The method code follows the paper's core computation: forward hooks capture module hidden states, backward hooks capture answer-loss gradients, concatenated features update running normalization statistics, normalized features form a norm-scaled target direction, and a closed-form ridge update is applied to editable module weights.
+
+The reusable evaluator reads saved prediction artifacts and computes efficacy, generalization, and specificity without importing `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted job will run the vanilla baseline, run UltraEdit on the scaled QA set, and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the GPU job and inspect scores. If the scaled run supports the core claim, update milestones to `core_claim`; otherwise tune the scaled hyperparameters or module choice while preserving the paper algorithm.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+Full paper settings use 6B-8B models and 20K to 2M edits, which are too large for the first smoke job. The current experiment fixes a smaller 1.5B Qwen model and a compact factual-editing dataset.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- **Model scale**: the paper reports GPT-J, Mistral-7B, LLaMA-3-8B, Qwen2.5-7B, Phi-4-14B, and Gemma-3-27B. This reproduction starts with Qwen2.5-1.5B-Instruct to fit a short single-GPU job.
+- **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This reproduction uses a tracked compact factual QA set with the same edit/paraphrase/unrelated structure.
+- **Hyperparameter scale**: the paper uses `eta = 1e-6`. The scaled run defaults to `eta = 1e-3` because the smaller model and tiny edit batch need a stronger update to produce measurable behavior.
