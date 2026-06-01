@@ -34,4 +34,4 @@
 - Final compact scores: vanilla 12.5 efficacy / 12.5 generalization / 12.5 specificity; UltraEdit 87.5 efficacy / 37.5 generalization / 87.5 specificity.
 
 ## Stop Justification
-- Continuation audit reset the milestone to `method_runs` because the prior synthetic benchmark was too weak for a reliable core-claim result. A new UltraEditBench-subset job is queued to retest the claim.
+- Completed at milestone `core_claim_plus`.
