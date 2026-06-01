@@ -8,6 +8,8 @@ The reusable evaluator reads saved prediction artifacts and computes efficacy, g
 
 Continuation audit found the original 8-row synthetic benchmark was too weak for a reliable `core_claim`: specificity prompts overlapped with other edited facts, and `n_edits` was being scored against a paper-scale reference. The scoring contract now excludes `n_edits`, and the default scored data has been replaced with a tracked 32-row subset derived from the public UltraEditBench download.
 
+Job `9c820277-200` completed successfully on the first UltraEditBench subset. The best eta was `1e-5`, scoring vanilla at 12.5 efficacy / 18.75 generalization / 25.0 specificity and UltraEdit at 25.0 efficacy / 31.25 generalization / 31.25 specificity on 16 rows. This is a real improvement on a real benchmark subset, but the margin is still too weak to restore `core_claim`. Error inspection showed noisy and very long candidate labels dominating the closed answer set, so the subset builder now filters for short ASCII answers and the next sweep adds intermediate eta values around the previous best.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.

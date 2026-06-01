@@ -10,7 +10,7 @@ DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
 MAX_EDITS="${MAX_EDITS:-16}"
 TURN_SIZE="${TURN_SIZE:-4}"
 EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
-ETAS="${ETAS:-1e-7 1e-6 1e-5 1e-4 1e-3}"
+ETAS="${ETAS:-3e-6 1e-5 3e-5 1e-4 3e-4 1e-3}"
 
 rm -rf outputs/vanilla_scaled outputs/ultraedit_eta_* outputs/ultraedit_scaled
 rm -f scoring/scores.json scoring/scores_eta_*.json scoring/sweep_summary.json

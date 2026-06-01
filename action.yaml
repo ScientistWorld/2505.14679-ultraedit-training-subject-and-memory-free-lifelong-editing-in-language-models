@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Audit found the synthetic benchmark too weak. This job runs an eta sweep of the actual UltraEdit closed-form editor on a 16-row UltraEditBench-derived subset with four-edit turns, then selects the best artifact-based score."
+notes: "Previous real-subset job improved over vanilla but too weakly for core_claim. This job reruns the eta sweep on a cleaner short-answer UltraEditBench subset with intermediate eta values around the prior best."

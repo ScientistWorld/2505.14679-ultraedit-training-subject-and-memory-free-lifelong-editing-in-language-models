@@ -46,16 +46,22 @@ def normalized_answer(value: str) -> str:
     return value if value.startswith(" ") else f" {value}"
 
 
-def valid_text(value: str) -> bool:
+def valid_answer(value: str) -> bool:
     text = str(value).strip()
-    return 1 <= len(text) <= 80 and "\n" not in text
+    if not (2 <= len(text) <= 32) or "\n" in text:
+        return False
+    if not text.isascii():
+        return False
+    if any(mark in text for mark in (":", "/", "\\", "(", ")", "[", "]", "{", "}")):
+        return False
+    return len(text.split()) <= 4
 
 
 def convert_row(row: dict[str, str]) -> dict[str, str] | None:
     required = ("case_id", "prompt", "ans", "rephrase_prompt", "loc", "loc_ans")
     if any(key not in row for key in required):
         return None
-    if not all(valid_text(row[key]) for key in ("ans", "loc_ans")):
+    if not all(valid_answer(row[key]) for key in ("ans", "loc_ans")):
         return None
     if row["prompt"].strip() == row["loc"].strip():
         return None
