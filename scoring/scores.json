@@ -9,9 +9,9 @@
           "n_edits": 8.0
         },
         "ultraedit": {
-          "efficacy": 12.5,
+          "efficacy": 0.0,
           "generalization": 0.0,
-          "specificity": 12.5,
+          "specificity": 0.0,
           "n_edits": 8.0
         }
       }

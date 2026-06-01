@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "scaled_lifelong_qa": {
+      "results": {
+        "vanilla": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "n_edits": 8.0
+        },
+        "ultraedit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "n_edits": 8.0
+        }
+      }
+    }
+  }
+}

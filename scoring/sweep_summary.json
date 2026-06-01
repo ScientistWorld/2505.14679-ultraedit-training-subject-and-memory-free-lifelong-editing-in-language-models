@@ -1,0 +1,70 @@
+{
+  "best": {
+    "tag": "1em1",
+    "score_file": "scoring/scores_eta_1em1.json",
+    "composite": 0.0,
+    "ultraedit": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "n_edits": 8.0
+    }
+  },
+  "trials": [
+    {
+      "tag": "1em1",
+      "score_file": "scoring/scores_eta_1em1.json",
+      "composite": 0.0,
+      "ultraedit": {
+        "efficacy": 0.0,
+        "generalization": 0.0,
+        "specificity": 0.0,
+        "n_edits": 8.0
+      }
+    },
+    {
+      "tag": "1em2",
+      "score_file": "scoring/scores_eta_1em2.json",
+      "composite": 0.0,
+      "ultraedit": {
+        "efficacy": 0.0,
+        "generalization": 0.0,
+        "specificity": 0.0,
+        "n_edits": 8.0
+      }
+    },
+    {
+      "tag": "1em3",
+      "score_file": "scoring/scores_eta_1em3.json",
+      "composite": 0.0,
+      "ultraedit": {
+        "efficacy": 0.0,
+        "generalization": 0.0,
+        "specificity": 0.0,
+        "n_edits": 8.0
+      }
+    },
+    {
+      "tag": "1em4",
+      "score_file": "scoring/scores_eta_1em4.json",
+      "composite": 0.0,
+      "ultraedit": {
+        "efficacy": 0.0,
+        "generalization": 0.0,
+        "specificity": 0.0,
+        "n_edits": 8.0
+      }
+    },
+    {
+      "tag": "1em5",
+      "score_file": "scoring/scores_eta_1em5.json",
+      "composite": 0.0,
+      "ultraedit": {
+        "efficacy": 0.0,
+        "generalization": 0.0,
+        "specificity": 0.0,
+        "n_edits": 8.0
+      }
+    }
+  ]
+}
