@@ -39,7 +39,8 @@ def main() -> None:
     best = None
     for path in sorted(scoring_dir.glob("scores_eta_*.json")):
         scores = load_json(path)
-        result = scores["experiments"]["scaled_lifelong_qa"]["results"].get("ultraedit", {})
+        results = scores["experiments"]["scaled_lifelong_qa"]["results"]
+        result = results.get("ultraedit", results.get("ultraedit_scaled", {}))
         tag = path.stem.removeprefix("scores_eta_")
         row = {
             "tag": tag,

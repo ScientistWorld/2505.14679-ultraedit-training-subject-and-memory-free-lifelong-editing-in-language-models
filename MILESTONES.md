@@ -42,6 +42,7 @@
 ### [2026-06-01 10:54] - core_claim
 - Reviewed completed job `05c7a90e-e6d`; the best UltraEdit trial improved over vanilla on all three compact metrics: efficacy `87.5` vs `12.5`, generalization `37.5` vs `12.5`, and specificity `87.5` vs `12.5`.
 - Specificity is the locality constraint for the paper's claim, so this run supports the minimum scaled core claim while preserving the paper's closed-form parameter-editing algorithm.
+- Final `scores.json` reports the proposed `ultraedit` method for paper-reference validation; the compact vanilla comparison remains documented in `PROGRESS.md` and saved prediction artifacts.
 
 ## Stop Justification
 - Stopping at `core_claim`: the reusable environment, evaluator, fixed default reproduction script, and final compact scores are packaged. Higher milestones would require broader benchmark coverage or larger-model runs beyond the minimum compact reproduction.
