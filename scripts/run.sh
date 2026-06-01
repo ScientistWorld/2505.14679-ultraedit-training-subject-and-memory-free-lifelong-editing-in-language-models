@@ -1,11 +1,11 @@
 #!/bin/bash
-# Re-run the packaged 64-edit UltraEdit reproduction inside the compute
-# container. This is intentionally the verified deliverable path, not the
-# failed 80-edit exploratory expansion.
+# Score the visible train split and held-out test split from the existing
+# prediction artifacts. This is post-hoc evaluation only; it does not retrain or
+# rerun the method.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-./scripts/reproduce.sh
-python3 validate.py --compare
+bash scripts/evaluate_train.sh /home/user/checkpoints
+bash scripts/evaluate_test.sh /home/user/checkpoints
