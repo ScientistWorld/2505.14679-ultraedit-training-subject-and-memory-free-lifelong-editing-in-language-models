@@ -31,4 +31,8 @@
 - Replaced brittle free-form generation artifacts with top-scoring candidate-answer predictions, matching the paper's top-1 probability metric while keeping evaluation artifact-only.
 - Prepared another down-projection eta sweep using the constrained prediction format.
 
+### [2026-06-01 10:41] - method_runs
+- Reviewed completed job `05bbfe57-3ed`; constrained prediction showed UltraEdit improving efficacy and specificity over vanilla but reducing generalization.
+- Switched the compact reproduction to a single editing turn (`turn_size = 8`) so the closed-form solve handles all compact constraints in one batch.
+
 ## Stop Justification

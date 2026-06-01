@@ -22,9 +22,11 @@ Job `5dadd3b5-2bf` swept `eta` from `1e-5` through `1e-1` using the corrected ra
 
 Job `f202d6bc-736` completed the down-projection sweep. The best trial used `eta = 1e-3` and improved over vanilla but still reached only 25.0 efficacy, 0.0 generalization, and 25.0 specificity. This is not yet a core-claim reproduction. The free-form generation artifact was too brittle for the compact color-marker task, while the paper's metric is written as a top-1 probability over candidate answers. The baseline and method scripts now write constrained answer-choice predictions by scoring candidate answer likelihoods; the evaluator still only reads saved artifacts.
 
+Job `05bbfe57-3ed` completed with constrained answer-choice predictions. Vanilla scored 12.5 efficacy, 25.0 generalization, and 12.5 specificity; the best UltraEdit trial scored 25.0 efficacy, 12.5 generalization, and 25.0 specificity. This shows real edit movement and locality improvement, but it does not yet support the full core claim because paraphrase generalization regressed. The next run applies the eight compact edits in a single turn so the closed-form batch solve can satisfy all constraints simultaneously instead of accumulating interference over four two-example turns.
+
 ## Remaining
 
-Run the down-projection eta sweep with constrained answer-choice predictions. If this supports the core claim, set the best coefficient as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
+Run the single-turn down-projection eta sweep with constrained answer-choice predictions. If this supports the core claim, set the best coefficient as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
 
 ## Issues
 

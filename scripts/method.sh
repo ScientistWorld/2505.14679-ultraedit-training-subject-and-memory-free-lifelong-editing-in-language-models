@@ -13,7 +13,7 @@ cd /home/user
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/ultraedit_scaled}"
 MAX_EDITS="${MAX_EDITS:-8}"
-TURN_SIZE="${TURN_SIZE:-2}"
+TURN_SIZE="${TURN_SIZE:-8}"
 ETA="${ETA:-1e-4}"
 EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
 

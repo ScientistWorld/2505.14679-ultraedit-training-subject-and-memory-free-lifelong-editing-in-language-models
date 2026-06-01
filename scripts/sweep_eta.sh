@@ -8,7 +8,7 @@ cd /home/user
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 DATA_PATH="${DATA_PATH:-data/scaled_qa/edits.jsonl}"
 MAX_EDITS="${MAX_EDITS:-8}"
-TURN_SIZE="${TURN_SIZE:-2}"
+TURN_SIZE="${TURN_SIZE:-8}"
 EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
 ETAS="${ETAS:-1e-6 1e-5 1e-4 1e-3 1e-2 1e-1}"
 
