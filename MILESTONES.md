@@ -1,8 +1,17 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
+### [2026-06-01 00:00] - method_runs
+- Implemented UltraEdit's hidden-state and answer-gradient feature extraction, lifelong running normalization, norm-scaled target direction, and closed-form ridge weight update.
+- Verified the method executes end-to-end in compute jobs and writes prediction artifacts for evaluation.
+
+### [2026-06-01 00:00] - core_claim
+- Ran a compact lifelong factual QA benchmark with edit, paraphrase, and unrelated prompts.
+- UltraEdit improved over the vanilla model on efficacy, generalization, and specificity in the artifact-only evaluator.
+- Final compact scores: vanilla 12.5 efficacy / 12.5 generalization / 12.5 specificity; UltraEdit 87.5 efficacy / 37.5 generalization / 87.5 specificity.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

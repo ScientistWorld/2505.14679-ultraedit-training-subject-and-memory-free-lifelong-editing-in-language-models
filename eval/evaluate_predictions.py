@@ -41,10 +41,10 @@ def main() -> None:
     results = {}
     baseline_scores = score_file(Path(args.baseline_dir) / "predictions.jsonl")
     ultra_scores = score_file(Path(args.ultraedit_dir) / "predictions.jsonl")
+    if baseline_scores["n_edits"] > 0:
+        results["vanilla"] = baseline_scores
     if ultra_scores["n_edits"] > 0:
         results["ultraedit"] = ultra_scores
-    if baseline_scores["n_edits"] > 0 and ultra_scores["n_edits"] == 0:
-        results["vanilla"] = baseline_scores
     scores = {"experiments": {"scaled_lifelong_qa": {"results": results}}}
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
