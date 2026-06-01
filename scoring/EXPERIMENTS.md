@@ -18,6 +18,6 @@ Earlier 16-edit result: the unedited model scored 31.25 efficacy, 31.25 generali
 
 A prior 32-edit expansion with a smaller turn size improved efficacy and generalization but lowered specificity below the unedited model, so it is documented as an unsuccessful expansion rather than the packaged score.
 
-The most recent paper-style gate/up module expansion selected a fixed module/eta configuration on rows 0-15 and evaluated it on held-out rows 16-31. It improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but lowered specificity from 31.25 to 18.75, so it is also an unsuccessful expansion.
+One attempted held-out expansion selected a configuration on rows 0-15 and evaluated it on rows 16-31. It improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but lowered specificity from 31.25 to 18.75, so it is also an unsuccessful expansion.
 
 The attempted 80-edit expansion over rows 0-79 was killed before scoring and is not included in `scores.json`. Future expansion should either improve memory use for the longer sequential stream or add another benchmark family before trying larger edit counts.

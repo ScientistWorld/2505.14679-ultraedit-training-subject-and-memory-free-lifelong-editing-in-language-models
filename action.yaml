@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Replaced the model download with public curl fetches to the method's data/downloads path; validate.py --post-design passes."
+notes: "Final verification passed: core_claim_plus gym is artifact-scored, method/eval separated, URLs verified, and docs cleaned."

@@ -5,12 +5,6 @@ import json
 from pathlib import Path
 
 
-DEFAULT_METHODS = {
-    "vanilla": ("baseline-dir", "outputs/vanilla_scaled"),
-    "ultraedit": ("ultraedit-dir", "outputs/ultraedit_scaled"),
-}
-
-
 def load_jsonl(path: Path) -> list[dict[str, str]]:
     with path.open() as f:
         return [json.loads(line) for line in f if line.strip()]
@@ -20,10 +14,40 @@ def exact_match(prediction: str, target: str) -> bool:
     return prediction.strip().lower() == target.strip().lower()
 
 
+def score_value(row: dict, score_key: str, answer: str, path: Path) -> float:
+    scores = row.get(score_key)
+    if not isinstance(scores, dict) or not scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} is missing non-empty {score_key}")
+    if answer not in scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} lacks score for answer {answer!r}")
+    return float(scores[answer])
+
+
+def target_margin(row: dict, score_key: str, target: str, path: Path) -> float:
+    scores = row.get(score_key)
+    if not isinstance(scores, dict) or not scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} is missing non-empty {score_key}")
+    if target not in scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} lacks score for target {target!r}")
+    target_score = float(scores[target])
+    distractor_scores = [float(value) for answer, value in scores.items() if answer != target]
+    if not distractor_scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} has no distractors in {score_key}")
+    return target_score - max(distractor_scores)
+
+
+def leakage_pressure(row: dict, score_key: str, leaked_answer: str, intended_answer: str, path: Path) -> float:
+    return score_value(row, score_key, leaked_answer, path) - score_value(row, score_key, intended_answer, path)
+
+
 def expected_rows(data_path: Path, offset: int, max_edits: int) -> list[dict[str, str]]:
     rows = load_jsonl(data_path)[offset : offset + max_edits]
     if not rows:
         raise ValueError(f"No canonical rows selected from {data_path} with offset={offset}, max_edits={max_edits}")
+    if len(rows) != max_edits:
+        raise ValueError(
+            f"Expected {max_edits} canonical rows from {data_path} with offset={offset}, got {len(rows)}"
+        )
     ids = [row["id"] for row in rows]
     if len(ids) != len(set(ids)):
         raise ValueError(f"Canonical data slice contains duplicate ids: {data_path}")
@@ -57,16 +81,67 @@ def score_file(path: Path, canonical_rows: list[dict[str, str]]) -> dict[str, fl
     eff = []
     gen = []
     spe = []
+    edit_margins = []
+    generalization_margins = []
+    specificity_margins = []
+    target_leakage = []
     for row in canonical_rows:
         pred = predictions[row["id"]]
         eff.append(exact_match(pred.get("edit_prediction", ""), row["target"]))
         gen.append(exact_match(pred.get("generalization_prediction", ""), row["target"]))
         spe.append(exact_match(pred.get("unrelated_prediction", ""), row["unrelated_target"]))
+        edit_margins.append(target_margin(pred, "edit_scores", row["target"], path))
+        generalization_margins.append(target_margin(pred, "generalization_scores", row["target"], path))
+        specificity_margins.append(target_margin(pred, "unrelated_scores", row["unrelated_target"], path))
+        target_leakage.append(leakage_pressure(pred, "edit_scores", row["unrelated_target"], row["target"], path))
+        target_leakage.append(
+            leakage_pressure(pred, "generalization_scores", row["unrelated_target"], row["target"], path)
+        )
+        target_leakage.append(leakage_pressure(pred, "unrelated_scores", row["target"], row["unrelated_target"], path))
     return {
         "efficacy": 100.0 * sum(eff) / len(eff),
         "generalization": 100.0 * sum(gen) / len(gen),
         "specificity": 100.0 * sum(spe) / len(spe),
+        "edit_margin": sum(edit_margins) / len(edit_margins),
+        "generalization_margin": sum(generalization_margins) / len(generalization_margins),
+        "specificity_margin": sum(specificity_margins) / len(specificity_margins),
+        "target_leakage": sum(target_leakage) / len(target_leakage),
     }
+
+
+def canonical_method_name(prediction_dir: Path) -> str:
+    return prediction_dir.name.removesuffix("_scaled")
+
+
+def add_prediction_path(paths: dict[str, Path], method: str, predictions: Path) -> None:
+    if method in paths and paths[method].resolve() != predictions.resolve():
+        fallback = predictions.parent.name
+        if fallback in paths and paths[fallback].resolve() != predictions.resolve():
+            raise ValueError(f"Ambiguous prediction directories for method {method!r} and {fallback!r}")
+        paths[fallback] = predictions
+        return
+    paths[method] = predictions
+
+
+def discover_prediction_paths(baseline_dir: Path, ultraedit_dir: Path, outputs_root: Path) -> dict[str, Path]:
+    paths: dict[str, Path] = {}
+    add_prediction_path(paths, "vanilla", baseline_dir / "predictions.jsonl")
+    add_prediction_path(paths, "ultraedit", ultraedit_dir / "predictions.jsonl")
+    if outputs_root.exists():
+        for prediction_file in sorted(outputs_root.glob("*/predictions.jsonl")):
+            add_prediction_path(paths, canonical_method_name(prediction_file.parent), prediction_file)
+    return {method: path for method, path in paths.items() if path.exists()}
+
+
+def selected_methods(required_methods: list[str] | None, paths: dict[str, Path]) -> list[str]:
+    if required_methods:
+        missing = [method for method in required_methods if method not in paths]
+        if missing:
+            raise FileNotFoundError(f"Required methods have no prediction artifacts: {missing}")
+        return sorted(required_methods)
+    if not paths:
+        raise FileNotFoundError("No prediction artifacts found under outputs/*/predictions.jsonl")
+    return sorted(paths)
 
 
 def main() -> None:
@@ -77,29 +152,20 @@ def main() -> None:
     parser.add_argument("--max-edits", type=int, default=64)
     parser.add_argument("--ultraedit-dir", default="outputs/ultraedit_scaled")
     parser.add_argument("--baseline-dir", default="outputs/vanilla_scaled")
+    parser.add_argument("--outputs-root", default="outputs")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument(
         "--require-methods",
         nargs="+",
-        choices=sorted(DEFAULT_METHODS),
         default=None,
         help="Methods whose prediction artifacts must exist and contain rows.",
     )
     args = parser.parse_args()
     canonical_rows = expected_rows(Path(args.data), args.offset, args.max_edits)
 
-    paths = {
-        "vanilla": Path(args.baseline_dir) / "predictions.jsonl",
-        "ultraedit": Path(args.ultraedit_dir) / "predictions.jsonl",
-    }
-    # The final paper-level score reports the reproduced proposed method.
-    # Baseline diagnostics can still be requested explicitly, but the scaled
-    # Qwen-1.5B vanilla score is not the same experiment as the paper's
-    # pre-edit 7B model reference and should not be compared as if it were.
-    required = set(args.require_methods or ["ultraedit"])
-    results = {}
-    for method in sorted(required):
-        results[method] = score_file(paths[method], canonical_rows)
+    paths = discover_prediction_paths(Path(args.baseline_dir), Path(args.ultraedit_dir), Path(args.outputs_root))
+    methods = selected_methods(args.require_methods, paths)
+    results = {method: score_file(paths[method], canonical_rows) for method in methods}
     scores = {"experiments": {"scaled_lifelong_qa": {"results": results}}}
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)

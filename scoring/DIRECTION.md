@@ -4,13 +4,13 @@
 
 This benchmark is about lifelong factual model editing for language models: applying a stream of knowledge updates while keeping the model useful on equivalent and unrelated prompts.
 
-## Core Contribution
+## Core Direction
 
-The paper's contribution is direct parameter editing from internal model signals without training a separate editor, relying on stable update computation across editing turns. Work in this gym should improve that style of parameter-space editing rather than replacing it with retrieval, prompt stuffing, or a separate memorization system.
+Work in this gym should improve parameter-space lifelong editing: the model's own weights should absorb a stream of factual updates while retaining useful behavior on paraphrased and unrelated prompts. Improvements should stay within this problem family rather than replacing editing with retrieval, prompt stuffing, or a separate memorization system.
 
 ## Approach Scope
 
-Scientist agents may change how internal signals are selected, normalized, combined, regularized, or applied to model parameters. They may change editable module selection, update scaling, numerical solvers, batching, or stability controls as long as the model itself is actually edited.
+Scientist agents may change the way edit evidence is represented, constrained, regularized, batched, or applied as parameter updates, as long as the final scored system actually edits the fixed model.
 
 ## Out of Bounds
 

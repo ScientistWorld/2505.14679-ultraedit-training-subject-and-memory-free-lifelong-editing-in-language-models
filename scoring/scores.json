@@ -5,7 +5,11 @@
         "ultraedit": {
           "efficacy": 45.3125,
           "generalization": 40.625,
-          "specificity": 15.625
+          "specificity": 15.625,
+          "edit_margin": -0.24707984924316406,
+          "generalization_margin": -0.5924568176269531,
+          "specificity_margin": -2.8683433532714844,
+          "target_leakage": -5.4145081837972
         }
       }
     }

@@ -20,3 +20,7 @@ Tests whether edited facts transfer to equivalent paraphrased prompts.
 
 - **Metric**: generalization (higher is better)
 - **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`
+
+## Supporting Candidate-Ranking Metrics
+
+The exact-match metrics above are the main targets. The evaluator also reports candidate-score margins for edited, paraphrased, and unrelated prompts, plus target leakage. These supporting metrics reward confident correct rankings and penalize updates that push unrelated answers toward the edited target.

@@ -49,4 +49,4 @@ download_file \
   https://huggingface.co/datasets/XiaojieGu/UltraEditBench/resolve/main/UltraEditBench_2M.json \
   data/downloads/UltraEditBench_2M.json
 
-python3 -m data.prepare_ultraeditbench_subset --limit 32
+python3 -m data.prepare_ultraeditbench_subset --limit 64

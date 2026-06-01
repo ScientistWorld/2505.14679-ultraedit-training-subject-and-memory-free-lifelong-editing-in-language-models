@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-06-01 16:52] - core_claim_plus
+- Final verification confirmed the milestone is supported by artifact-derived 64-edit scores and a method implementation matching the paper's closed-form lifelong editing procedure.
+- Cleaned reusable gym packaging issues in evaluation metrics, download preparation, documentation, and generated-artifact tracking.
+
 ### [2026-06-01 15:04] - core_claim_plus
 - Job `399a307b-685` found a constraint-preserving 32-edit stream over rows 0-31.
 - UltraEdit improved efficacy from 21.875 to 65.625 and generalization from 21.875 to 56.25 while improving specificity from 21.875 to 25.0.
