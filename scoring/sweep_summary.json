@@ -3,11 +3,11 @@
     "tag": "1em4",
     "eta": 0.0001,
     "score_file": "scoring/scores_eta_1em4.json",
-    "composite": 20.833333333333332,
+    "composite": 62.5,
     "ultraedit": {
-      "efficacy": 25.0,
+      "efficacy": 87.5,
       "generalization": 12.5,
-      "specificity": 25.0,
+      "specificity": 87.5,
       "n_edits": 8.0
     }
   },
@@ -16,11 +16,11 @@
       "tag": "1em1",
       "eta": 0.1,
       "score_file": "scoring/scores_eta_1em1.json",
-      "composite": 20.833333333333332,
+      "composite": 54.166666666666664,
       "ultraedit": {
-        "efficacy": 25.0,
+        "efficacy": 75.0,
         "generalization": 12.5,
-        "specificity": 25.0,
+        "specificity": 75.0,
         "n_edits": 8.0
       }
     },
@@ -28,11 +28,11 @@
       "tag": "1em2",
       "eta": 0.01,
       "score_file": "scoring/scores_eta_1em2.json",
-      "composite": 20.833333333333332,
+      "composite": 54.166666666666664,
       "ultraedit": {
-        "efficacy": 25.0,
+        "efficacy": 75.0,
         "generalization": 12.5,
-        "specificity": 25.0,
+        "specificity": 75.0,
         "n_edits": 8.0
       }
     },
@@ -40,11 +40,11 @@
       "tag": "1em3",
       "eta": 0.001,
       "score_file": "scoring/scores_eta_1em3.json",
-      "composite": 20.833333333333332,
+      "composite": 45.833333333333336,
       "ultraedit": {
-        "efficacy": 25.0,
+        "efficacy": 62.5,
         "generalization": 12.5,
-        "specificity": 25.0,
+        "specificity": 62.5,
         "n_edits": 8.0
       }
     },
@@ -52,11 +52,11 @@
       "tag": "1em4",
       "eta": 0.0001,
       "score_file": "scoring/scores_eta_1em4.json",
-      "composite": 20.833333333333332,
+      "composite": 62.5,
       "ultraedit": {
-        "efficacy": 25.0,
+        "efficacy": 87.5,
         "generalization": 12.5,
-        "specificity": 25.0,
+        "specificity": 87.5,
         "n_edits": 8.0
       }
     },
@@ -64,11 +64,11 @@
       "tag": "1em5",
       "eta": 1e-05,
       "score_file": "scoring/scores_eta_1em5.json",
-      "composite": 16.666666666666668,
+      "composite": 33.333333333333336,
       "ultraedit": {
-        "efficacy": 12.5,
+        "efficacy": 37.5,
         "generalization": 25.0,
-        "specificity": 12.5,
+        "specificity": 37.5,
         "n_edits": 8.0
       }
     },
