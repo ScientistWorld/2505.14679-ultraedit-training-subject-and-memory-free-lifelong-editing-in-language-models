@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: core_claim
-notes: "The 32-edit expansion missed the specificity constraint. This job tries a 24-edit layer/eta sweep to seek a valid core_claim_plus setting while preserving the 16-edit core claim."
+action: done
+milestone: core_claim_plus
+notes: "Reached core_claim_plus on a 24-edit UltraEditBench subset. Packaged scripts reproduce the 24-edit result; the 32-edit expansion is documented as missing the specificity constraint."

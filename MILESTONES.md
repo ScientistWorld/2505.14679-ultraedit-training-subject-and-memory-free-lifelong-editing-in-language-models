@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -21,6 +21,12 @@
 - Job `92b565d6-631` improved efficacy and generalization on 32 edits but did not preserve specificity: vanilla scored 21.875 specificity and UltraEdit scored 18.75.
 - Kept the milestone at `core_claim` rather than promoting to `core_claim_plus`.
 - Restored `scoring/scores.json` to the last successful 16-edit core-claim result and prepared a 24-edit layer/eta sweep to seek an additional valid setting.
+
+### [2026-06-01 12:24] - core_claim_plus
+- Job `5f21e102-7d2` reached the core claim on a larger 24-edit UltraEditBench subset.
+- Best trial edited `model.layers.22.mlp.down_proj` with `eta = 1e-4`.
+- Vanilla scored 25.0 efficacy / 25.0 generalization / 20.833 specificity; UltraEdit scored 54.167 / 45.833 / 20.833.
+- Updated the reusable scripts so `scripts/reproduce.sh` now targets the 24-edit result by default.
 
 ### [2026-06-01 00:00] - core_claim (superseded)
 - Ran a compact lifelong factual QA benchmark with edit, paraphrase, and unrelated prompts.

@@ -16,6 +16,8 @@ Job `468cfe25-42e` completed the editable-layer sweep and restored `core_claim` 
 
 Job `92b565d6-631` tested the successful layer on 32 edits. It improved efficacy and generalization, but it did not satisfy the locality constraint: vanilla scored 21.875 specificity while the best UltraEdit trial scored 18.75. This is not a `core_claim_plus` result. The packaged `scores.json` has therefore been restored to the last valid 16-edit core-claim result, and the next run tries a 24-edit layer/eta sweep to look for a larger setting that still preserves specificity.
 
+Job `5f21e102-7d2` reached `core_claim_plus` on 24 UltraEditBench-subset edits. The best trial again edited `model.layers.22.mlp.down_proj` with `eta = 1e-4`, scoring vanilla at 25.0 efficacy / 25.0 generalization / 20.833 specificity and UltraEdit at 54.167 efficacy / 45.833 generalization / 20.833 specificity. This adds a larger data-scale setting beyond the 16-edit core claim while preserving the locality constraint exactly.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -40,7 +42,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `core_claim` at 16 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. The next job tests a 24-edit setting across several down-projection layers and conservative eta values, aiming for `core_claim_plus` while keeping the model, data source, and artifact-only evaluator fixed.
+The current real UltraEditBench-subset run supports `core_claim_plus` at 24 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. Higher milestones would require broader coverage, such as another dataset split, a larger backbone, or more of the paper's benchmark families.
 
 ## Issues
 

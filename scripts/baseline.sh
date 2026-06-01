@@ -20,7 +20,7 @@ cd /home/user
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/vanilla_scaled}"
 DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
-MAX_EDITS="${MAX_EDITS:-16}"
+MAX_EDITS="${MAX_EDITS:-24}"
 
 python3 -m baseline.vanilla \
   --model "$MODEL_PATH" \
