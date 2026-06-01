@@ -16,9 +16,11 @@ The failure exposed two implementation issues now fixed:
 - The hook position was aligned to the last answer token, but Hugging Face causal LMs shift labels internally, so that representation predicts the next token rather than the first target token. The method now edits the position immediately before the first target token.
 - The scaled run used multi-token synthetic codes and a very small edit coefficient, which made the half-precision update vanish. The scaled QA set now uses compact one-word targets and the scaled default `eta` is 10.0.
 
+Job `7ed3586d-41a` completed with nonzero closed-form updates, so the implementation has reached `method_runs`. The reproduced scores were still weak: vanilla scored 0.0 on all three metrics, while UltraEdit scored 12.5 efficacy, 0.0 generalization, and 12.5 specificity. Inspection showed the `eta = 10.0` update was far too large and caused incoherent generations. The ridge solve has now been corrected to use raw hidden states for `H`, matching Equation 7 in the paper, and the next job runs a compact eta sweep.
+
 ## Remaining
 
-Rerun the GPU job and inspect scores. If the scaled run supports the core claim, update milestones to `core_claim`; otherwise tune the scaled hyperparameters or module choice while preserving the paper algorithm.
+Run the eta sweep and inspect the best score. If a stable coefficient supports the core claim, set it as the default and package the final result; otherwise tune module choice while preserving the paper algorithm.
 
 ## Issues
 
@@ -31,4 +33,4 @@ The first compute submission exposed a container command mismatch (`python` miss
 - **Model scale**: the paper reports GPT-J, Mistral-7B, LLaMA-3-8B, Qwen2.5-7B, Phi-4-14B, and Gemma-3-27B. This reproduction starts with Qwen2.5-1.5B-Instruct to fit a short single-GPU job.
 - **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This reproduction uses a tracked compact factual QA set with the same edit/paraphrase/unrelated structure.
 - **Target form**: the paper's benchmarks contain natural factual answers. The compact QA set uses short one-word marker assignments so the single-token scaled test can expose whether the editor changes the model's first generated answer token.
-- **Hyperparameter scale**: the paper uses `eta = 1e-6`. The scaled run defaults to `eta = 10.0` because the smaller model, tiny edit batch, and fp16 execution need a stronger update to produce measurable behavior.
+- **Hyperparameter scale**: the paper uses `eta = 1e-6`. The scaled run now sweeps conservative coefficients because `eta = 10.0` produced measurable but unstable updates on the compact 1.5B experiment.

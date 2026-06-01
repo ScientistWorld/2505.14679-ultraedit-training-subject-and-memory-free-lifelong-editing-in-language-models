@@ -127,11 +127,12 @@ class UltraEditor:
         z_hat = self.stats[name].normalize(z, self.eps)
         h_hat = z_hat[:, : hidden.shape[1]].to(device=weight.device, dtype=torch.float32)
         g_hat = z_hat[:, hidden.shape[1] :].to(device=weight.device, dtype=torch.float32)
+        h_solve = hidden.to(device=weight.device, dtype=torch.float32)
         saliency = h_hat.pow(2).sum(dim=1, keepdim=True)
         v = -self.eta * saliency * g_hat
-        eye = torch.eye(h_hat.shape[1], device=weight.device, dtype=torch.float32)
-        lhs = h_hat.T @ h_hat + eye
-        rhs = h_hat.T @ v
+        eye = torch.eye(h_solve.shape[1], device=weight.device, dtype=torch.float32)
+        lhs = h_solve.T @ h_solve + eye
+        rhs = h_solve.T @ v
         delta = torch.linalg.solve(lhs, rhs)
         delta_float = delta.T.to(device=weight.device, dtype=torch.float32)
         delta_w = delta.T.to(device=weight.device, dtype=weight.dtype)
@@ -142,7 +143,9 @@ class UltraEditor:
             "delta_abs_max": float(delta_float.abs().max().cpu()),
             "delta_nonzero": float((delta_w != 0).sum().cpu()),
             "hidden_norm": float(hidden.float().norm(dim=1).mean().cpu()),
+            "normalized_hidden_norm": float(h_hat.float().norm(dim=1).mean().cpu()),
             "grad_norm": float(grad.float().norm(dim=1).mean().cpu()),
+            "normalized_grad_norm": float(g_hat.float().norm(dim=1).mean().cpu()),
             "v_norm": float(v.float().norm(dim=1).mean().cpu()),
             "hidden_dim": float(hidden.shape[1]),
             "output_dim": float(grad.shape[1]),
