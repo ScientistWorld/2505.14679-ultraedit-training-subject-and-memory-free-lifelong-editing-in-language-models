@@ -21,6 +21,15 @@ def exact_match(prediction: str, target: str) -> bool:
     return prediction.strip().lower() == target.strip().lower()
 
 
+def score_value(row: dict, score_key: str, answer: str, path: Path) -> float:
+    scores = row.get(score_key)
+    if not isinstance(scores, dict) or not scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} is missing non-empty {score_key}")
+    if answer not in scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} lacks score for answer {answer!r}")
+    return float(scores[answer])
+
+
 def target_margin(row: dict, score_key: str, target: str, path: Path) -> float:
     scores = row.get(score_key)
     if not isinstance(scores, dict) or not scores:
@@ -32,6 +41,10 @@ def target_margin(row: dict, score_key: str, target: str, path: Path) -> float:
     if not distractor_scores:
         raise ValueError(f"Prediction row {row.get('id')!r} in {path} has no distractors in {score_key}")
     return target_score - max(distractor_scores)
+
+
+def leakage_pressure(row: dict, score_key: str, leaked_answer: str, intended_answer: str, path: Path) -> float:
+    return score_value(row, score_key, leaked_answer, path) - score_value(row, score_key, intended_answer, path)
 
 
 def selected_rows(data_path: Path, offset: int, max_edits: int) -> list[dict[str, str]]:
@@ -75,9 +88,7 @@ def score_file(path: Path, canonical_rows: list[dict[str, str]]) -> dict[str, fl
     edit_margins = []
     generalization_margins = []
     specificity_margins = []
-    edit_target_leakage = []
-    generalization_target_leakage = []
-    unrelated_target_leakage = []
+    target_leakage = []
     for row in canonical_rows:
         pred = predictions[row["id"]]
         eff.append(exact_match(pred.get("edit_prediction", ""), row["target"]))
@@ -86,11 +97,11 @@ def score_file(path: Path, canonical_rows: list[dict[str, str]]) -> dict[str, fl
         edit_margins.append(target_margin(pred, "edit_scores", row["target"], path))
         generalization_margins.append(target_margin(pred, "generalization_scores", row["target"], path))
         specificity_margins.append(target_margin(pred, "unrelated_scores", row["unrelated_target"], path))
-        edit_target_leakage.append(exact_match(pred.get("edit_prediction", ""), row["unrelated_target"]))
-        generalization_target_leakage.append(
-            exact_match(pred.get("generalization_prediction", ""), row["unrelated_target"])
+        target_leakage.append(leakage_pressure(pred, "edit_scores", row["unrelated_target"], row["target"], path))
+        target_leakage.append(
+            leakage_pressure(pred, "generalization_scores", row["unrelated_target"], row["target"], path)
         )
-        unrelated_target_leakage.append(exact_match(pred.get("unrelated_prediction", ""), row["target"]))
+        target_leakage.append(leakage_pressure(pred, "unrelated_scores", row["target"], row["unrelated_target"], path))
     return {
         "efficacy": 100.0 * sum(eff) / len(eff),
         "generalization": 100.0 * sum(gen) / len(gen),
@@ -98,9 +109,7 @@ def score_file(path: Path, canonical_rows: list[dict[str, str]]) -> dict[str, fl
         "edit_margin": sum(edit_margins) / len(edit_margins),
         "generalization_margin": sum(generalization_margins) / len(generalization_margins),
         "specificity_margin": sum(specificity_margins) / len(specificity_margins),
-        "target_leakage": 100.0
-        * sum(edit_target_leakage + generalization_target_leakage + unrelated_target_leakage)
-        / (len(edit_target_leakage) + len(generalization_target_leakage) + len(unrelated_target_leakage)),
+        "target_leakage": sum(target_leakage) / len(target_leakage),
     }
 
 
