@@ -26,4 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python -m eval.evaluate_predictions "$@"
+python3 -m eval.evaluate_predictions "$@"

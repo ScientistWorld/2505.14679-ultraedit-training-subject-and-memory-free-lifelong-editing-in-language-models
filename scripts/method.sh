@@ -17,7 +17,7 @@ TURN_SIZE="${TURN_SIZE:-2}"
 ETA="${ETA:-1e-3}"
 EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.up_proj}"
 
-python -m method.ultraedit \
+python3 -m method.ultraedit \
   --model "$MODEL_PATH" \
   --output-dir "$OUTPUT_DIR" \
   --max-edits "$MAX_EDITS" \

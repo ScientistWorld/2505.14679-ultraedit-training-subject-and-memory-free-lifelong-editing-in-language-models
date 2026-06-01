@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Run the scaled UltraEdit reproduction smoke test: vanilla baseline, closed-form lifelong edit, and artifact-based evaluation."
+notes: "Retry scaled UltraEdit reproduction after fixing scripts to use python3 in the CUDA container."

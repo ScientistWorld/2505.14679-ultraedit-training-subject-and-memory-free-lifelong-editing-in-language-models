@@ -8,15 +8,17 @@ The reusable evaluator reads saved prediction artifacts and computes efficacy, g
 
 ## Results
 
-No compute job has completed yet. The next submitted job will run the vanilla baseline, run UltraEdit on the scaled QA set, and write `scoring/scores.json`.
+Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
 
 ## Remaining
 
-Run the GPU job and inspect scores. If the scaled run supports the core claim, update milestones to `core_claim`; otherwise tune the scaled hyperparameters or module choice while preserving the paper algorithm.
+Rerun the GPU job and inspect scores. If the scaled run supports the core claim, update milestones to `core_claim`; otherwise tune the scaled hyperparameters or module choice while preserving the paper algorithm.
 
 ## Issues
 
 Full paper settings use 6B-8B models and 20K to 2M edits, which are too large for the first smoke job. The current experiment fixes a smaller 1.5B Qwen model and a compact factual-editing dataset.
+
+The first compute submission exposed a container command mismatch (`python` missing). This has been fixed by using `python3` in job-facing scripts.
 
 ## Deviations from Paper
 
