@@ -45,4 +45,4 @@
 - Final `scores.json` reports the proposed `ultraedit` method for paper-reference validation; the compact vanilla comparison remains documented in `PROGRESS.md` and saved prediction artifacts.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment, evaluator, fixed default reproduction script, and final compact scores are packaged. Higher milestones would require broader benchmark coverage or larger-model runs beyond the minimum compact reproduction.
+- Completed at milestone `core_claim`.
