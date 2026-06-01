@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Core claim restored on 16 real UltraEditBench examples. This job reruns the successful l22 down-projection family on 32 examples to test a larger subset for core_claim_plus."
+notes: "The 32-edit expansion missed the specificity constraint. This job tries a 24-edit layer/eta sweep to seek a valid core_claim_plus setting while preserving the 16-edit core claim."

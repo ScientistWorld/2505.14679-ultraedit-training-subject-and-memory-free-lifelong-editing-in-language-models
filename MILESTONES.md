@@ -17,6 +17,11 @@
 - Vanilla scored 31.25 efficacy / 31.25 generalization / 18.75 specificity; UltraEdit scored 62.5 / 56.25 / 25.0, improving the benefit metric and both transfer/locality constraints.
 - Prepared a 32-edit follow-up job to test whether the result holds at a larger subset size.
 
+### [2026-06-01 12:07] - core_claim
+- Job `92b565d6-631` improved efficacy and generalization on 32 edits but did not preserve specificity: vanilla scored 21.875 specificity and UltraEdit scored 18.75.
+- Kept the milestone at `core_claim` rather than promoting to `core_claim_plus`.
+- Restored `scoring/scores.json` to the last successful 16-edit core-claim result and prepared a 24-edit layer/eta sweep to seek an additional valid setting.
+
 ### [2026-06-01 00:00] - core_claim (superseded)
 - Ran a compact lifelong factual QA benchmark with edit, paraphrase, and unrelated prompts.
 - UltraEdit improved over the vanilla model on efficacy, generalization, and specificity in the artifact-only evaluator.
