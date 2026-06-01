@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Calibrated disjoint 16/16 split within the 64-edit scored subset; 14 train metrics and 14 test metrics across ultraedit and vanilla; primary efficacy stays paper-consistent while train/test values differ; score-based target_leakage and exact-match metrics are non-saturated; validate.py --post-design passes."
+notes: "Replaced the model download with public curl fetches to the method's data/downloads path; validate.py --post-design passes."

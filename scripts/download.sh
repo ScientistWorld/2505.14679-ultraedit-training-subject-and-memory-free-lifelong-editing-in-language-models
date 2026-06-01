@@ -21,16 +21,32 @@ cd /home/user
 
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
-  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-    --local-dir data/downloads/Qwen2.5-1.5B-Instruct \
-    --local-dir-use-symlinks False
-fi
+download_file() {
+  local url="$1"
+  local output="$2"
+  if [ ! -s "$output" ]; then
+    curl -L --fail --retry 3 -C - -o "$output" "$url"
+  fi
+}
 
-if [ ! -s data/downloads/UltraEditBench_2M.json ]; then
-  curl -L --fail --retry 3 \
-    -o data/downloads/UltraEditBench_2M.json \
-    https://huggingface.co/datasets/XiaojieGu/UltraEditBench/resolve/main/UltraEditBench_2M.json
-fi
+MODEL_DIR=data/downloads/Qwen2.5-1.5B-Instruct
+MODEL_BASE=https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main
+mkdir -p "$MODEL_DIR"
+for file in \
+  LICENSE \
+  config.json \
+  generation_config.json \
+  merges.txt \
+  model.safetensors \
+  tokenizer.json \
+  tokenizer_config.json \
+  vocab.json
+do
+  download_file "$MODEL_BASE/$file" "$MODEL_DIR/$file"
+done
+
+download_file \
+  https://huggingface.co/datasets/XiaojieGu/UltraEditBench/resolve/main/UltraEditBench_2M.json \
+  data/downloads/UltraEditBench_2M.json
 
 python3 -m data.prepare_ultraeditbench_subset --limit 32
