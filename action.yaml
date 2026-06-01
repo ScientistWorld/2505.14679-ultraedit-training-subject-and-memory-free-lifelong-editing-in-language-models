@@ -1,7 +1,6 @@
-# This iteration submits the train/test scoring job.
-# Once this file requests submit, STOP immediately.
-action: submit
+# Train/test scoring is complete.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun train/test scoring after replacing sparse exact-copy target_leakage with score-based leakage pressure."
+notes: "Even/odd 64-edit split; 14 train metrics and 14 test metrics across ultraedit and vanilla; UltraEdit benefit drops on held-out efficacy/generalization but remains above vanilla, specificity improves on test, score-based target_leakage is non-saturated; no nulls or method-set mismatches."
