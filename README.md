@@ -297,6 +297,44 @@ Evaluation is performed only after all editing turns are complete. The method an
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 20 total (18 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 15:04] - core_claim_plus
+- Job `399a307b-685` found a constraint-preserving 32-edit stream over rows 0-31.
+- UltraEdit improved efficacy from 21.875 to 65.625 and generalization from 21.875 to 56.25 while improving specificity from 21.875 to 25.0.
+
+### [2026-06-01 15:48] - core_claim_plus
+- Job `a2b0720c-922` found a constraint-preserving 64-edit stream over rows 0-63.
+- UltraEdit improved efficacy from 10.9375 to 45.3125, generalization from 7.8125 to 40.625, and specificity from 14.0625 to 15.625.
+
+### [2026-06-01 16:21] - core_claim_plus
+- Job `aceca033-11d` attempted an 80-edit expansion but was killed with exit code -9 before producing valid scores.
+- Restored the verified 64-edit artifacts from the job backup and kept `core_claim_plus` as the highest supported milestone.
+
+### [2026-06-01 14:18] - core_claim_plus
+- Job `ea5cb66d-912` found a constraint-preserving held-out rows 16-31 result.
+- UltraEdit improved efficacy and generalization from 18.75 to 56.25 while preserving specificity at 31.25.
+
+### [2026-06-01 13:42] - core_claim
+- Job `8e668372-9be` improved efficacy and generalization on held-out rows 16-31 but failed the specificity constraint.
+- Preserved the held-out diagnostic separately and restored `scoring/scores.json` to the last constraint-preserving 24-edit core result.
+
+### [2026-06-01 13:15] - core_claim
+- Continuation audit confirmed the implementation is the real UltraEdit closed-form editor and current scores are computed from prediction artifacts.
+- Tightened evaluation to score against canonical data labels by ID and downgraded the active milestone pending a held-out expansion run.
+
+### [2026-06-01 12:34] - core_claim_plus
+- Prior completed job reproduced the core claim on a 24-edit UltraEditBench subset using the implemented UltraEdit closed-form update.
+- Current turn tightened evaluator artifact checks and prepared a paper-style Qwen gate/up module sweep for 32 edits.
+
+</details>
+
 
 ---
 
