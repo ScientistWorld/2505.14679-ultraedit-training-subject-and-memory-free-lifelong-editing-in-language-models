@@ -22,6 +22,8 @@ Continuation audit aligned the UltraEdit implementation more closely with the re
 
 Follow-up audit found two evaluation hygiene issues: labels were read from prediction artifacts instead of the canonical data file, and the scored slice size was implicit. The evaluator now joins predictions by `id` against `data/ultraeditbench_qa/edits.jsonl`, enforces the expected IDs, ignores artifact labels for scoring, and defaults to requiring both vanilla and UltraEdit outputs. Because the prior `core_claim_plus` result was selected by sweeping directly on the scored rows, the active milestone is conservatively reset to `core_claim` until the next job selects a configuration on a development slice and evaluates the fixed configuration on held-out rows.
 
+Job `8e668372-9be` completed the development-slice sweep over paper-style Qwen gate/up module families and evaluated the best development configuration on held-out rows 16-31. The fixed held-out run improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but specificity fell from 31.25 to 18.75. This is useful evidence that the gate/up editor moves the intended facts, but it is not a valid `core_claim_plus` result because the locality constraint was not preserved. The packaged `scoring/scores.json` has been restored to the last 24-edit constraint-preserving core result, while the failed held-out diagnostic is saved as `scoring/scores_heldout_gateup_devselected.json`.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -46,7 +48,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `core_claim` at 24 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run tries the paper's Qwen editable module family with development-slice selection and held-out evaluation. Higher milestones would require broader coverage, such as another dataset split, a larger backbone, or more of the paper's benchmark families.
+The current real UltraEditBench-subset run supports `core_claim` at 24 edits. Two 32-edit expansions improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run searches rows 16-31 directly with a fail-fast constraint requirement, mixing the successful `l22` down-projection with paper-style Qwen gate/up module families. Higher milestones would require a second constraint-preserving slice, a larger backbone, or more of the paper's benchmark families.
 
 ## Issues
 

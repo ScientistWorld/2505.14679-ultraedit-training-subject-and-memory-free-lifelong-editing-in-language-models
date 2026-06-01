@@ -13,6 +13,7 @@ TURN_SIZE="${TURN_SIZE:-4}"
 EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
 MODULE_SPECS="${MODULE_SPECS:-l18=model.layers.18.mlp.down_proj l22=model.layers.22.mlp.down_proj l26=model.layers.26.mlp.down_proj}"
 ETAS="${ETAS:-1e-5 3e-5 1e-4}"
+REQUIRE_CONSTRAINT="${REQUIRE_CONSTRAINT:-0}"
 
 BACKUP_DIR="tmp/sweep_backup"
 rm -rf "$BACKUP_DIR"
@@ -86,6 +87,10 @@ for spec in $MODULE_SPECS; do
   done
 done
 
-python3 -m eval.select_best_sweep
+select_args=()
+if [ "$REQUIRE_CONSTRAINT" = "1" ]; then
+  select_args+=(--require-constraint)
+fi
+python3 -m eval.select_best_sweep "${select_args[@]}"
 trap - ERR
 rm -rf "$BACKUP_DIR"

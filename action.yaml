@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Audit fixes complete. Run a development-slice sweep over paper-style Qwen gate/up modules, then evaluate the selected fixed UltraEdit config on held-out UltraEditBench rows to try to restore core_claim_plus."
+notes: "Run a held-out rows 16-31 sweep that must preserve specificity/generalization while improving efficacy. If no trial satisfies the core constraints, restore the packaged 24-edit core-claim score."

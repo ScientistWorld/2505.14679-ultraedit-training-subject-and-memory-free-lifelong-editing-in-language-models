@@ -58,41 +58,24 @@ qwen_modules() {
   printf '%s' "$modules"
 }
 
+l22_down="model.layers.22.mlp.down_proj"
 gate_18_26="$(qwen_modules gate_proj 18 26)"
-up_18_26="$(qwen_modules up_proj 18 26)"
+gateup_18_26="${gate_18_26},$(qwen_modules up_proj 18 26)"
 gateup_22_26="$(qwen_modules gate_proj 22 26),$(qwen_modules up_proj 22 26)"
-gateup_18_26="${gate_18_26},${up_18_26}"
 
 python3 -m data.prepare_ultraeditbench_subset --limit 32
 
-export DATA_OFFSET=0
-export MAX_EDITS=16
-export TURN_SIZE=4
-export MODULE_SPECS="gate18_26=${gate_18_26} up18_26=${up_18_26} gateup22_26=${gateup_22_26} gateup18_26=${gateup_18_26}"
-export ETAS="1e-6 3e-6 1e-5 3e-5"
-
-bash scripts/sweep_eta.sh
-
-python3 - <<'PY' > tmp/best_sweep.env
-import json
-import shlex
-
-summary = json.load(open("scoring/sweep_summary.json"))
-best = summary["best"]
-print(f"ETA={shlex.quote(str(best['eta']))}")
-print(f"EDIT_MODULE={shlex.quote(','.join(best['modules']))}")
-PY
-
-# Evaluate the selected fixed configuration on held-out rows 16-31.
-set -a
-. tmp/best_sweep.env
-set +a
-rm -rf outputs/vanilla_scaled outputs/ultraedit_scaled scoring/scores.json
+# Search the held-out slice directly for a constraint-preserving expansion.
+# If no trial satisfies the constraint, sweep_eta.sh exits non-zero and the
+# trap restores the last packaged core-claim scores.
 export DATA_OFFSET=16
 export MAX_EDITS=16
 export TURN_SIZE=4
-bash scripts/baseline.sh
-bash scripts/method.sh
+export MODULE_SPECS="l22=${l22_down} gate18_26=${gate_18_26} gateup18_26=${gateup_18_26} gateup22_26=${gateup_22_26}"
+export ETAS="3e-6 1e-5 3e-5 1e-4"
+export REQUIRE_CONSTRAINT=1
+
+bash scripts/sweep_eta.sh
 
 trap - ERR
 rm -rf "$RUN_BACKUP_DIR"

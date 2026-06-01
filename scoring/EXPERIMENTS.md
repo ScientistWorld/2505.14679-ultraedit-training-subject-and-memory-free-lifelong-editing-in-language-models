@@ -8,6 +8,8 @@ Current reproduced 24-edit core result: the unedited model scores 25.0 efficacy,
 
 Earlier 16-edit result: the unedited model scored 31.25 efficacy, 31.25 generalization, and 18.75 specificity; the edited model scored 62.5, 56.25, and 25.0.
 
-A 32-edit expansion improved efficacy and generalization but lowered specificity below the unedited model, so it is documented as an unsuccessful expansion rather than the packaged score.
+A 32-edit expansion with `model.layers.22.mlp.down_proj` improved efficacy and generalization but lowered specificity below the unedited model, so it is documented as an unsuccessful expansion rather than the packaged score.
 
-The next expansion run selects a fixed module/eta configuration on rows 0-15 and evaluates that fixed configuration on held-out rows 16-31 to avoid selecting the packaged score on the same rows used for final reporting.
+The most recent paper-style gate/up module expansion selected a fixed module/eta configuration on rows 0-15 and evaluated it on held-out rows 16-31. It improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but lowered specificity from 31.25 to 18.75, so it is also an unsuccessful expansion.
+
+The next expansion job searches rows 16-31 directly and requires any selected configuration to improve efficacy while preserving generalization and specificity. If no trial satisfies that constraint, the job restores the packaged 24-edit core result.

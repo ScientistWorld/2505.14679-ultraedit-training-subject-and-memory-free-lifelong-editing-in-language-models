@@ -27,16 +27,20 @@ def trial_info(outputs_dir: Path, trial_tag: str) -> dict:
     return load_json(info_path)
 
 
-def trial_key(row: dict, baseline: dict[str, float] | None) -> tuple:
+def constraint_satisfied(row: dict, baseline: dict[str, float] | None) -> bool:
     result = row["ultraedit"]
-    comp = row["composite"]
     if baseline:
         keeps_generalization = result.get("generalization", 0.0) >= baseline.get("generalization", 0.0)
         keeps_specificity = result.get("specificity", 0.0) >= baseline.get("specificity", 0.0)
         improves_efficacy = result.get("efficacy", 0.0) > baseline.get("efficacy", 0.0)
-        constraint_ok = keeps_generalization and keeps_specificity and improves_efficacy
-    else:
-        constraint_ok = False
+        return keeps_generalization and keeps_specificity and improves_efficacy
+    return False
+
+
+def trial_key(row: dict, baseline: dict[str, float] | None) -> tuple:
+    result = row["ultraedit"]
+    comp = row["composite"]
+    constraint_ok = constraint_satisfied(row, baseline)
     return (
         1 if constraint_ok else 0,
         float(result.get("efficacy", 0.0)),
@@ -53,6 +57,11 @@ def main() -> None:
     parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--summary", default="scoring/sweep_summary.json")
+    parser.add_argument(
+        "--require-constraint",
+        action="store_true",
+        help="Exit non-zero unless the selected trial improves efficacy while preserving generalization and specificity.",
+    )
     args = parser.parse_args()
 
     scoring_dir = Path(args.scoring_dir)
@@ -78,12 +87,18 @@ def main() -> None:
             "baseline": baseline,
             "ultraedit": result,
         }
+        row["constraint_ok"] = constraint_satisfied(row, baseline)
         rows.append(row)
         if best is None or trial_key(row, baseline) > trial_key(best, best.get("baseline")):
             best = row
 
     if best is None:
         raise SystemExit("No scoring/scores_trial_*.json or scoring/scores_eta_*.json files found")
+    if args.require_constraint and not best.get("constraint_ok", False):
+        summary = {"best": best, "trials": rows}
+        Path(args.summary).write_text(json.dumps(summary, indent=2) + "\n")
+        print(json.dumps(summary, indent=2))
+        raise SystemExit("No sweep trial preserved generalization and specificity while improving efficacy")
 
     best_scores = load_json(Path(best["score_file"]))
     out = Path(args.output)
