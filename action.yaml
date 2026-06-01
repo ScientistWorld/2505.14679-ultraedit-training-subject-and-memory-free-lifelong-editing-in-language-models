@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry scaled UltraEdit reproduction after fixing scripts to use python3 in the CUDA container."
+notes: "Retry scaled UltraEdit after fixing causal target alignment, nonzero update strength, and stale output cleanup."

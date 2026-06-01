@@ -18,5 +18,7 @@ set -e
 
 cd /home/user
 
+rm -rf outputs/vanilla_scaled outputs/ultraedit_scaled scoring/scores.json
+
 bash scripts/baseline.sh
 bash scripts/method.sh

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -76,7 +75,12 @@ class UltraEditor:
         if len(answer_positions) == 0:
             raise ValueError(f"Target produced no tokens: {target!r}")
         batch = {"input_ids": full_ids.to(device), "labels": labels.to(device)}
-        return batch, int(answer_positions[-1].item())
+        # Hugging Face causal LMs shift labels internally: the representation at
+        # position t predicts token t+1.  The edit should therefore use the
+        # position immediately before the first answer token, not the answer
+        # token position itself.
+        predict_pos = max(int(answer_positions[0].item()) - 1, 0)
+        return batch, predict_pos
 
     def _collect_one(self, prompt: str, target: str) -> dict[str, tuple[Tensor, Tensor]]:
         device = next(self.model.parameters()).device
@@ -129,10 +133,17 @@ class UltraEditor:
         lhs = h_hat.T @ h_hat + eye
         rhs = h_hat.T @ v
         delta = torch.linalg.solve(lhs, rhs)
+        delta_float = delta.T.to(device=weight.device, dtype=torch.float32)
         delta_w = delta.T.to(device=weight.device, dtype=weight.dtype)
         weight.add_(delta_w)
         return {
             "delta_norm": float(delta_w.float().norm().cpu()),
+            "delta_float_norm": float(delta_float.norm().cpu()),
+            "delta_abs_max": float(delta_float.abs().max().cpu()),
+            "delta_nonzero": float((delta_w != 0).sum().cpu()),
+            "hidden_norm": float(hidden.float().norm(dim=1).mean().cpu()),
+            "grad_norm": float(grad.float().norm(dim=1).mean().cpu()),
+            "v_norm": float(v.float().norm(dim=1).mean().cpu()),
             "hidden_dim": float(hidden.shape[1]),
             "output_dim": float(grad.shape[1]),
         }
