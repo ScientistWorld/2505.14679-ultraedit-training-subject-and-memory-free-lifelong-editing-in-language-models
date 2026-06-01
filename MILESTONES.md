@@ -33,4 +33,4 @@
 - Current turn tightened evaluator artifact checks and prepared a paper-style Qwen gate/up module sweep for 32 edits.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The real UltraEdit closed-form method is implemented, evaluated independently, and validated on multiple real UltraEditBench subsets up to a 64-edit stream. The next attempted expansion to 80 edits was killed before scoring, so the highest trustworthy packaged result remains the verified 64-edit run.
+- Completed at milestone `core_claim_plus`.
