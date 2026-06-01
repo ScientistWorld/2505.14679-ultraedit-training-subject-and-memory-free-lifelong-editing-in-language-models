@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic interleaved 32/32 train/test split over the 64-row UltraEditBench QA evaluation pool; 3 metrics per slice (efficacy, generalization, specificity); scripts written, scores produced later."
+notes: ""
