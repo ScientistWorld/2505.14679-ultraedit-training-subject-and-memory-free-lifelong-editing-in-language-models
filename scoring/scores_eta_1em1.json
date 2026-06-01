@@ -10,7 +10,7 @@
         },
         "ultraedit": {
           "efficacy": 0.0,
-          "generalization": 0.0,
+          "generalization": 12.5,
           "specificity": 0.0,
           "n_edits": 8.0
         }

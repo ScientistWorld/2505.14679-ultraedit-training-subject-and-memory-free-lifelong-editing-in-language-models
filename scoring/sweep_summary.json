@@ -1,51 +1,56 @@
 {
   "best": {
-    "tag": "1em1",
-    "score_file": "scoring/scores_eta_1em1.json",
-    "composite": 0.0,
+    "tag": "1em3",
+    "eta": 0.001,
+    "score_file": "scoring/scores_eta_1em3.json",
+    "composite": 16.666666666666668,
     "ultraedit": {
-      "efficacy": 0.0,
+      "efficacy": 25.0,
       "generalization": 0.0,
-      "specificity": 0.0,
+      "specificity": 25.0,
       "n_edits": 8.0
     }
   },
   "trials": [
     {
       "tag": "1em1",
+      "eta": 0.1,
       "score_file": "scoring/scores_eta_1em1.json",
-      "composite": 0.0,
+      "composite": 4.166666666666667,
       "ultraedit": {
         "efficacy": 0.0,
-        "generalization": 0.0,
+        "generalization": 12.5,
         "specificity": 0.0,
         "n_edits": 8.0
       }
     },
     {
       "tag": "1em2",
+      "eta": 0.01,
       "score_file": "scoring/scores_eta_1em2.json",
-      "composite": 0.0,
+      "composite": 4.166666666666667,
       "ultraedit": {
         "efficacy": 0.0,
-        "generalization": 0.0,
+        "generalization": 12.5,
         "specificity": 0.0,
         "n_edits": 8.0
       }
     },
     {
       "tag": "1em3",
+      "eta": 0.001,
       "score_file": "scoring/scores_eta_1em3.json",
-      "composite": 0.0,
+      "composite": 16.666666666666668,
       "ultraedit": {
-        "efficacy": 0.0,
+        "efficacy": 25.0,
         "generalization": 0.0,
-        "specificity": 0.0,
+        "specificity": 25.0,
         "n_edits": 8.0
       }
     },
     {
       "tag": "1em4",
+      "eta": 0.0001,
       "score_file": "scoring/scores_eta_1em4.json",
       "composite": 0.0,
       "ultraedit": {
@@ -57,7 +62,20 @@
     },
     {
       "tag": "1em5",
+      "eta": 1e-05,
       "score_file": "scoring/scores_eta_1em5.json",
+      "composite": 0.0,
+      "ultraedit": {
+        "efficacy": 0.0,
+        "generalization": 0.0,
+        "specificity": 0.0,
+        "n_edits": 8.0
+      }
+    },
+    {
+      "tag": "1em6",
+      "eta": 1e-06,
+      "score_file": "scoring/scores_eta_1em6.json",
       "composite": 0.0,
       "ultraedit": {
         "efficacy": 0.0,
