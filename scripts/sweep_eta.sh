@@ -13,6 +13,36 @@ EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
 MODULE_SPECS="${MODULE_SPECS:-l18=model.layers.18.mlp.down_proj l22=model.layers.22.mlp.down_proj l26=model.layers.26.mlp.down_proj}"
 ETAS="${ETAS:-1e-5 3e-5 1e-4}"
 
+BACKUP_DIR="tmp/sweep_backup"
+rm -rf "$BACKUP_DIR"
+mkdir -p "$BACKUP_DIR"
+[ ! -f scoring/scores.json ] || cp scoring/scores.json "$BACKUP_DIR/scores.json"
+[ ! -f scoring/sweep_summary.json ] || cp scoring/sweep_summary.json "$BACKUP_DIR/sweep_summary.json"
+[ ! -d outputs/vanilla_scaled ] || cp -a outputs/vanilla_scaled "$BACKUP_DIR/vanilla_scaled"
+[ ! -d outputs/ultraedit_scaled ] || cp -a outputs/ultraedit_scaled "$BACKUP_DIR/ultraedit_scaled"
+
+restore_previous_scores() {
+  if [ -f "$BACKUP_DIR/scores.json" ]; then
+    mkdir -p scoring
+    cp "$BACKUP_DIR/scores.json" scoring/scores.json
+  fi
+  if [ -f "$BACKUP_DIR/sweep_summary.json" ]; then
+    mkdir -p scoring
+    cp "$BACKUP_DIR/sweep_summary.json" scoring/sweep_summary.json
+  fi
+  if [ -d "$BACKUP_DIR/vanilla_scaled" ]; then
+    rm -rf outputs/vanilla_scaled
+    mkdir -p outputs
+    cp -a "$BACKUP_DIR/vanilla_scaled" outputs/vanilla_scaled
+  fi
+  if [ -d "$BACKUP_DIR/ultraedit_scaled" ]; then
+    rm -rf outputs/ultraedit_scaled
+    mkdir -p outputs
+    cp -a "$BACKUP_DIR/ultraedit_scaled" outputs/ultraedit_scaled
+  fi
+}
+trap restore_previous_scores ERR
+
 rm -rf outputs/vanilla_scaled outputs/ultraedit_eta_* outputs/ultraedit_scaled
 rm -rf outputs/ultraedit_trial_*
 rm -f scoring/scores.json scoring/scores_eta_*.json scoring/scores_trial_*.json scoring/sweep_summary.json
@@ -45,8 +75,11 @@ for spec in $MODULE_SPECS; do
     python3 -m eval.evaluate_predictions \
       --baseline-dir outputs/vanilla_scaled \
       --ultraedit-dir "$output_dir" \
-      --output "scoring/scores_trial_${module_tag}_${eta_tag}.json"
+      --output "scoring/scores_trial_${module_tag}_${eta_tag}.json" \
+      --require-methods vanilla ultraedit
   done
 done
 
 python3 -m eval.select_best_sweep
+trap - ERR
+rm -rf "$BACKUP_DIR"

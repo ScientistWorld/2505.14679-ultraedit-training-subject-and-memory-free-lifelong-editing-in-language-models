@@ -27,4 +27,8 @@ python3 -m method.ultraedit \
   --eta "$ETA" \
   --module "$EDIT_MODULE"
 
-bash scripts/evaluate.sh
+if [ -s outputs/vanilla_scaled/predictions.jsonl ]; then
+  bash scripts/evaluate.sh --require-methods vanilla ultraedit
+else
+  bash scripts/evaluate.sh --require-methods ultraedit
+fi

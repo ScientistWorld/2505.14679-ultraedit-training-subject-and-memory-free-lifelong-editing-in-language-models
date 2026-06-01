@@ -66,7 +66,14 @@ class UltraEditor:
             available = [name for name in modules if any(key in name for key in ("mlp", "fc", "proj"))]
             raise ValueError(f"Missing editable modules {missing}. Candidate modules include: {available[:30]}")
         self.modules = {name: modules[name] for name in module_names}
-        self.stats: dict[str, RunningStats] = {name: RunningStats() for name in module_names}
+        self.module_shapes = {
+            name: (module.weight.shape[1], module.weight.shape[0])
+            for name, module in self.modules.items()
+            if hasattr(module, "weight")
+        }
+        self.stats: dict[tuple[int, int], RunningStats] = {
+            shape: RunningStats() for shape in set(self.module_shapes.values())
+        }
 
     def _example_tensors(self, prompt: str, target: str, device: torch.device) -> tuple[dict[str, Tensor], int]:
         prompt_ids = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=True).input_ids
@@ -125,8 +132,9 @@ class UltraEditor:
             raise TypeError(f"Editable module {name} has no weight")
         weight = module.weight
         z = torch.cat([hidden, grad], dim=1)
-        self.stats[name].update(z)
-        z_hat = self.stats[name].normalize(z, self.eps)
+        stats = self.stats[self.module_shapes[name]]
+        stats.update(z)
+        z_hat = stats.normalize(z, self.eps)
         h_hat = z_hat[:, : hidden.shape[1]].to(device=weight.device, dtype=torch.float32)
         g_hat = z_hat[:, hidden.shape[1] :].to(device=weight.device, dtype=torch.float32)
         h_solve = hidden.to(device=weight.device, dtype=torch.float32)

@@ -28,4 +28,4 @@ python3 -m baseline.vanilla \
   --output-dir "$OUTPUT_DIR" \
   --max-edits "$MAX_EDITS"
 
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh --require-methods vanilla

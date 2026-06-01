@@ -18,6 +18,8 @@ Job `92b565d6-631` tested the successful layer on 32 edits. It improved efficacy
 
 Job `5f21e102-7d2` reached `core_claim_plus` on 24 UltraEditBench-subset edits. The best trial again edited `model.layers.22.mlp.down_proj` with `eta = 1e-4`, scoring vanilla at 25.0 efficacy / 25.0 generalization / 20.833 specificity and UltraEdit at 54.167 efficacy / 45.833 generalization / 20.833 specificity. This adds a larger data-scale setting beyond the 16-edit core claim while preserving the locality constraint exactly.
 
+Continuation audit aligned the UltraEdit implementation more closely with the released code by sharing lifelong normalization statistics across editable modules with the same weight shape. The evaluator now fails fast when required prediction artifacts are missing or empty, so failed method runs cannot silently overwrite a valid `scores.json` with incomplete results. The next job tests 32 edits with paper-style Qwen gate/up projection module sets and conservative edit coefficients; the sweep script backs up and restores the current valid scores if a trial fails.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -42,7 +44,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `core_claim_plus` at 24 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. Higher milestones would require broader coverage, such as another dataset split, a larger backbone, or more of the paper's benchmark families.
+The current real UltraEditBench-subset run supports `core_claim_plus` at 24 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run tries the paper's Qwen editable module family on 32 edits. Higher milestones would require broader coverage, such as another dataset split, a larger backbone, or more of the paper's benchmark families.
 
 ## Issues
 
@@ -53,7 +55,7 @@ The first compute submission exposed a container command mismatch (`python` miss
 ## Deviations from Paper
 
 - **Model scale**: the paper reports GPT-J, Mistral-7B, LLaMA-3-8B, Qwen2.5-7B, Phi-4-14B, and Gemma-3-27B. This reproduction starts with Qwen2.5-1.5B-Instruct to fit a short single-GPU job.
-- **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This continuation now scores a 32-row subset streamed from the public UltraEditBench release and runs the first 16 edits for short jobs.
+- **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This continuation now scores a 32-row subset streamed from the public UltraEditBench release and currently has a valid 24-edit result.
 - **Target form**: the subset builder keeps short, clean natural answers so closed-set candidate likelihood scoring remains stable on the scaled model without replacing the editing algorithm.
 - **Paraphrase difficulty**: generalization prompts come from the UltraEditBench `rephrase` field rather than handcrafted paraphrases.
-- **Hyperparameter scale**: the paper uses `eta = 1e-6`. The scaled run now sweeps conservative coefficients because `eta = 10.0` produced measurable but unstable updates on the compact 1.5B experiment.
+- **Hyperparameter scale**: the paper uses `eta = 1e-6` in its Qwen2.5-7B editor config. The scaled run sweeps conservative coefficients around that value because the smaller 1.5B model and reduced edit batches do not necessarily share the same update scale.
