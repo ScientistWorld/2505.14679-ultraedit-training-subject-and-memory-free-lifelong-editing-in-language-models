@@ -18,4 +18,4 @@ A prior 32-edit expansion with a smaller turn size improved efficacy and general
 
 The most recent paper-style gate/up module expansion selected a fixed module/eta configuration on rows 0-15 and evaluated it on held-out rows 16-31. It improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but lowered specificity from 31.25 to 18.75, so it is also an unsuccessful expansion.
 
-The next expansion job tries to score one 80-edit lifelong stream over rows 0-79 and requires it to improve efficacy while preserving generalization and specificity. If it does not satisfy that constraint, the job restores the packaged 64-edit core-claim-plus result.
+The attempted 80-edit expansion over rows 0-79 was killed before scoring and is not included in `scores.json`. Future expansion should either improve memory use for the longer sequential stream or add another benchmark family before trying larger edit counts.

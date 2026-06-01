@@ -30,6 +30,8 @@ Job `399a307b-685` extended the packaged result to a single 32-edit lifelong str
 
 Job `a2b0720c-922` pushed the same configuration to a 64-edit stream. Vanilla scored 10.9375 efficacy / 7.8125 generalization / 14.0625 specificity, while UltraEdit scored 45.3125 / 40.625 / 15.625. The absolute scores dropped with the larger candidate set and longer edit stream, but the paper's key claim is still supported: efficacy and rephrase generalization improve sharply while specificity is not sacrificed.
 
+Job `aceca033-11d` attempted to extend the same configuration to 80 edits, but the process was killed with exit code -9 before it produced a method artifact or score file. Because signal kills can bypass shell cleanup, the verified 64-edit data, prediction artifacts, and scores were restored from the job backup. The failed 80-edit attempt is not counted as progress toward a higher milestone.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -54,13 +56,15 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `core_claim_plus`: it has constraint-preserving results on the original 24-edit slice, a separate held-out 16-edit slice, one 32-edit lifelong stream, and now a 64-edit stream. The next submitted run tests an 80-edit stream, with rollback protection to keep the current valid 64-edit score if the larger stream fails. Higher milestones would require more benchmark families, stronger paper-style module coverage, or a larger backbone.
+The current real UltraEditBench-subset run supports `core_claim_plus`: it has constraint-preserving results on the original 24-edit slice, a separate held-out 16-edit slice, one 32-edit lifelong stream, and now a 64-edit stream. Higher milestones would require more benchmark families, stronger paper-style module coverage, a larger backbone, or a more memory-efficient expansion protocol.
 
 ## Issues
 
 Full paper settings use 6B-8B models and 20K to 2M edits, which are too large for the first smoke job. The current experiment fixes a smaller 1.5B Qwen model and a compact factual-editing dataset.
 
 The first compute submission exposed a container command mismatch (`python` missing). This has been fixed by using `python3` in job-facing scripts.
+
+The 80-edit expansion job was killed before scoring, likely due to resource pressure in the longer sequential edit stream. The packaged deliverable therefore keeps the last verified 64-edit stream rather than reporting partial or missing outputs.
 
 ## Deviations from Paper
 

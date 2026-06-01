@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Packaged 64-edit stream reaches core_claim_plus. Run a single 80-edit stream with the best l22 down-projection configuration; restore current scores if the larger stream fails the constraints."
+notes: "Reached core_claim_plus on real UltraEditBench subsets. The 80-edit expansion job was killed before producing scores, so the packaged artifact is restored to the verified 64-edit stream."

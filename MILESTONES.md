@@ -12,6 +12,10 @@
 - Job `a2b0720c-922` found a constraint-preserving 64-edit stream over rows 0-63.
 - UltraEdit improved efficacy from 10.9375 to 45.3125, generalization from 7.8125 to 40.625, and specificity from 14.0625 to 15.625.
 
+### [2026-06-01 16:21] - core_claim_plus
+- Job `aceca033-11d` attempted an 80-edit expansion but was killed with exit code -9 before producing valid scores.
+- Restored the verified 64-edit artifacts from the job backup and kept `core_claim_plus` as the highest supported milestone.
+
 ### [2026-06-01 14:18] - core_claim_plus
 - Job `ea5cb66d-912` found a constraint-preserving held-out rows 16-31 result.
 - UltraEdit improved efficacy and generalization from 18.75 to 56.25 while preserving specificity at 31.25.
@@ -29,4 +33,4 @@
 - Current turn tightened evaluator artifact checks and prepared a paper-style Qwen gate/up module sweep for 32 edits.
 
 ## Stop Justification
-- Not stopping. Current packaged artifacts satisfy `core_claim_plus`; the next job attempts a single 80-edit stream while preserving the same constraints.
+- Stopping at `core_claim_plus`. The real UltraEdit closed-form method is implemented, evaluated independently, and validated on multiple real UltraEditBench subsets up to a 64-edit stream. The next attempted expansion to 80 edits was killed before scoring, so the highest trustworthy packaged result remains the verified 64-edit run.
