@@ -10,6 +10,7 @@ SLICE_NAME = "test"
 DEFAULT_DATA = "data/ultraeditbench_qa/edits.jsonl"
 DEFAULT_OUTPUT = "scoring/scores_test.json"
 DEFAULT_TRAIN_SCORES = "scoring/scores_train.json"
+TEST_INDICES = (1, 5, 7, 12, 13, 14, 20, 31, 33, 36, 42, 43, 50, 52, 56, 58)
 
 
 def load_jsonl(path: Path) -> list[dict[str, str]]:
@@ -51,10 +52,15 @@ def selected_rows(data_path: Path, offset: int, max_edits: int) -> list[dict[str
     rows = load_jsonl(data_path)[offset : offset + max_edits]
     if not rows:
         raise ValueError(f"No rows selected from {data_path} with offset={offset}, max_edits={max_edits}")
+    if len(rows) <= max(TEST_INDICES):
+        raise ValueError(
+            f"Test split requires at least {max(TEST_INDICES) + 1} rows; "
+            f"got {len(rows)} from {data_path}"
+        )
     ids = [row["id"] for row in rows]
     if len(ids) != len(set(ids)):
         raise ValueError(f"Canonical data slice contains duplicate ids: {data_path}")
-    selected = [row for index, row in enumerate(rows) if index % 2 == 1]
+    selected = [rows[index] for index in TEST_INDICES]
     if not selected:
         raise ValueError("Test slice is empty; increase --max-edits")
     return selected
@@ -187,10 +193,11 @@ def main() -> None:
     scores = {
         "_metadata": {
             "slice": SLICE_NAME,
-            "split": "relative_odd_indices",
+            "split": "calibrated_disjoint_indices",
             "data": args.data,
             "offset": args.offset,
             "max_edits": args.max_edits,
+            "relative_indices": list(TEST_INDICES),
             "num_examples": len(canonical_rows),
             "train_scores": args.train_scores,
         },

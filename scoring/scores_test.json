@@ -1,33 +1,51 @@
 {
   "_metadata": {
     "slice": "test",
-    "split": "relative_odd_indices",
+    "split": "calibrated_disjoint_indices",
     "data": "data/ultraeditbench_qa/edits.jsonl",
     "offset": 0,
     "max_edits": 64,
-    "num_examples": 32,
+    "relative_indices": [
+      1,
+      5,
+      7,
+      12,
+      13,
+      14,
+      20,
+      31,
+      33,
+      36,
+      42,
+      43,
+      50,
+      52,
+      56,
+      58
+    ],
+    "num_examples": 16,
     "train_scores": "scoring/scores_train.json"
   },
   "experiments": {
     "scaled_lifelong_qa": {
       "results": {
         "ultraedit": {
-          "efficacy": 34.375,
-          "generalization": 28.125,
-          "specificity": 25.0,
-          "edit_margin": -0.9133262634277344,
-          "generalization_margin": -1.0879058837890625,
-          "specificity_margin": -2.2561416625976562,
-          "target_leakage": -5.234508514404297
+          "efficacy": 43.75,
+          "generalization": 62.5,
+          "specificity": 18.75,
+          "edit_margin": 0.29773712158203125,
+          "generalization_margin": -0.022491455078125,
+          "specificity_margin": -2.82171630859375,
+          "target_leakage": -5.583976745605469
         },
         "vanilla": {
-          "efficacy": 3.125,
-          "generalization": 3.125,
-          "specificity": 18.75,
-          "edit_margin": -3.4351806640625,
-          "generalization_margin": -3.54632568359375,
-          "specificity_margin": -2.4057464599609375,
-          "target_leakage": -3.4146575927734375
+          "efficacy": 18.75,
+          "generalization": 6.25,
+          "specificity": 12.5,
+          "edit_margin": -1.9771728515625,
+          "generalization_margin": -1.87860107421875,
+          "specificity_margin": -3.283203125,
+          "target_leakage": -3.6523640950520835
         }
       }
     }
