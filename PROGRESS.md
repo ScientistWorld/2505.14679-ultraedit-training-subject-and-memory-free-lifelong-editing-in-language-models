@@ -20,9 +20,11 @@ Job `7ed3586d-41a` completed with nonzero closed-form updates, so the implementa
 
 Job `5dadd3b5-2bf` swept `eta` from `1e-5` through `1e-1` using the corrected raw-hidden solve on `up_proj`. Every trial scored 0.0. Low coefficients left behavior close to vanilla, while larger coefficients produced repetitive artifacts. The implementation now uses the equivalent low-rank ridge identity so `down_proj` modules can be edited efficiently; this matches the paper's closed-form solution while avoiding an intractable high-dimensional solve. The scaled prompts were also tightened to request one-word answers.
 
+Job `f202d6bc-736` completed the down-projection sweep. The best trial used `eta = 1e-3` and improved over vanilla but still reached only 25.0 efficacy, 0.0 generalization, and 25.0 specificity. This is not yet a core-claim reproduction. The free-form generation artifact was too brittle for the compact color-marker task, while the paper's metric is written as a top-1 probability over candidate answers. The baseline and method scripts now write constrained answer-choice predictions by scoring candidate answer likelihoods; the evaluator still only reads saved artifacts.
+
 ## Remaining
 
-Run the down-projection eta sweep and inspect the best score. If a stable coefficient supports the core claim, set it as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
+Run the down-projection eta sweep with constrained answer-choice predictions. If this supports the core claim, set the best coefficient as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
 
 ## Issues
 

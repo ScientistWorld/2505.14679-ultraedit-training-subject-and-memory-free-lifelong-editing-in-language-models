@@ -10,6 +10,8 @@ import torch
 from torch import Tensor
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from data.prediction import evaluate_rows, load_jsonl
+
 
 @dataclass
 class RunningStats:
@@ -168,38 +170,6 @@ class UltraEditor:
         return update_info
 
 
-def load_jsonl(path: Path) -> list[dict[str, str]]:
-    with path.open() as f:
-        return [json.loads(line) for line in f if line.strip()]
-
-
-def exact_next_token(model, tokenizer, prompt: str, target: str, max_new_tokens: int) -> str:
-    device = next(model.parameters()).device
-    inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=True).to(device)
-    with torch.no_grad():
-        generated = model.generate(
-            **inputs,
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            pad_token_id=tokenizer.eos_token_id,
-        )
-    new_ids = generated[0, inputs.input_ids.shape[1] :]
-    return tokenizer.decode(new_ids, skip_special_tokens=True)
-
-
-def evaluate_rows(model, tokenizer, rows: list[dict[str, str]], max_new_tokens: int) -> list[dict[str, Any]]:
-    model.eval()
-    outputs = []
-    for row in rows:
-        item = {"id": row["id"], "target": row["target"], "unrelated_target": row["unrelated_target"]}
-        for field in ("edit_prompt", "generalization_prompt", "unrelated_prompt"):
-            target = row["unrelated_target"] if field == "unrelated_prompt" else row["target"]
-            pred = exact_next_token(model, tokenizer, row[field], target, max_new_tokens)
-            item[field.replace("_prompt", "_prediction")] = pred
-        outputs.append(item)
-    return outputs
-
-
 def infer_default_modules(model: torch.nn.Module, limit: int) -> list[str]:
     names = []
     for name, module in model.named_modules():
@@ -220,7 +190,6 @@ def main() -> None:
     parser.add_argument("--eta", type=float, default=1e-3)
     parser.add_argument("--turn-size", type=int, default=2)
     parser.add_argument("--max-edits", type=int, default=8)
-    parser.add_argument("--max-new-tokens", type=int, default=6)
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 
@@ -242,14 +211,14 @@ def main() -> None:
     if args.device != "auto":
         model.to(args.device)
     modules = args.module or infer_default_modules(model, args.module_limit)
-    before = evaluate_rows(model, tokenizer, rows, args.max_new_tokens)
+    before = evaluate_rows(model, tokenizer, rows)
     editor = UltraEditor(model, tokenizer, modules, eta=args.eta)
     turns = []
     for start in range(0, len(rows), args.turn_size):
         batch = rows[start : start + args.turn_size]
         info = editor.edit_batch(batch)
         turns.append({"start": start, "count": len(batch), "updates": info})
-    after = evaluate_rows(model, tokenizer, rows, args.max_new_tokens)
+    after = evaluate_rows(model, tokenizer, rows)
     (out_dir / "predictions_before.jsonl").write_text("\n".join(json.dumps(x) for x in before) + "\n")
     (out_dir / "predictions.jsonl").write_text("\n".join(json.dumps(x) for x in after) + "\n")
     (out_dir / "run_info.json").write_text(json.dumps({

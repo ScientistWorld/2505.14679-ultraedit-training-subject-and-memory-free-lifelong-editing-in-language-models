@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run a down-projection eta sweep using the low-rank UltraEdit ridge solve and one-word scaled prompts."
+notes: "Run the down-projection eta sweep with constrained answer-likelihood predictions matching the paper metric."

@@ -26,4 +26,9 @@
 - Patched the closed-form solve to use the equivalent low-rank ridge identity, enabling efficient edits of high-input MLP modules such as `down_proj`.
 - Switched the scaled sweep to `model.layers.18.mlp.down_proj` and tightened prompts to one-word answers before resubmitting.
 
+### [2026-06-01 10:35] - method_runs
+- Reviewed completed job `f202d6bc-736`; the best down-projection trial improved over vanilla but only reached 25.0 efficacy, 0.0 generalization, and 25.0 specificity.
+- Replaced brittle free-form generation artifacts with top-scoring candidate-answer predictions, matching the paper's top-1 probability metric while keeping evaluation artifact-only.
+- Prepared another down-projection eta sweep using the constrained prediction format.
+
 ## Stop Justification
