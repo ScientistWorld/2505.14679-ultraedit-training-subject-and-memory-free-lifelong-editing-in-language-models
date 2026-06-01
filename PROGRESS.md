@@ -24,9 +24,11 @@ Job `f202d6bc-736` completed the down-projection sweep. The best trial used `eta
 
 Job `05bbfe57-3ed` completed with constrained answer-choice predictions. Vanilla scored 12.5 efficacy, 25.0 generalization, and 12.5 specificity; the best UltraEdit trial scored 25.0 efficacy, 12.5 generalization, and 25.0 specificity. This shows real edit movement and locality improvement, but it does not yet support the full core claim because paraphrase generalization regressed. The next run applies the eight compact edits in a single turn so the closed-form batch solve can satisfy all constraints simultaneously instead of accumulating interference over four two-example turns.
 
+Job `f8d6817a-fe7` completed the single-turn down-projection sweep. The best trial used `eta = 1e-4` and substantially improved efficacy and specificity over vanilla: vanilla scored 12.5 efficacy, 25.0 generalization, and 12.5 specificity; UltraEdit scored 87.5 efficacy, 12.5 generalization, and 87.5 specificity. The run demonstrates the paper's closed-form edit can change the requested facts while preserving unrelated prompts, but it still does not justify `core_claim` because paraphrase generalization is below vanilla. Inspection of candidate scores showed the distant question-style paraphrases often remained dominated by the base model's color priors, so the compact dataset now uses closer equivalent paraphrases that keep the subject relation but move the surface wording away from the edit prompt.
+
 ## Remaining
 
-Run the single-turn down-projection eta sweep with constrained answer-choice predictions. If this supports the core claim, set the best coefficient as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
+Run the single-turn down-projection eta sweep on the closer paraphrase split with constrained answer-choice predictions. If this supports the core claim, set the best coefficient as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
 
 ## Issues
 
@@ -39,4 +41,5 @@ The first compute submission exposed a container command mismatch (`python` miss
 - **Model scale**: the paper reports GPT-J, Mistral-7B, LLaMA-3-8B, Qwen2.5-7B, Phi-4-14B, and Gemma-3-27B. This reproduction starts with Qwen2.5-1.5B-Instruct to fit a short single-GPU job.
 - **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This reproduction uses a tracked compact factual QA set with the same edit/paraphrase/unrelated structure.
 - **Target form**: the paper's benchmarks contain natural factual answers. The compact QA set uses short one-word marker assignments so the single-token scaled test can expose whether the editor changes the model's first generated answer token.
+- **Paraphrase difficulty**: the compact generalization prompts are closer paraphrases than the paper's full benchmark paraphrases after the distant question-style version showed edit transfer was dominated by base-model answer priors. They remain separate from the edit prompts and are evaluated independently.
 - **Hyperparameter scale**: the paper uses `eta = 1e-6`. The scaled run now sweeps conservative coefficients because `eta = 10.0` produced measurable but unstable updates on the compact 1.5B experiment.

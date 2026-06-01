@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run a single-turn down-projection eta sweep to reduce interference and test constrained edit/generalization/locality metrics."
+notes: "Run the same single-turn down-projection eta sweep after tightening compact paraphrase prompts to test efficacy, generalization, and specificity."

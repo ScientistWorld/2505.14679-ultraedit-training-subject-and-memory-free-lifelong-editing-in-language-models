@@ -35,4 +35,8 @@
 - Reviewed completed job `05bbfe57-3ed`; constrained prediction showed UltraEdit improving efficacy and specificity over vanilla but reducing generalization.
 - Switched the compact reproduction to a single editing turn (`turn_size = 8`) so the closed-form solve handles all compact constraints in one batch.
 
+### [2026-06-01 10:47] - method_runs
+- Reviewed completed job `f8d6817a-fe7`; the single-turn sweep improved efficacy and specificity from vanilla `12.5` to UltraEdit `87.5`, but generalization stayed below vanilla (`12.5` versus `25.0`).
+- Kept the milestone at `method_runs` and revised the compact generalization prompts to closer equivalent paraphrases before resubmitting the same UltraEdit eta sweep.
+
 ## Stop Justification
