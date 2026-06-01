@@ -20,12 +20,14 @@ cd /home/user
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/vanilla_scaled}"
 DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
+DATA_OFFSET="${DATA_OFFSET:-0}"
 MAX_EDITS="${MAX_EDITS:-24}"
 
 python3 -m baseline.vanilla \
   --model "$MODEL_PATH" \
   --data "$DATA_PATH" \
   --output-dir "$OUTPUT_DIR" \
+  --offset "$DATA_OFFSET" \
   --max-edits "$MAX_EDITS"
 
-bash scripts/evaluate.sh --require-methods vanilla
+bash scripts/evaluate.sh --data "$DATA_PATH" --offset "$DATA_OFFSET" --max-edits "$MAX_EDITS" --require-methods vanilla

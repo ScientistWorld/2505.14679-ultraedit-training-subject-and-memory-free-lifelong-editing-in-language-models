@@ -20,6 +20,8 @@ Job `5f21e102-7d2` reached `core_claim_plus` on 24 UltraEditBench-subset edits. 
 
 Continuation audit aligned the UltraEdit implementation more closely with the released code by sharing lifelong normalization statistics across editable modules with the same weight shape. The evaluator now fails fast when required prediction artifacts are missing or empty, so failed method runs cannot silently overwrite a valid `scores.json` with incomplete results. The next job tests 32 edits with paper-style Qwen gate/up projection module sets and conservative edit coefficients; the sweep script backs up and restores the current valid scores if a trial fails.
 
+Follow-up audit found two evaluation hygiene issues: labels were read from prediction artifacts instead of the canonical data file, and the scored slice size was implicit. The evaluator now joins predictions by `id` against `data/ultraeditbench_qa/edits.jsonl`, enforces the expected IDs, ignores artifact labels for scoring, and defaults to requiring both vanilla and UltraEdit outputs. Because the prior `core_claim_plus` result was selected by sweeping directly on the scored rows, the active milestone is conservatively reset to `core_claim` until the next job selects a configuration on a development slice and evaluates the fixed configuration on held-out rows.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -44,7 +46,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `core_claim_plus` at 24 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run tries the paper's Qwen editable module family on 32 edits. Higher milestones would require broader coverage, such as another dataset split, a larger backbone, or more of the paper's benchmark families.
+The current real UltraEditBench-subset run supports `core_claim` at 24 edits. A 32-edit expansion improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run tries the paper's Qwen editable module family with development-slice selection and held-out evaluation. Higher milestones would require broader coverage, such as another dataset split, a larger backbone, or more of the paper's benchmark families.
 
 ## Issues
 

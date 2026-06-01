@@ -33,6 +33,7 @@ data/downloads/
 # Container artifacts (multi-GB)
 environment/container.sif
 environment/container.squashfs
+environment/container.final.def
 environment/overlay*.img
 environment/.setup_wrapper.sh
 environment/.overlay.log

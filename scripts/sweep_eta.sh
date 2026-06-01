@@ -7,6 +7,7 @@ cd /home/user
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
+DATA_OFFSET="${DATA_OFFSET:-0}"
 MAX_EDITS="${MAX_EDITS:-16}"
 TURN_SIZE="${TURN_SIZE:-4}"
 EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
@@ -51,6 +52,7 @@ python3 -m baseline.vanilla \
   --model "$MODEL_PATH" \
   --data "$DATA_PATH" \
   --output-dir outputs/vanilla_scaled \
+  --offset "$DATA_OFFSET" \
   --max-edits "$MAX_EDITS"
 
 for spec in $MODULE_SPECS; do
@@ -68,6 +70,7 @@ for spec in $MODULE_SPECS; do
       --model "$MODEL_PATH" \
       --data "$DATA_PATH" \
       --output-dir "$output_dir" \
+      --offset "$DATA_OFFSET" \
       --max-edits "$MAX_EDITS" \
       --turn-size "$TURN_SIZE" \
       --eta "$eta" \
@@ -75,6 +78,9 @@ for spec in $MODULE_SPECS; do
     python3 -m eval.evaluate_predictions \
       --baseline-dir outputs/vanilla_scaled \
       --ultraedit-dir "$output_dir" \
+      --data "$DATA_PATH" \
+      --offset "$DATA_OFFSET" \
+      --max-edits "$MAX_EDITS" \
       --output "scoring/scores_trial_${module_tag}_${eta_tag}.json" \
       --require-methods vanilla ultraedit
   done

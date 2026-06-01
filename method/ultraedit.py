@@ -197,13 +197,14 @@ def main() -> None:
     parser.add_argument("--module-limit", type=int, default=1)
     parser.add_argument("--eta", type=float, default=1e-3)
     parser.add_argument("--turn-size", type=int, default=2)
+    parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--max-edits", type=int, default=8)
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    rows = load_jsonl(Path(args.data))[: args.max_edits]
+    rows = load_jsonl(Path(args.data))[args.offset : args.offset + args.max_edits]
 
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -232,6 +233,7 @@ def main() -> None:
     (out_dir / "run_info.json").write_text(json.dumps({
         "model": args.model,
         "data": args.data,
+        "offset": args.offset,
         "modules": modules,
         "eta": args.eta,
         "turn_size": args.turn_size,

@@ -6,7 +6,7 @@ Use `Qwen/Qwen2.5-1.5B-Instruct` from `data/downloads/Qwen2.5-1.5B-Instruct` for
 
 ## Data
 
-Use only `data/ultraeditbench_qa/edits.jsonl` for the scored `scaled_lifelong_qa` experiment. Do not add external factual QA examples to the scored set or change target answers.
+Use only `data/ultraeditbench_qa/edits.jsonl` for the scored `scaled_lifelong_qa` experiment. The packaged core reproduction scores the canonical slice selected by `DATA_OFFSET=0` and `MAX_EDITS=24`; expansion jobs may use non-overlapping slices from the same file but must report the offset and row count in `run_info.json`. Do not add external factual QA examples to the scored set or change target answers.
 
 ## Evaluation
 
@@ -15,7 +15,7 @@ Use the artifact format consumed by `scripts/evaluate.sh`. Prediction artifacts 
 ## Compliance Checklist
 
 - [ ] Model is `Qwen/Qwen2.5-1.5B-Instruct`
-- [ ] Scored data is exactly `data/ultraeditbench_qa/edits.jsonl`
+- [ ] Scored data comes from `data/ultraeditbench_qa/edits.jsonl` with a documented offset and row count
 - [ ] No extra scored examples or modified labels are used
 - [ ] `scripts/evaluate.sh` writes `scoring/scores.json` from saved predictions
 - [ ] Specificity is reported alongside efficacy and generalization
