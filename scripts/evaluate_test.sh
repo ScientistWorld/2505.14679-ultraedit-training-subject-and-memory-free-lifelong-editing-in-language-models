@@ -4,7 +4,7 @@
 # Mirrors scripts/evaluate.sh: it reads method prediction artifacts and writes a
 # scoring JSON file. It does not import method/ or run inference.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 

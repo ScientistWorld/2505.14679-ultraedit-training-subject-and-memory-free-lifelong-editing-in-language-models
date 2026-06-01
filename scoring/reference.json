@@ -5,9 +5,41 @@
       "weight": 1.0,
       "primary_metric": "efficacy",
       "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7},
-        "specificity": {"higher_is_better": true, "coefficient": 0.7}
+        "efficacy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match success on edited prompts."
+        },
+        "generalization": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Exact-match success on paraphrased edited prompts."
+        },
+        "specificity": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Exact-match preservation on unrelated prompts."
+        },
+        "edit_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean candidate-score margin for the edited answer over the strongest distractor on edited prompts."
+        },
+        "generalization_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean candidate-score margin for the edited answer over the strongest distractor on paraphrased prompts."
+        },
+        "specificity_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean candidate-score margin for the unrelated answer over the strongest distractor on unrelated prompts."
+        },
+        "target_leakage": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Rate at which predictions copy the paired edit target into unrelated contexts or the unrelated target into edited contexts."
+        }
       },
       "results": {
         "vanilla": {

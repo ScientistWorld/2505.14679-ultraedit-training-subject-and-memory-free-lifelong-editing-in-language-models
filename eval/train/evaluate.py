@@ -20,6 +20,19 @@ def exact_match(prediction: str, target: str) -> bool:
     return prediction.strip().lower() == target.strip().lower()
 
 
+def target_margin(row: dict, score_key: str, target: str, path: Path) -> float:
+    scores = row.get(score_key)
+    if not isinstance(scores, dict) or not scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} is missing non-empty {score_key}")
+    if target not in scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} lacks score for target {target!r}")
+    target_score = float(scores[target])
+    distractor_scores = [float(value) for answer, value in scores.items() if answer != target]
+    if not distractor_scores:
+        raise ValueError(f"Prediction row {row.get('id')!r} in {path} has no distractors in {score_key}")
+    return target_score - max(distractor_scores)
+
+
 def selected_rows(data_path: Path, offset: int, max_edits: int) -> list[dict[str, str]]:
     rows = load_jsonl(data_path)[offset : offset + max_edits]
     if not rows:
@@ -58,15 +71,35 @@ def score_file(path: Path, canonical_rows: list[dict[str, str]]) -> dict[str, fl
     eff = []
     gen = []
     spe = []
+    edit_margins = []
+    generalization_margins = []
+    specificity_margins = []
+    edit_target_leakage = []
+    generalization_target_leakage = []
+    unrelated_target_leakage = []
     for row in canonical_rows:
         pred = predictions[row["id"]]
         eff.append(exact_match(pred.get("edit_prediction", ""), row["target"]))
         gen.append(exact_match(pred.get("generalization_prediction", ""), row["target"]))
         spe.append(exact_match(pred.get("unrelated_prediction", ""), row["unrelated_target"]))
+        edit_margins.append(target_margin(pred, "edit_scores", row["target"], path))
+        generalization_margins.append(target_margin(pred, "generalization_scores", row["target"], path))
+        specificity_margins.append(target_margin(pred, "unrelated_scores", row["unrelated_target"], path))
+        edit_target_leakage.append(exact_match(pred.get("edit_prediction", ""), row["unrelated_target"]))
+        generalization_target_leakage.append(
+            exact_match(pred.get("generalization_prediction", ""), row["unrelated_target"])
+        )
+        unrelated_target_leakage.append(exact_match(pred.get("unrelated_prediction", ""), row["target"]))
     return {
         "efficacy": 100.0 * sum(eff) / len(eff),
         "generalization": 100.0 * sum(gen) / len(gen),
         "specificity": 100.0 * sum(spe) / len(spe),
+        "edit_margin": sum(edit_margins) / len(edit_margins),
+        "generalization_margin": sum(generalization_margins) / len(generalization_margins),
+        "specificity_margin": sum(specificity_margins) / len(specificity_margins),
+        "target_leakage": 100.0
+        * sum(edit_target_leakage + generalization_target_leakage + unrelated_target_leakage)
+        / (len(edit_target_leakage) + len(generalization_target_leakage) + len(unrelated_target_leakage)),
     }
 
 
