@@ -8,9 +8,9 @@
           "specificity": 18.75
         },
         "ultraedit": {
-          "efficacy": 31.25,
-          "generalization": 25.0,
-          "specificity": 12.5
+          "efficacy": 37.5,
+          "generalization": 43.75,
+          "specificity": 18.75
         }
       }
     }
