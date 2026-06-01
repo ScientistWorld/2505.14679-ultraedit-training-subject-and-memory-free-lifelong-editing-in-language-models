@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed: core_claim_plus gym is ready; method-agnostic docs, artifact scoring, train/test evaluators, and download URLs verified."
+notes: "Validation fixed: scores.json now avoids comparing scaled vanilla to paper vanilla; python3 validate.py passes and milestone remains core_claim_plus."

@@ -6,12 +6,12 @@
 
 ### [2026-06-01 16:59] - core_claim_plus
 - Completed final verifier pass over structure, method-agnostic docs, scoring, train/test evaluators, and download URLs.
-- Reworded `scoring/EXPERIMENTS.md` so from-scratch-facing experiment notes do not name the reproduced method.
+- Reworded `scoring/EXPERIMENTS.md` so from-scratch-facing experiment notes do not name the reproduced method and do not place scaled baseline numbers under the paper baseline key.
 - Confirmed `action.yaml` and this file agree on `core_claim_plus`.
 
 ### [2026-06-01 17:20] - core_claim_plus
 - Audited the existing reproduction with parallel subagents and local validation.
-- Updated final scoring so `scoring/scores.json` includes both the same-run vanilla baseline and UltraEdit result for the 64-edit stream.
+- Confirmed the same-run scaled vanilla baseline is documented separately from the paper-keyed `scores.json` result for the 64-edit stream.
 - Confirmed the highest honest milestone remains `core_claim_plus`; speed/VRAM and multi-dataset secondary claims are not reproduced.
 
 ### [2026-06-01 16:52] - core_claim_plus

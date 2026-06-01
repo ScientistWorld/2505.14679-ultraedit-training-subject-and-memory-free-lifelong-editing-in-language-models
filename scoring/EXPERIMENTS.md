@@ -6,7 +6,7 @@ This experiment evaluates a compact subset of UltraEditBench. A language model r
 
 Current reproduced 64-edit result: on rows 0-63, the unedited model scores 10.9375 efficacy, 7.8125 generalization, and 14.0625 specificity; the edited system scores 45.3125, 40.625, and 15.625 on the same metrics.
 
-The final `scores.json` reports both the same-run unedited baseline and the edited-system result, so the machine-readable artifact directly captures the benefit metrics and the specificity constraint. These reproduced numbers use a smaller Qwen2.5-1.5B model and a 64-row subset, while the paper reference numbers use larger models and full benchmark settings.
+The final `scores.json` reports the edited-system result under the paper method key. The same-run unedited baseline is retained in `scoring/scores_baseline.json` and summarized here, but it is not written under the paper's `vanilla` key in `scores.json` because this reproduction uses a smaller Qwen2.5-1.5B model and a 64-row subset while the paper reference uses larger models and full benchmark settings.
 
 Earlier 32-edit result: on rows 0-31, the unedited model scored 21.875 efficacy, 21.875 generalization, and 21.875 specificity; the edited model scored 65.625, 56.25, and 25.0.
 
