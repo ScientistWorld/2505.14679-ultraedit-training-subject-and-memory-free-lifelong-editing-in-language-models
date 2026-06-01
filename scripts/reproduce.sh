@@ -21,7 +21,8 @@ cd /home/user
 rm -rf outputs/vanilla_scaled outputs/ultraedit_scaled scoring/scores.json
 
 python3 -m data.prepare_ultraeditbench_subset --limit 32
-export MAX_EDITS=24
+export DATA_OFFSET=16
+export MAX_EDITS=16
 export TURN_SIZE=4
 export ETA=1e-4
 export EDIT_MODULE=model.layers.22.mlp.down_proj

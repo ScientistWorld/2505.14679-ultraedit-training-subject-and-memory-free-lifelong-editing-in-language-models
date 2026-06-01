@@ -43,39 +43,52 @@ restore_run_backup() {
 }
 trap restore_run_backup ERR
 
-qwen_modules() {
-  local projection="$1"
-  local start_layer="$2"
-  local end_layer="$3"
-  local modules=""
-  local layer
-  for layer in $(seq "$start_layer" "$end_layer"); do
-    if [ -n "$modules" ]; then
-      modules="${modules},"
-    fi
-    modules="${modules}model.layers.${layer}.mlp.${projection}"
-  done
-  printf '%s' "$modules"
-}
-
-l22_down="model.layers.22.mlp.down_proj"
-gate_18_26="$(qwen_modules gate_proj 18 26)"
-gateup_18_26="${gate_18_26},$(qwen_modules up_proj 18 26)"
-gateup_22_26="$(qwen_modules gate_proj 22 26),$(qwen_modules up_proj 22 26)"
-
 python3 -m data.prepare_ultraeditbench_subset --limit 32
 
-# Search the held-out slice directly for a constraint-preserving expansion.
-# If no trial satisfies the constraint, sweep_eta.sh exits non-zero and the
-# trap restores the last packaged core-claim scores.
-export DATA_OFFSET=16
-export MAX_EDITS=16
-export TURN_SIZE=4
-export MODULE_SPECS="l22=${l22_down} gate18_26=${gate_18_26} gateup18_26=${gateup_18_26} gateup22_26=${gateup_22_26}"
-export ETAS="3e-6 1e-5 3e-5 1e-4"
-export REQUIRE_CONSTRAINT=1
+# Try to extend the current two-slice core_claim_plus result to one
+# 32-edit lifelong stream. If no 32-edit trial preserves the constraints,
+# the trap restores the packaged 16-edit held-out result.
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
+DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
+DATA_OFFSET=0
+MAX_EDITS=32
+MODULE_NAME="model.layers.22.mlp.down_proj"
 
-bash scripts/sweep_eta.sh
+rm -rf outputs/vanilla_scaled outputs/ultraedit_trial_* outputs/ultraedit_scaled
+rm -f scoring/scores.json scoring/scores_trial_*.json scoring/sweep_summary.json
+
+python3 -m baseline.vanilla \
+  --model "$MODEL_PATH" \
+  --data "$DATA_PATH" \
+  --output-dir outputs/vanilla_scaled \
+  --offset "$DATA_OFFSET" \
+  --max-edits "$MAX_EDITS"
+
+for turn_size in 4 8 16; do
+  for eta in 3e-5 1e-4; do
+    eta_tag="$(printf '%s' "$eta" | tr '.-' 'pm')"
+    output_dir="outputs/ultraedit_trial_l22_t${turn_size}_${eta_tag}"
+    python3 -m method.ultraedit \
+      --model "$MODEL_PATH" \
+      --data "$DATA_PATH" \
+      --output-dir "$output_dir" \
+      --offset "$DATA_OFFSET" \
+      --max-edits "$MAX_EDITS" \
+      --turn-size "$turn_size" \
+      --eta "$eta" \
+      --module "$MODULE_NAME"
+    python3 -m eval.evaluate_predictions \
+      --baseline-dir outputs/vanilla_scaled \
+      --ultraedit-dir "$output_dir" \
+      --data "$DATA_PATH" \
+      --offset "$DATA_OFFSET" \
+      --max-edits "$MAX_EDITS" \
+      --output "scoring/scores_trial_l22_t${turn_size}_${eta_tag}.json" \
+      --require-methods vanilla ultraedit
+  done
+done
+
+python3 -m eval.select_best_sweep --require-constraint
 
 trap - ERR
 rm -rf "$RUN_BACKUP_DIR"

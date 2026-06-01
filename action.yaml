@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Run a held-out rows 16-31 sweep that must preserve specificity/generalization while improving efficacy. If no trial satisfies the core constraints, restore the packaged 24-edit core-claim score."
+milestone: core_claim_plus
+notes: "Current held-out result reaches core_claim_plus. Run a bounded 32-edit sequential sweep over turn size and eta for the successful l22 down-projection editor; restore current scores if no full-stream trial preserves constraints."

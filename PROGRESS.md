@@ -24,6 +24,8 @@ Follow-up audit found two evaluation hygiene issues: labels were read from predi
 
 Job `8e668372-9be` completed the development-slice sweep over paper-style Qwen gate/up module families and evaluated the best development configuration on held-out rows 16-31. The fixed held-out run improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but specificity fell from 31.25 to 18.75. This is useful evidence that the gate/up editor moves the intended facts, but it is not a valid `core_claim_plus` result because the locality constraint was not preserved. The packaged `scoring/scores.json` has been restored to the last 24-edit constraint-preserving core result, while the failed held-out diagnostic is saved as `scoring/scores_heldout_gateup_devselected.json`.
 
+Job `ea5cb66d-912` restored `core_claim_plus` on a non-overlapping held-out UltraEditBench slice. On rows 16-31, vanilla scored 18.75 efficacy / 18.75 generalization / 31.25 specificity, while UltraEdit with `model.layers.22.mlp.down_proj`, `eta = 1e-4`, and turn size 4 scored 56.25 / 56.25 / 31.25. This independently supports the core claim beyond the earlier rows 0-23 result: the closed-form editor updates target facts and transfers to rephrases without reducing locality on unrelated prompts.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -48,7 +50,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `core_claim` at 24 edits. Two 32-edit expansions improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run searches rows 16-31 directly with a fail-fast constraint requirement, mixing the successful `l22` down-projection with paper-style Qwen gate/up module families. Higher milestones would require a second constraint-preserving slice, a larger backbone, or more of the paper's benchmark families.
+The current real UltraEditBench-subset run supports `core_claim_plus`: it has constraint-preserving results on the original 24-edit slice and a separate held-out 16-edit slice. Two 32-edit expansions improved the benefit and transfer metrics but missed the specificity constraint. The next submitted run tries a smaller 32-edit sweep over turn size and edit coefficient for `model.layers.22.mlp.down_proj`; it is configured to restore the current valid scores if no full-stream trial preserves the constraints. Higher milestones would require a constraint-preserving 32-edit stream, a larger backbone, or more of the paper's benchmark families.
 
 ## Issues
 

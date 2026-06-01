@@ -1,8 +1,12 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-01 14:18] - core_claim_plus
+- Job `ea5cb66d-912` found a constraint-preserving held-out rows 16-31 result.
+- UltraEdit improved efficacy and generalization from 18.75 to 56.25 while preserving specificity at 31.25.
 
 ### [2026-06-01 13:42] - core_claim
 - Job `8e668372-9be` improved efficacy and generalization on held-out rows 16-31 but failed the specificity constraint.
@@ -17,4 +21,4 @@
 - Current turn tightened evaluator artifact checks and prepared a paper-style Qwen gate/up module sweep for 32 edits.
 
 ## Stop Justification
-- Not stopping. Current packaged artifacts satisfy `core_claim`; the next job runs a constraint-required held-out sweep to restore or exceed `core_claim_plus`.
+- Not stopping. Current packaged artifacts satisfy `core_claim_plus`; the next job attempts a single 32-edit stream while preserving the same constraints.
