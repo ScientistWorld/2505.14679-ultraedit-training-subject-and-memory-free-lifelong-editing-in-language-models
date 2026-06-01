@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Packaged 32-edit stream reaches core_claim_plus. Run a single 64-edit stream with the best l22 down-projection configuration; restore current scores if the larger stream fails the constraints."
+notes: "Packaged 64-edit stream reaches core_claim_plus. Run a single 80-edit stream with the best l22 down-projection configuration; restore current scores if the larger stream fails the constraints."

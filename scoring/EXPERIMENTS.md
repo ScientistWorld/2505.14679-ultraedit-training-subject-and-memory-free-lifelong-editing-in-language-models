@@ -4,7 +4,9 @@
 
 This experiment evaluates a compact subset of UltraEditBench. A language model receives a sequence of factual answer updates, and the final model is tested on edited prompts, paraphrased equivalent prompts, and unrelated prompts supplied by the benchmark. The purpose is to measure whether a system can improve updated factual behavior without losing locality on unrelated facts.
 
-Current reproduced 32-edit result: on rows 0-31, the unedited model scores 21.875 efficacy, 21.875 generalization, and 21.875 specificity; the edited model scores 65.625, 56.25, and 25.0 on the same metrics.
+Current reproduced 64-edit result: on rows 0-63, the unedited model scores 10.9375 efficacy, 7.8125 generalization, and 14.0625 specificity; the edited model scores 45.3125, 40.625, and 15.625 on the same metrics.
+
+Earlier 32-edit result: on rows 0-31, the unedited model scored 21.875 efficacy, 21.875 generalization, and 21.875 specificity; the edited model scored 65.625, 56.25, and 25.0.
 
 Earlier held-out result: on rows 16-31, the unedited model scored 18.75 efficacy, 18.75 generalization, and 31.25 specificity; the edited model scored 56.25, 56.25, and 31.25.
 
@@ -16,4 +18,4 @@ A prior 32-edit expansion with a smaller turn size improved efficacy and general
 
 The most recent paper-style gate/up module expansion selected a fixed module/eta configuration on rows 0-15 and evaluated it on held-out rows 16-31. It improved efficacy from 18.75 to 50.0 and generalization from 18.75 to 56.25, but lowered specificity from 31.25 to 18.75, so it is also an unsuccessful expansion.
 
-The next expansion job tries to score one 64-edit lifelong stream over rows 0-63 and requires it to improve efficacy while preserving generalization and specificity. If it does not satisfy that constraint, the job restores the packaged 32-edit core-claim-plus result.
+The next expansion job tries to score one 80-edit lifelong stream over rows 0-79 and requires it to improve efficacy while preserving generalization and specificity. If it does not satisfy that constraint, the job restores the packaged 64-edit core-claim-plus result.

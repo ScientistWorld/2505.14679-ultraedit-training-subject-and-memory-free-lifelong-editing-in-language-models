@@ -48,19 +48,19 @@ restore_run_backup() {
 }
 trap restore_run_backup ERR
 
-python3 -m data.prepare_ultraeditbench_subset --limit 64
+python3 -m data.prepare_ultraeditbench_subset --limit 80
 
-# Try to extend the current 32-edit core_claim_plus result to one
-# 64-edit lifelong stream. If the larger stream does not preserve the
-# constraints, the trap restores the packaged 32-edit result.
+# Try to extend the current 64-edit core_claim_plus result to one
+# 80-edit lifelong stream. If the larger stream does not preserve the
+# constraints, the trap restores the packaged 64-edit result.
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
 DATA_OFFSET=0
-MAX_EDITS=64
+MAX_EDITS=80
 MODULE_NAME="model.layers.22.mlp.down_proj"
 TURN_SIZE=16
 ETA=1e-4
-TRIAL_TAG="l22_64_t16_1em4"
+TRIAL_TAG="l22_80_t16_1em4"
 
 rm -rf outputs/vanilla_scaled outputs/ultraedit_trial_* outputs/ultraedit_scaled
 rm -f scoring/scores.json scoring/scores_trial_*.json scoring/sweep_summary.json

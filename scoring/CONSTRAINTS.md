@@ -6,7 +6,7 @@ Use `Qwen/Qwen2.5-1.5B-Instruct` from `data/downloads/Qwen2.5-1.5B-Instruct` for
 
 ## Data
 
-Use only `data/ultraeditbench_qa/edits.jsonl` for the scored `scaled_lifelong_qa` experiment. The packaged core-claim-plus reproduction scores the canonical stream selected by `DATA_OFFSET=0` and `MAX_EDITS=32`; earlier core evidence used smaller slices and is documented in `PROGRESS.md`. Expansion jobs may use other slices from the same file but must report the offset and row count in `run_info.json`. Do not add external factual QA examples to the scored set or change target answers.
+Use only `data/ultraeditbench_qa/edits.jsonl` for the scored `scaled_lifelong_qa` experiment. The packaged core-claim-plus reproduction scores the canonical stream selected by `DATA_OFFSET=0` and `MAX_EDITS=64`; earlier core evidence used smaller slices and is documented in `PROGRESS.md`. Expansion jobs may use other slices from the same file but must report the offset and row count in `run_info.json`. Do not add external factual QA examples to the scored set or change target answers.
 
 ## Evaluation
 
