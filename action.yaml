@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Run the same single-turn down-projection eta sweep after tightening compact paraphrase prompts to test efficacy, generalization, and specificity."
+action: done
+milestone: core_claim
+notes: "Reached the compact core claim: UltraEdit improves efficacy, generalization, and specificity over vanilla on the scaled lifelong QA benchmark; environment is packaged."

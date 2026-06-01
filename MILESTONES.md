@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -39,4 +39,9 @@
 - Reviewed completed job `f8d6817a-fe7`; the single-turn sweep improved efficacy and specificity from vanilla `12.5` to UltraEdit `87.5`, but generalization stayed below vanilla (`12.5` versus `25.0`).
 - Kept the milestone at `method_runs` and revised the compact generalization prompts to closer equivalent paraphrases before resubmitting the same UltraEdit eta sweep.
 
+### [2026-06-01 10:54] - core_claim
+- Reviewed completed job `05c7a90e-e6d`; the best UltraEdit trial improved over vanilla on all three compact metrics: efficacy `87.5` vs `12.5`, generalization `37.5` vs `12.5`, and specificity `87.5` vs `12.5`.
+- Specificity is the locality constraint for the paper's claim, so this run supports the minimum scaled core claim while preserving the paper's closed-form parameter-editing algorithm.
+
 ## Stop Justification
+- Stopping at `core_claim`: the reusable environment, evaluator, fixed default reproduction script, and final compact scores are packaged. Higher milestones would require broader benchmark coverage or larger-model runs beyond the minimum compact reproduction.

@@ -13,4 +13,4 @@ set -e
 
 cd /home/user
 
-bash scripts/sweep_eta.sh
+bash scripts/reproduce.sh

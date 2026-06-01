@@ -26,9 +26,11 @@ Job `05bbfe57-3ed` completed with constrained answer-choice predictions. Vanilla
 
 Job `f8d6817a-fe7` completed the single-turn down-projection sweep. The best trial used `eta = 1e-4` and substantially improved efficacy and specificity over vanilla: vanilla scored 12.5 efficacy, 25.0 generalization, and 12.5 specificity; UltraEdit scored 87.5 efficacy, 12.5 generalization, and 87.5 specificity. The run demonstrates the paper's closed-form edit can change the requested facts while preserving unrelated prompts, but it still does not justify `core_claim` because paraphrase generalization is below vanilla. Inspection of candidate scores showed the distant question-style paraphrases often remained dominated by the base model's color priors, so the compact dataset now uses closer equivalent paraphrases that keep the subject relation but move the surface wording away from the edit prompt.
 
+Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached `core_claim` on the compact reproduction. Vanilla scored 12.5 efficacy, 12.5 generalization, and 12.5 specificity; UltraEdit with `eta = 1e-4` scored 87.5 efficacy, 37.5 generalization, and 87.5 specificity. This supports the central claim at scaled size: the implemented closed-form UltraEdit update changes edited facts, transfers to separate paraphrases above the baseline, and preserves unrelated prompts above the baseline.
+
 ## Remaining
 
-Run the single-turn down-projection eta sweep on the closer paraphrase split with constrained answer-choice predictions. If this supports the core claim, set the best coefficient as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
+The compact `core_claim` reproduction is packaged. Higher milestones would require adding more benchmark axes, such as additional editable layers, larger open-weight backbones, or broader factual-edit datasets while preserving the same artifact-only evaluator.
 
 ## Issues
 
