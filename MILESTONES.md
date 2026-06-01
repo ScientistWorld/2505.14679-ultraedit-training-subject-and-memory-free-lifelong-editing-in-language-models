@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 16:59] - core_claim_plus
+- Completed final verifier pass over structure, method-agnostic docs, scoring, train/test evaluators, and download URLs.
+- Reworded `scoring/EXPERIMENTS.md` so from-scratch-facing experiment notes do not name the reproduced method.
+- Confirmed `action.yaml` and this file agree on `core_claim_plus`.
+
 ### [2026-06-01 17:20] - core_claim_plus
 - Audited the existing reproduction with parallel subagents and local validation.
 - Updated final scoring so `scoring/scores.json` includes both the same-run vanilla baseline and UltraEdit result for the 64-edit stream.
