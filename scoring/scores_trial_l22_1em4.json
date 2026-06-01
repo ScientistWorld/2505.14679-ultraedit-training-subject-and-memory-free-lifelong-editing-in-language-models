@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "scaled_lifelong_qa": {
+      "results": {
+        "ultraedit": {
+          "efficacy": 56.25,
+          "generalization": 56.25,
+          "specificity": 31.25
+        },
+        "vanilla": {
+          "efficacy": 18.75,
+          "generalization": 18.75,
+          "specificity": 31.25
+        }
+      }
+    }
+  }
+}

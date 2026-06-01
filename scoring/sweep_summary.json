@@ -1,33 +1,53 @@
 {
   "best": {
-    "tag": "gateup22_26_3em5",
-    "eta": 3e-05,
+    "tag": "l22_1em4",
+    "eta": 0.0001,
     "modules": [
-      "model.layers.22.mlp.gate_proj",
-      "model.layers.23.mlp.gate_proj",
-      "model.layers.24.mlp.gate_proj",
-      "model.layers.25.mlp.gate_proj",
-      "model.layers.26.mlp.gate_proj",
-      "model.layers.22.mlp.up_proj",
-      "model.layers.23.mlp.up_proj",
-      "model.layers.24.mlp.up_proj",
-      "model.layers.25.mlp.up_proj",
-      "model.layers.26.mlp.up_proj"
+      "model.layers.22.mlp.down_proj"
     ],
-    "score_file": "scoring/scores_trial_gateup22_26_3em5.json",
-    "composite": 50.0,
+    "score_file": "scoring/scores_trial_l22_1em4.json",
+    "composite": 47.916666666666664,
     "baseline": {
-      "efficacy": 31.25,
-      "generalization": 31.25,
-      "specificity": 18.75
+      "efficacy": 18.75,
+      "generalization": 18.75,
+      "specificity": 31.25
     },
     "ultraedit": {
-      "efficacy": 68.75,
+      "efficacy": 56.25,
       "generalization": 56.25,
-      "specificity": 25.0
-    }
+      "specificity": 31.25
+    },
+    "constraint_ok": true
   },
   "trials": [
+    {
+      "tag": "gate18_26_1em4",
+      "eta": 0.0001,
+      "modules": [
+        "model.layers.18.mlp.gate_proj",
+        "model.layers.19.mlp.gate_proj",
+        "model.layers.20.mlp.gate_proj",
+        "model.layers.21.mlp.gate_proj",
+        "model.layers.22.mlp.gate_proj",
+        "model.layers.23.mlp.gate_proj",
+        "model.layers.24.mlp.gate_proj",
+        "model.layers.25.mlp.gate_proj",
+        "model.layers.26.mlp.gate_proj"
+      ],
+      "score_file": "scoring/scores_trial_gate18_26_1em4.json",
+      "composite": 39.583333333333336,
+      "baseline": {
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "ultraedit": {
+        "efficacy": 50.0,
+        "generalization": 50.0,
+        "specificity": 18.75
+      },
+      "constraint_ok": false
+    },
     {
       "tag": "gate18_26_1em5",
       "eta": 1e-05,
@@ -43,44 +63,18 @@
         "model.layers.26.mlp.gate_proj"
       ],
       "score_file": "scoring/scores_trial_gate18_26_1em5.json",
-      "composite": 41.666666666666664,
-      "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      },
-      "ultraedit": {
-        "efficacy": 56.25,
-        "generalization": 50.0,
-        "specificity": 18.75
-      }
-    },
-    {
-      "tag": "gate18_26_1em6",
-      "eta": 1e-06,
-      "modules": [
-        "model.layers.18.mlp.gate_proj",
-        "model.layers.19.mlp.gate_proj",
-        "model.layers.20.mlp.gate_proj",
-        "model.layers.21.mlp.gate_proj",
-        "model.layers.22.mlp.gate_proj",
-        "model.layers.23.mlp.gate_proj",
-        "model.layers.24.mlp.gate_proj",
-        "model.layers.25.mlp.gate_proj",
-        "model.layers.26.mlp.gate_proj"
-      ],
-      "score_file": "scoring/scores_trial_gate18_26_1em6.json",
       "composite": 27.083333333333332,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
         "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      }
+        "generalization": 25.0,
+        "specificity": 25.0
+      },
+      "constraint_ok": false
     },
     {
       "tag": "gate18_26_3em5",
@@ -97,17 +91,18 @@
         "model.layers.26.mlp.gate_proj"
       ],
       "score_file": "scoring/scores_trial_gate18_26_3em5.json",
-      "composite": 52.083333333333336,
+      "composite": 41.666666666666664,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 68.75,
-        "generalization": 68.75,
-        "specificity": 18.75
-      }
+        "efficacy": 50.0,
+        "generalization": 43.75,
+        "specificity": 31.25
+      },
+      "constraint_ok": true
     },
     {
       "tag": "gate18_26_3em6",
@@ -124,17 +119,55 @@
         "model.layers.26.mlp.gate_proj"
       ],
       "score_file": "scoring/scores_trial_gate18_26_3em6.json",
-      "composite": 27.083333333333332,
+      "composite": 25.0,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      }
+        "efficacy": 25.0,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "constraint_ok": true
+    },
+    {
+      "tag": "gateup18_26_1em4",
+      "eta": 0.0001,
+      "modules": [
+        "model.layers.18.mlp.gate_proj",
+        "model.layers.19.mlp.gate_proj",
+        "model.layers.20.mlp.gate_proj",
+        "model.layers.21.mlp.gate_proj",
+        "model.layers.22.mlp.gate_proj",
+        "model.layers.23.mlp.gate_proj",
+        "model.layers.24.mlp.gate_proj",
+        "model.layers.25.mlp.gate_proj",
+        "model.layers.26.mlp.gate_proj",
+        "model.layers.18.mlp.up_proj",
+        "model.layers.19.mlp.up_proj",
+        "model.layers.20.mlp.up_proj",
+        "model.layers.21.mlp.up_proj",
+        "model.layers.22.mlp.up_proj",
+        "model.layers.23.mlp.up_proj",
+        "model.layers.24.mlp.up_proj",
+        "model.layers.25.mlp.up_proj",
+        "model.layers.26.mlp.up_proj"
+      ],
+      "score_file": "scoring/scores_trial_gateup18_26_1em4.json",
+      "composite": 39.583333333333336,
+      "baseline": {
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "ultraedit": {
+        "efficacy": 56.25,
+        "generalization": 56.25,
+        "specificity": 6.25
+      },
+      "constraint_ok": false
     },
     {
       "tag": "gateup18_26_1em5",
@@ -160,53 +193,18 @@
         "model.layers.26.mlp.up_proj"
       ],
       "score_file": "scoring/scores_trial_gateup18_26_1em5.json",
-      "composite": 50.0,
+      "composite": 39.583333333333336,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 68.75,
-        "generalization": 62.5,
-        "specificity": 18.75
-      }
-    },
-    {
-      "tag": "gateup18_26_1em6",
-      "eta": 1e-06,
-      "modules": [
-        "model.layers.18.mlp.gate_proj",
-        "model.layers.19.mlp.gate_proj",
-        "model.layers.20.mlp.gate_proj",
-        "model.layers.21.mlp.gate_proj",
-        "model.layers.22.mlp.gate_proj",
-        "model.layers.23.mlp.gate_proj",
-        "model.layers.24.mlp.gate_proj",
-        "model.layers.25.mlp.gate_proj",
-        "model.layers.26.mlp.gate_proj",
-        "model.layers.18.mlp.up_proj",
-        "model.layers.19.mlp.up_proj",
-        "model.layers.20.mlp.up_proj",
-        "model.layers.21.mlp.up_proj",
-        "model.layers.22.mlp.up_proj",
-        "model.layers.23.mlp.up_proj",
-        "model.layers.24.mlp.up_proj",
-        "model.layers.25.mlp.up_proj",
-        "model.layers.26.mlp.up_proj"
-      ],
-      "score_file": "scoring/scores_trial_gateup18_26_1em6.json",
-      "composite": 27.083333333333332,
-      "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 50.0,
+        "generalization": 43.75,
+        "specificity": 25.0
       },
-      "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      }
+      "constraint_ok": false
     },
     {
       "tag": "gateup18_26_3em5",
@@ -232,17 +230,18 @@
         "model.layers.26.mlp.up_proj"
       ],
       "score_file": "scoring/scores_trial_gateup18_26_3em5.json",
-      "composite": 50.0,
+      "composite": 41.666666666666664,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 68.75,
-        "generalization": 68.75,
-        "specificity": 12.5
-      }
+        "efficacy": 50.0,
+        "generalization": 50.0,
+        "specificity": 25.0
+      },
+      "constraint_ok": false
     },
     {
       "tag": "gateup18_26_3em6",
@@ -268,17 +267,47 @@
         "model.layers.26.mlp.up_proj"
       ],
       "score_file": "scoring/scores_trial_gateup18_26_3em6.json",
-      "composite": 39.583333333333336,
+      "composite": 22.916666666666668,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 50.0,
-        "generalization": 50.0,
-        "specificity": 18.75
-      }
+        "efficacy": 25.0,
+        "generalization": 18.75,
+        "specificity": 25.0
+      },
+      "constraint_ok": false
+    },
+    {
+      "tag": "gateup22_26_1em4",
+      "eta": 0.0001,
+      "modules": [
+        "model.layers.22.mlp.gate_proj",
+        "model.layers.23.mlp.gate_proj",
+        "model.layers.24.mlp.gate_proj",
+        "model.layers.25.mlp.gate_proj",
+        "model.layers.26.mlp.gate_proj",
+        "model.layers.22.mlp.up_proj",
+        "model.layers.23.mlp.up_proj",
+        "model.layers.24.mlp.up_proj",
+        "model.layers.25.mlp.up_proj",
+        "model.layers.26.mlp.up_proj"
+      ],
+      "score_file": "scoring/scores_trial_gateup22_26_1em4.json",
+      "composite": 45.833333333333336,
+      "baseline": {
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "ultraedit": {
+        "efficacy": 62.5,
+        "generalization": 62.5,
+        "specificity": 12.5
+      },
+      "constraint_ok": false
     },
     {
       "tag": "gateup22_26_1em5",
@@ -296,45 +325,18 @@
         "model.layers.26.mlp.up_proj"
       ],
       "score_file": "scoring/scores_trial_gateup22_26_1em5.json",
-      "composite": 41.666666666666664,
+      "composite": 25.0,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 50.0,
-        "generalization": 56.25,
-        "specificity": 18.75
-      }
-    },
-    {
-      "tag": "gateup22_26_1em6",
-      "eta": 1e-06,
-      "modules": [
-        "model.layers.22.mlp.gate_proj",
-        "model.layers.23.mlp.gate_proj",
-        "model.layers.24.mlp.gate_proj",
-        "model.layers.25.mlp.gate_proj",
-        "model.layers.26.mlp.gate_proj",
-        "model.layers.22.mlp.up_proj",
-        "model.layers.23.mlp.up_proj",
-        "model.layers.24.mlp.up_proj",
-        "model.layers.25.mlp.up_proj",
-        "model.layers.26.mlp.up_proj"
-      ],
-      "score_file": "scoring/scores_trial_gateup22_26_1em6.json",
-      "composite": 27.083333333333332,
-      "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 25.0,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
-      "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      }
+      "constraint_ok": true
     },
     {
       "tag": "gateup22_26_3em5",
@@ -352,17 +354,18 @@
         "model.layers.26.mlp.up_proj"
       ],
       "score_file": "scoring/scores_trial_gateup22_26_3em5.json",
-      "composite": 50.0,
+      "composite": 41.666666666666664,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 68.75,
+        "efficacy": 50.0,
         "generalization": 56.25,
-        "specificity": 25.0
-      }
+        "specificity": 18.75
+      },
+      "constraint_ok": false
     },
     {
       "tag": "gateup22_26_3em6",
@@ -380,125 +383,98 @@
         "model.layers.26.mlp.up_proj"
       ],
       "score_file": "scoring/scores_trial_gateup22_26_3em6.json",
-      "composite": 27.083333333333332,
+      "composite": 25.0,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      }
+        "efficacy": 25.0,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "constraint_ok": true
     },
     {
-      "tag": "up18_26_1em5",
+      "tag": "l22_1em4",
+      "eta": 0.0001,
+      "modules": [
+        "model.layers.22.mlp.down_proj"
+      ],
+      "score_file": "scoring/scores_trial_l22_1em4.json",
+      "composite": 47.916666666666664,
+      "baseline": {
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "ultraedit": {
+        "efficacy": 56.25,
+        "generalization": 56.25,
+        "specificity": 31.25
+      },
+      "constraint_ok": true
+    },
+    {
+      "tag": "l22_1em5",
       "eta": 1e-05,
       "modules": [
-        "model.layers.18.mlp.up_proj",
-        "model.layers.19.mlp.up_proj",
-        "model.layers.20.mlp.up_proj",
-        "model.layers.21.mlp.up_proj",
-        "model.layers.22.mlp.up_proj",
-        "model.layers.23.mlp.up_proj",
-        "model.layers.24.mlp.up_proj",
-        "model.layers.25.mlp.up_proj",
-        "model.layers.26.mlp.up_proj"
+        "model.layers.22.mlp.down_proj"
       ],
-      "score_file": "scoring/scores_trial_up18_26_1em5.json",
-      "composite": 45.833333333333336,
+      "score_file": "scoring/scores_trial_l22_1em5.json",
+      "composite": 25.0,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 62.5,
-        "generalization": 56.25,
-        "specificity": 18.75
-      }
-    },
-    {
-      "tag": "up18_26_1em6",
-      "eta": 1e-06,
-      "modules": [
-        "model.layers.18.mlp.up_proj",
-        "model.layers.19.mlp.up_proj",
-        "model.layers.20.mlp.up_proj",
-        "model.layers.21.mlp.up_proj",
-        "model.layers.22.mlp.up_proj",
-        "model.layers.23.mlp.up_proj",
-        "model.layers.24.mlp.up_proj",
-        "model.layers.25.mlp.up_proj",
-        "model.layers.26.mlp.up_proj"
-      ],
-      "score_file": "scoring/scores_trial_up18_26_1em6.json",
-      "composite": 27.083333333333332,
-      "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 25.0,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
-      "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
-      }
+      "constraint_ok": true
     },
     {
-      "tag": "up18_26_3em5",
+      "tag": "l22_3em5",
       "eta": 3e-05,
       "modules": [
-        "model.layers.18.mlp.up_proj",
-        "model.layers.19.mlp.up_proj",
-        "model.layers.20.mlp.up_proj",
-        "model.layers.21.mlp.up_proj",
-        "model.layers.22.mlp.up_proj",
-        "model.layers.23.mlp.up_proj",
-        "model.layers.24.mlp.up_proj",
-        "model.layers.25.mlp.up_proj",
-        "model.layers.26.mlp.up_proj"
+        "model.layers.22.mlp.down_proj"
       ],
-      "score_file": "scoring/scores_trial_up18_26_3em5.json",
-      "composite": 50.0,
+      "score_file": "scoring/scores_trial_l22_3em5.json",
+      "composite": 27.083333333333332,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 68.75,
-        "generalization": 68.75,
-        "specificity": 12.5
-      }
+        "efficacy": 31.25,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "constraint_ok": true
     },
     {
-      "tag": "up18_26_3em6",
+      "tag": "l22_3em6",
       "eta": 3e-06,
       "modules": [
-        "model.layers.18.mlp.up_proj",
-        "model.layers.19.mlp.up_proj",
-        "model.layers.20.mlp.up_proj",
-        "model.layers.21.mlp.up_proj",
-        "model.layers.22.mlp.up_proj",
-        "model.layers.23.mlp.up_proj",
-        "model.layers.24.mlp.up_proj",
-        "model.layers.25.mlp.up_proj",
-        "model.layers.26.mlp.up_proj"
+        "model.layers.22.mlp.down_proj"
       ],
-      "score_file": "scoring/scores_trial_up18_26_3em6.json",
-      "composite": 29.166666666666668,
+      "score_file": "scoring/scores_trial_l22_3em6.json",
+      "composite": 25.0,
       "baseline": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 18.75
+        "efficacy": 18.75,
+        "generalization": 18.75,
+        "specificity": 31.25
       },
       "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 31.25,
-        "specificity": 25.0
-      }
+        "efficacy": 25.0,
+        "generalization": 18.75,
+        "specificity": 31.25
+      },
+      "constraint_ok": true
     }
   ]
 }
