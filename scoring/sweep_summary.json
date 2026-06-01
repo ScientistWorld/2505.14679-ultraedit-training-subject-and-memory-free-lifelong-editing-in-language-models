@@ -1,63 +1,36 @@
 {
   "best": {
-    "tag": "1em4",
-    "eta": 0.0001,
-    "score_file": "scoring/scores_eta_1em4.json",
-    "composite": 70.83333333333333,
+    "tag": "1em5",
+    "eta": 1e-05,
+    "score_file": "scoring/scores_eta_1em5.json",
+    "composite": 29.166666666666668,
     "ultraedit": {
-      "efficacy": 87.5,
-      "generalization": 37.5,
-      "specificity": 87.5,
-      "n_edits": 8.0
+      "efficacy": 25.0,
+      "generalization": 31.25,
+      "specificity": 31.25
     }
   },
   "trials": [
     {
-      "tag": "1em1",
-      "eta": 0.1,
-      "score_file": "scoring/scores_eta_1em1.json",
-      "composite": 54.166666666666664,
-      "ultraedit": {
-        "efficacy": 75.0,
-        "generalization": 12.5,
-        "specificity": 75.0,
-        "n_edits": 8.0
-      }
-    },
-    {
-      "tag": "1em2",
-      "eta": 0.01,
-      "score_file": "scoring/scores_eta_1em2.json",
-      "composite": 54.166666666666664,
-      "ultraedit": {
-        "efficacy": 75.0,
-        "generalization": 12.5,
-        "specificity": 75.0,
-        "n_edits": 8.0
-      }
-    },
-    {
       "tag": "1em3",
       "eta": 0.001,
       "score_file": "scoring/scores_eta_1em3.json",
-      "composite": 54.166666666666664,
+      "composite": 25.0,
       "ultraedit": {
-        "efficacy": 62.5,
+        "efficacy": 37.5,
         "generalization": 37.5,
-        "specificity": 62.5,
-        "n_edits": 8.0
+        "specificity": 0.0
       }
     },
     {
       "tag": "1em4",
       "eta": 0.0001,
       "score_file": "scoring/scores_eta_1em4.json",
-      "composite": 70.83333333333333,
+      "composite": 27.083333333333332,
       "ultraedit": {
-        "efficacy": 87.5,
-        "generalization": 37.5,
-        "specificity": 87.5,
-        "n_edits": 8.0
+        "efficacy": 37.5,
+        "generalization": 31.25,
+        "specificity": 12.5
       }
     },
     {
@@ -66,22 +39,31 @@
       "score_file": "scoring/scores_eta_1em5.json",
       "composite": 29.166666666666668,
       "ultraedit": {
-        "efficacy": 37.5,
-        "generalization": 12.5,
-        "specificity": 37.5,
-        "n_edits": 8.0
+        "efficacy": 25.0,
+        "generalization": 31.25,
+        "specificity": 31.25
       }
     },
     {
       "tag": "1em6",
       "eta": 1e-06,
       "score_file": "scoring/scores_eta_1em6.json",
-      "composite": 12.5,
+      "composite": 18.75,
       "ultraedit": {
         "efficacy": 12.5,
-        "generalization": 12.5,
-        "specificity": 12.5,
-        "n_edits": 8.0
+        "generalization": 18.75,
+        "specificity": 25.0
+      }
+    },
+    {
+      "tag": "1em7",
+      "eta": 1e-07,
+      "score_file": "scoring/scores_eta_1em7.json",
+      "composite": 18.75,
+      "ultraedit": {
+        "efficacy": 12.5,
+        "generalization": 18.75,
+        "specificity": 25.0
       }
     }
   ]

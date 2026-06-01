@@ -4,13 +4,13 @@
       "results": {
         "vanilla": {
           "efficacy": 12.5,
-          "generalization": 12.5,
-          "specificity": 12.5
+          "generalization": 18.75,
+          "specificity": 25.0
         },
         "ultraedit": {
-          "efficacy": 87.5,
-          "generalization": 37.5,
-          "specificity": 87.5
+          "efficacy": 25.0,
+          "generalization": 31.25,
+          "specificity": 31.25
         }
       }
     }
