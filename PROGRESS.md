@@ -18,9 +18,11 @@ The failure exposed two implementation issues now fixed:
 
 Job `7ed3586d-41a` completed with nonzero closed-form updates, so the implementation has reached `method_runs`. The reproduced scores were still weak: vanilla scored 0.0 on all three metrics, while UltraEdit scored 12.5 efficacy, 0.0 generalization, and 12.5 specificity. Inspection showed the `eta = 10.0` update was far too large and caused incoherent generations. The ridge solve has now been corrected to use raw hidden states for `H`, matching Equation 7 in the paper, and the next job runs a compact eta sweep.
 
+Job `5dadd3b5-2bf` swept `eta` from `1e-5` through `1e-1` using the corrected raw-hidden solve on `up_proj`. Every trial scored 0.0. Low coefficients left behavior close to vanilla, while larger coefficients produced repetitive artifacts. The implementation now uses the equivalent low-rank ridge identity so `down_proj` modules can be edited efficiently; this matches the paper's closed-form solution while avoiding an intractable high-dimensional solve. The scaled prompts were also tightened to request one-word answers.
+
 ## Remaining
 
-Run the eta sweep and inspect the best score. If a stable coefficient supports the core claim, set it as the default and package the final result; otherwise tune module choice while preserving the paper algorithm.
+Run the down-projection eta sweep and inspect the best score. If a stable coefficient supports the core claim, set it as the default and package the final result; otherwise tune layer choice while preserving the paper algorithm.
 
 ## Issues
 

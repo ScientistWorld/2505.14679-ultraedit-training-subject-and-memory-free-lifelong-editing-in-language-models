@@ -21,4 +21,9 @@
 - Scores improved slightly over vanilla (`12.5` efficacy and specificity versus `0.0`) but generations were corrupted by an overlarge update, so this does not yet support the core claim.
 - Patched the ridge solve to use raw hidden states for `H` as specified in the paper and prepared an eta sweep to find a stable scaled coefficient.
 
+### [2026-06-01 10:26] - method_runs
+- Reviewed completed job `5dadd3b5-2bf`; the eta sweep over `up_proj` ran successfully but all trials scored 0.0.
+- Patched the closed-form solve to use the equivalent low-rank ridge identity, enabling efficient edits of high-input MLP modules such as `down_proj`.
+- Switched the scaled sweep to `model.layers.18.mlp.down_proj` and tightened prompts to one-word answers before resubmitting.
+
 ## Stop Justification

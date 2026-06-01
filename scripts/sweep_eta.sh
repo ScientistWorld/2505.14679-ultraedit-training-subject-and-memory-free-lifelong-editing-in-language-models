@@ -9,8 +9,8 @@ MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 DATA_PATH="${DATA_PATH:-data/scaled_qa/edits.jsonl}"
 MAX_EDITS="${MAX_EDITS:-8}"
 TURN_SIZE="${TURN_SIZE:-2}"
-EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.up_proj}"
-ETAS="${ETAS:-1e-5 1e-4 1e-3 1e-2 1e-1}"
+EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
+ETAS="${ETAS:-1e-6 1e-5 1e-4 1e-3 1e-2 1e-1}"
 
 rm -rf outputs/vanilla_scaled outputs/ultraedit_eta_* outputs/ultraedit_scaled
 rm -f scoring/scores.json scoring/scores_eta_*.json scoring/sweep_summary.json

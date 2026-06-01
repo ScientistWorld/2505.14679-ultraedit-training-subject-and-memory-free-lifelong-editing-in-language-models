@@ -14,8 +14,8 @@ MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/ultraedit_scaled}"
 MAX_EDITS="${MAX_EDITS:-8}"
 TURN_SIZE="${TURN_SIZE:-2}"
-ETA="${ETA:-1e-2}"
-EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.up_proj}"
+ETA="${ETA:-1e-4}"
+EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
 
 python3 -m method.ultraedit \
   --model "$MODEL_PATH" \

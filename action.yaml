@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run a compact eta sweep after correcting the UltraEdit ridge solve to use raw hidden states."
+notes: "Run a down-projection eta sweep using the low-rank UltraEdit ridge solve and one-word scaled prompts."

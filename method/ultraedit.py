@@ -130,10 +130,11 @@ class UltraEditor:
         h_solve = hidden.to(device=weight.device, dtype=torch.float32)
         saliency = h_hat.pow(2).sum(dim=1, keepdim=True)
         v = -self.eta * saliency * g_hat
-        eye = torch.eye(h_solve.shape[1], device=weight.device, dtype=torch.float32)
-        lhs = h_solve.T @ h_solve + eye
-        rhs = h_solve.T @ v
-        delta = torch.linalg.solve(lhs, rhs)
+        eye = torch.eye(h_solve.shape[0], device=weight.device, dtype=torch.float32)
+        # Ridge identity: (H^T H + I)^-1 H^T V = H^T (H H^T + I)^-1 V.
+        # This is equivalent to Eq. 7 and keeps large MLP down-projections cheap.
+        coeff = torch.linalg.solve(h_solve @ h_solve.T + eye, v)
+        delta = h_solve.T @ coeff
         delta_float = delta.T.to(device=weight.device, dtype=torch.float32)
         delta_w = delta.T.to(device=weight.device, dtype=weight.dtype)
         weight.add_(delta_w)
@@ -147,6 +148,7 @@ class UltraEditor:
             "grad_norm": float(grad.float().norm(dim=1).mean().cpu()),
             "normalized_grad_norm": float(g_hat.float().norm(dim=1).mean().cpu()),
             "v_norm": float(v.float().norm(dim=1).mean().cpu()),
+            "solve_rank": float(h_solve.shape[0]),
             "hidden_dim": float(hidden.shape[1]),
             "output_dim": float(grad.shape[1]),
         }

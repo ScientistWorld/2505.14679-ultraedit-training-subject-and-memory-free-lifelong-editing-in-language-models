@@ -18,6 +18,13 @@ def composite(result: dict[str, float]) -> float:
     ) / 3.0
 
 
+def trial_eta(outputs_dir: Path, tag: str) -> float:
+    info_path = outputs_dir / f"ultraedit_eta_{tag}" / "run_info.json"
+    if not info_path.exists():
+        return float("inf")
+    return float(load_json(info_path).get("eta", float("inf")))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--scoring-dir", default="scoring")
@@ -33,14 +40,16 @@ def main() -> None:
     for path in sorted(scoring_dir.glob("scores_eta_*.json")):
         scores = load_json(path)
         result = scores["experiments"]["scaled_lifelong_qa"]["results"].get("ultraedit", {})
+        tag = path.stem.removeprefix("scores_eta_")
         row = {
-            "tag": path.stem.removeprefix("scores_eta_"),
+            "tag": tag,
+            "eta": trial_eta(outputs_dir, tag),
             "score_file": str(path),
             "composite": composite(result),
             "ultraedit": result,
         }
         rows.append(row)
-        if best is None or row["composite"] > best["composite"]:
+        if best is None or (row["composite"], -row["eta"]) > (best["composite"], -best["eta"]):
             best = row
 
     if best is None:
