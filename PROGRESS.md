@@ -6,6 +6,8 @@ Implemented a scaled UltraEdit reproduction environment. The method code follows
 
 The reusable evaluator reads saved prediction artifacts and computes efficacy, generalization, and specificity without importing `method/`.
 
+Continuation audit found the original 8-row synthetic benchmark was too weak for a reliable `core_claim`: specificity prompts overlapped with other edited facts, and `n_edits` was being scored against a paper-scale reference. The scoring contract now excludes `n_edits`, and the default scored data has been replaced with a tracked 32-row subset derived from the public UltraEditBench download.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.

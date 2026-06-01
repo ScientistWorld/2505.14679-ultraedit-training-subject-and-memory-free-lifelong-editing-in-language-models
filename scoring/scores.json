@@ -5,14 +5,12 @@
         "vanilla": {
           "efficacy": 12.5,
           "generalization": 12.5,
-          "specificity": 12.5,
-          "n_edits": 8.0
+          "specificity": 12.5
         },
         "ultraedit": {
           "efficacy": 87.5,
           "generalization": 37.5,
-          "specificity": 87.5,
-          "n_edits": 8.0
+          "specificity": 87.5
         }
       }
     }

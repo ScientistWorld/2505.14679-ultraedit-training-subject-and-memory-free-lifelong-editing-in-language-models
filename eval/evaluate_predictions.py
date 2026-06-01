@@ -19,7 +19,7 @@ def exact_match(prediction: str, target: str) -> bool:
 def score_file(path: Path) -> dict[str, float]:
     rows = load_jsonl(path)
     if not rows:
-        return {"efficacy": 0.0, "generalization": 0.0, "specificity": 0.0, "n_edits": 0.0}
+        return {"efficacy": 0.0, "generalization": 0.0, "specificity": 0.0}
     eff = [exact_match(r.get("edit_prediction", ""), r["target"]) for r in rows]
     gen = [exact_match(r.get("generalization_prediction", ""), r["target"]) for r in rows]
     spe = [exact_match(r.get("unrelated_prediction", ""), r["unrelated_target"]) for r in rows]
@@ -27,7 +27,6 @@ def score_file(path: Path) -> dict[str, float]:
         "efficacy": 100.0 * sum(eff) / len(eff),
         "generalization": 100.0 * sum(gen) / len(gen),
         "specificity": 100.0 * sum(spe) / len(spe),
-        "n_edits": float(len(rows)),
     }
 
 
@@ -41,9 +40,9 @@ def main() -> None:
     results = {}
     baseline_scores = score_file(Path(args.baseline_dir) / "predictions.jsonl")
     ultra_scores = score_file(Path(args.ultraedit_dir) / "predictions.jsonl")
-    if baseline_scores["n_edits"] > 0:
+    if Path(args.baseline_dir, "predictions.jsonl").exists():
         results["vanilla"] = baseline_scores
-    if ultra_scores["n_edits"] > 0:
+    if Path(args.ultraedit_dir, "predictions.jsonl").exists():
         results["ultraedit"] = ultra_scores
     scores = {"experiments": {"scaled_lifelong_qa": {"results": results}}}
     out = Path(args.output)

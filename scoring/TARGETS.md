@@ -2,14 +2,14 @@
 
 ## Primary: scaled_lifelong_qa
 
-Tests whether a post-edit language model answers edited factual QA prompts correctly after all editing turns.
+Tests whether a post-edit language model answers UltraEditBench factual QA prompts correctly after all editing turns.
 
 - **Metric**: efficacy (higher is better)
 - **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`
 
 ## Constraint: scaled_lifelong_qa
 
-Tests whether the same post-edit model preserves answers on unrelated factual QA prompts.
+Tests whether the same post-edit model preserves answers on UltraEditBench unrelated factual QA prompts.
 
 - **Metric**: specificity (higher is better)
 - **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`

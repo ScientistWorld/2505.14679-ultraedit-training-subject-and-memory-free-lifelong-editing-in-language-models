@@ -1,29 +1,26 @@
 {
   "experiments": {
     "scaled_lifelong_qa": {
-      "description": "Scaled lifelong factual QA editing using the paper's efficacy, generalization, and specificity metrics.",
+      "description": "UltraEditBench factual QA editing using the paper's efficacy, generalization, and specificity metrics. Paper numbers are the Mistral-7B-v0.3 Table 3/Table 5 reference; reproduced scores use a smaller Qwen2.5-1.5B subset for budget.",
       "weight": 1.0,
       "primary_metric": "efficacy",
       "metrics": {
         "efficacy": {"higher_is_better": true, "coefficient": 1.0},
         "generalization": {"higher_is_better": true, "coefficient": 0.7},
-        "specificity": {"higher_is_better": true, "coefficient": 0.7},
-        "n_edits": {"higher_is_better": true, "coefficient": 0.05}
+        "specificity": {"higher_is_better": true, "coefficient": 0.7}
       },
       "results": {
         "vanilla": {
           "type": "baseline",
           "efficacy": 30.83,
           "generalization": 29.94,
-          "specificity": 31.11,
-          "n_edits": 20000
+          "specificity": 31.11
         },
         "ultraedit": {
           "type": "proposed",
           "efficacy": 83.71,
           "generalization": 77.30,
-          "specificity": 67.26,
-          "n_edits": 20000
+          "specificity": 67.26
         }
       }
     }

@@ -20,5 +20,6 @@ cd /home/user
 
 rm -rf outputs/vanilla_scaled outputs/ultraedit_scaled scoring/scores.json
 
+python3 -m data.prepare_ultraeditbench_subset --limit 32
 bash scripts/baseline.sh
 bash scripts/method.sh
