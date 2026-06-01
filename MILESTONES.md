@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 17:20] - core_claim_plus
+- Audited the existing reproduction with parallel subagents and local validation.
+- Updated final scoring so `scoring/scores.json` includes both the same-run vanilla baseline and UltraEdit result for the 64-edit stream.
+- Confirmed the highest honest milestone remains `core_claim_plus`; speed/VRAM and multi-dataset secondary claims are not reproduced.
+
 ### [2026-06-01 16:52] - core_claim_plus
 - Final verification confirmed the milestone is supported by artifact-derived 64-edit scores and a method implementation matching the paper's closed-form lifelong editing procedure.
 - Cleaned reusable gym packaging issues in evaluation metrics, download preparation, documentation, and generated-artifact tracking.

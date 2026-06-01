@@ -32,7 +32,7 @@ Job `a2b0720c-922` pushed the same configuration to a 64-edit stream. Vanilla sc
 
 Job `aceca033-11d` attempted to extend the same configuration to 80 edits, but the process was killed with exit code -9 before it produced a method artifact or score file. Because signal kills can bypass shell cleanup, the verified 64-edit data, prediction artifacts, and scores were restored from the job backup. The failed 80-edit attempt is not counted as progress toward a higher milestone.
 
-Final validation keeps `scoring/scores.json` focused on the reproduced UltraEdit result. The scaled Qwen2.5-1.5B unedited baseline is retained as a diagnostic in `scoring/scores_baseline.json` and in the experiment notes, but it is not reported under the paper's `vanilla` key in the final score file because the paper reference uses larger 7B models and full benchmark settings.
+Final validation now writes both the same-run scaled vanilla baseline and the reproduced UltraEdit result to `scoring/scores.json`. This keeps the benefit comparison and the specificity constraint visible in the primary machine-readable artifact; the paper-scale reference remains documented separately in `scoring/reference.json`.
 
 ## Results
 

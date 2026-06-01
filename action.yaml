@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed: core_claim_plus gym is artifact-scored, method/eval separated, URLs verified, and docs cleaned."
+notes: "Final audit passed: core_claim_plus UltraEdit gym is artifact-scored with same-run vanilla and UltraEdit results, method/eval separated, and validation clean."

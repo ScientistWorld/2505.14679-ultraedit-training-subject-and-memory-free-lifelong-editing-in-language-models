@@ -28,3 +28,8 @@ export ETA=1e-4
 export EDIT_MODULE=model.layers.22.mlp.down_proj
 bash scripts/baseline.sh
 bash scripts/method.sh
+bash scripts/evaluate.sh \
+  --data data/ultraeditbench_qa/edits.jsonl \
+  --offset 0 \
+  --max-edits 64 \
+  --require-methods vanilla ultraedit
