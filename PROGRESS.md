@@ -10,6 +10,8 @@ Continuation audit found the original 8-row synthetic benchmark was too weak for
 
 Job `9c820277-200` completed successfully on the first UltraEditBench subset. The best eta was `1e-5`, scoring vanilla at 12.5 efficacy / 18.75 generalization / 25.0 specificity and UltraEdit at 25.0 efficacy / 31.25 generalization / 31.25 specificity on 16 rows. This is a real improvement on a real benchmark subset, but the margin is still too weak to restore `core_claim`. Error inspection showed noisy and very long candidate labels dominating the closed answer set, so the subset builder now filters for short ASCII answers and the next sweep adds intermediate eta values around the previous best.
 
+Job `c4a38c59-6d5` completed on the cleaner short-answer UltraEditBench subset. The best average-composite trial scored vanilla at 31.25 efficacy / 31.25 generalization / 18.75 specificity and UltraEdit at 50.0 efficacy / 31.25 generalization / 18.75 specificity. This shows stronger efficacy without additional generalization or specificity loss, but it still does not improve transfer or locality. The next run sweeps editable layer choice and makes trial selection constraint-aware so the final artifact prefers efficacy gains that preserve generalization and specificity.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -34,7 +36,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The compact `core_claim` reproduction is packaged. Higher milestones would require adding more benchmark axes, such as additional editable layers, larger open-weight backbones, or broader factual-edit datasets while preserving the same artifact-only evaluator.
+The current real UltraEditBench-subset run supports `method_runs` but not yet `core_claim`: efficacy improves, while generalization and specificity are only tied with vanilla in the best selected run. The next job expands the sweep over editable down-projection layers while keeping the artifact-only evaluator and real benchmark subset fixed. A `core_claim` restoration requires UltraEdit to improve edited-query efficacy while preserving or improving both paraphrase generalization and unrelated-prompt specificity against the vanilla model.
 
 ## Issues
 
@@ -45,7 +47,7 @@ The first compute submission exposed a container command mismatch (`python` miss
 ## Deviations from Paper
 
 - **Model scale**: the paper reports GPT-J, Mistral-7B, LLaMA-3-8B, Qwen2.5-7B, Phi-4-14B, and Gemma-3-27B. This reproduction starts with Qwen2.5-1.5B-Instruct to fit a short single-GPU job.
-- **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This reproduction uses a tracked compact factual QA set with the same edit/paraphrase/unrelated structure.
-- **Target form**: the paper's benchmarks contain natural factual answers. The compact QA set uses short one-word marker assignments so the single-token scaled test can expose whether the editor changes the model's first generated answer token.
-- **Paraphrase difficulty**: the compact generalization prompts are closer paraphrases than the paper's full benchmark paraphrases after the distant question-style version showed edit transfer was dominated by base-model answer priors. They remain separate from the edit prompts and are evaluated independently.
+- **Dataset scale**: the paper uses ZsRE, FEVER, WikiBigEdit, UnKE, and UltraEditBench with thousands to millions of edits. This continuation now scores a 32-row subset streamed from the public UltraEditBench release and runs the first 16 edits for short jobs.
+- **Target form**: the subset builder keeps short, clean natural answers so closed-set candidate likelihood scoring remains stable on the scaled model without replacing the editing algorithm.
+- **Paraphrase difficulty**: generalization prompts come from the UltraEditBench `rephrase` field rather than handcrafted paraphrases.
 - **Hyperparameter scale**: the paper uses `eta = 1e-6`. The scaled run now sweeps conservative coefficients because `eta = 10.0` produced measurable but unstable updates on the compact 1.5B experiment.

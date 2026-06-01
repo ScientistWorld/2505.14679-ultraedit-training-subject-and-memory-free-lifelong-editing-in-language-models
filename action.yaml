@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Previous real-subset job improved over vanilla but too weakly for core_claim. This job reruns the eta sweep on a cleaner short-answer UltraEditBench subset with intermediate eta values around the prior best."
+notes: "Cleaner subset improved efficacy but not transfer/locality. This job sweeps editable down-projection layer choices and uses constraint-aware best-run selection."

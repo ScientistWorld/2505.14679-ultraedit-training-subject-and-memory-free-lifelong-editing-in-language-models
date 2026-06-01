@@ -18,11 +18,33 @@ def composite(result: dict[str, float]) -> float:
     ) / 3.0
 
 
-def trial_eta(outputs_dir: Path, tag: str) -> float:
-    info_path = outputs_dir / f"ultraedit_eta_{tag}" / "run_info.json"
+def trial_info(outputs_dir: Path, trial_tag: str) -> dict:
+    info_path = outputs_dir / f"ultraedit_trial_{trial_tag}" / "run_info.json"
     if not info_path.exists():
-        return float("inf")
-    return float(load_json(info_path).get("eta", float("inf")))
+        info_path = outputs_dir / f"ultraedit_eta_{trial_tag}" / "run_info.json"
+    if not info_path.exists():
+        return {"eta": float("inf"), "modules": []}
+    return load_json(info_path)
+
+
+def trial_key(row: dict, baseline: dict[str, float] | None) -> tuple:
+    result = row["ultraedit"]
+    comp = row["composite"]
+    if baseline:
+        keeps_generalization = result.get("generalization", 0.0) >= baseline.get("generalization", 0.0)
+        keeps_specificity = result.get("specificity", 0.0) >= baseline.get("specificity", 0.0)
+        improves_efficacy = result.get("efficacy", 0.0) > baseline.get("efficacy", 0.0)
+        constraint_ok = keeps_generalization and keeps_specificity and improves_efficacy
+    else:
+        constraint_ok = False
+    return (
+        1 if constraint_ok else 0,
+        float(result.get("efficacy", 0.0)),
+        float(result.get("specificity", 0.0)),
+        float(result.get("generalization", 0.0)),
+        comp,
+        -float(row.get("eta", float("inf"))),
+    )
 
 
 def main() -> None:
@@ -37,31 +59,40 @@ def main() -> None:
     outputs_dir = Path(args.outputs_dir)
     rows = []
     best = None
-    for path in sorted(scoring_dir.glob("scores_eta_*.json")):
+    score_paths = sorted(scoring_dir.glob("scores_trial_*.json"))
+    if not score_paths:
+        score_paths = sorted(scoring_dir.glob("scores_eta_*.json"))
+    for path in score_paths:
         scores = load_json(path)
         results = scores["experiments"]["scaled_lifelong_qa"]["results"]
         result = results.get("ultraedit", results.get("ultraedit_scaled", {}))
-        tag = path.stem.removeprefix("scores_eta_")
+        baseline = results.get("vanilla")
+        tag = path.stem.removeprefix("scores_trial_").removeprefix("scores_eta_")
+        info = trial_info(outputs_dir, tag)
         row = {
             "tag": tag,
-            "eta": trial_eta(outputs_dir, tag),
+            "eta": float(info.get("eta", float("inf"))),
+            "modules": info.get("modules", []),
             "score_file": str(path),
             "composite": composite(result),
+            "baseline": baseline,
             "ultraedit": result,
         }
         rows.append(row)
-        if best is None or (row["composite"], -row["eta"]) > (best["composite"], -best["eta"]):
+        if best is None or trial_key(row, baseline) > trial_key(best, best.get("baseline")):
             best = row
 
     if best is None:
-        raise SystemExit("No scoring/scores_eta_*.json files found")
+        raise SystemExit("No scoring/scores_trial_*.json or scoring/scores_eta_*.json files found")
 
     best_scores = load_json(Path(best["score_file"]))
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(best_scores, indent=2) + "\n")
 
-    best_dir = outputs_dir / f"ultraedit_eta_{best['tag']}"
+    best_dir = outputs_dir / f"ultraedit_trial_{best['tag']}"
+    if not best_dir.exists():
+        best_dir = outputs_dir / f"ultraedit_eta_{best['tag']}"
     target_dir = outputs_dir / "ultraedit_scaled"
     if best_dir.exists():
         if target_dir.exists():
