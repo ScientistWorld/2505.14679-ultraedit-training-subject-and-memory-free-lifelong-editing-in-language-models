@@ -3,13 +3,13 @@
     "scaled_lifelong_qa": {
       "results": {
         "vanilla": {
-          "efficacy": 31.25,
-          "generalization": 31.25,
-          "specificity": 18.75
+          "efficacy": 21.875,
+          "generalization": 21.875,
+          "specificity": 21.875
         },
         "ultraedit": {
-          "efficacy": 37.5,
-          "generalization": 43.75,
+          "efficacy": 31.25,
+          "generalization": 28.125,
           "specificity": 18.75
         }
       }
