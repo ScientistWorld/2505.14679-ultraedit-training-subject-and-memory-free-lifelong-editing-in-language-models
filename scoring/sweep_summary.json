@@ -1,142 +1,42 @@
 {
   "best": {
-    "tag": "l22_t16_1em4",
+    "tag": "l22_64_t16_1em4",
     "eta": 0.0001,
     "modules": [
       "model.layers.22.mlp.down_proj"
     ],
-    "score_file": "scoring/scores_trial_l22_t16_1em4.json",
-    "composite": 48.958333333333336,
+    "score_file": "scoring/scores_trial_l22_64_t16_1em4.json",
+    "composite": 33.854166666666664,
     "baseline": {
-      "efficacy": 21.875,
-      "generalization": 21.875,
-      "specificity": 21.875
+      "efficacy": 10.9375,
+      "generalization": 7.8125,
+      "specificity": 14.0625
     },
     "ultraedit": {
-      "efficacy": 65.625,
-      "generalization": 56.25,
-      "specificity": 25.0
+      "efficacy": 45.3125,
+      "generalization": 40.625,
+      "specificity": 15.625
     },
     "constraint_ok": true
   },
   "trials": [
     {
-      "tag": "l22_t16_1em4",
+      "tag": "l22_64_t16_1em4",
       "eta": 0.0001,
       "modules": [
         "model.layers.22.mlp.down_proj"
       ],
-      "score_file": "scoring/scores_trial_l22_t16_1em4.json",
-      "composite": 48.958333333333336,
+      "score_file": "scoring/scores_trial_l22_64_t16_1em4.json",
+      "composite": 33.854166666666664,
       "baseline": {
-        "efficacy": 21.875,
-        "generalization": 21.875,
-        "specificity": 21.875
+        "efficacy": 10.9375,
+        "generalization": 7.8125,
+        "specificity": 14.0625
       },
       "ultraedit": {
-        "efficacy": 65.625,
-        "generalization": 56.25,
-        "specificity": 25.0
-      },
-      "constraint_ok": true
-    },
-    {
-      "tag": "l22_t16_3em5",
-      "eta": 3e-05,
-      "modules": [
-        "model.layers.22.mlp.down_proj"
-      ],
-      "score_file": "scoring/scores_trial_l22_t16_3em5.json",
-      "composite": 33.333333333333336,
-      "baseline": {
-        "efficacy": 21.875,
-        "generalization": 21.875,
-        "specificity": 21.875
-      },
-      "ultraedit": {
-        "efficacy": 37.5,
-        "generalization": 37.5,
-        "specificity": 25.0
-      },
-      "constraint_ok": true
-    },
-    {
-      "tag": "l22_t4_1em4",
-      "eta": 0.0001,
-      "modules": [
-        "model.layers.22.mlp.down_proj"
-      ],
-      "score_file": "scoring/scores_trial_l22_t4_1em4.json",
-      "composite": 37.5,
-      "baseline": {
-        "efficacy": 21.875,
-        "generalization": 21.875,
-        "specificity": 21.875
-      },
-      "ultraedit": {
-        "efficacy": 46.875,
-        "generalization": 46.875,
-        "specificity": 18.75
-      },
-      "constraint_ok": false
-    },
-    {
-      "tag": "l22_t4_3em5",
-      "eta": 3e-05,
-      "modules": [
-        "model.layers.22.mlp.down_proj"
-      ],
-      "score_file": "scoring/scores_trial_l22_t4_3em5.json",
-      "composite": 26.041666666666668,
-      "baseline": {
-        "efficacy": 21.875,
-        "generalization": 21.875,
-        "specificity": 21.875
-      },
-      "ultraedit": {
-        "efficacy": 31.25,
-        "generalization": 28.125,
-        "specificity": 18.75
-      },
-      "constraint_ok": false
-    },
-    {
-      "tag": "l22_t8_1em4",
-      "eta": 0.0001,
-      "modules": [
-        "model.layers.22.mlp.down_proj"
-      ],
-      "score_file": "scoring/scores_trial_l22_t8_1em4.json",
-      "composite": 41.666666666666664,
-      "baseline": {
-        "efficacy": 21.875,
-        "generalization": 21.875,
-        "specificity": 21.875
-      },
-      "ultraedit": {
-        "efficacy": 56.25,
-        "generalization": 50.0,
-        "specificity": 18.75
-      },
-      "constraint_ok": false
-    },
-    {
-      "tag": "l22_t8_3em5",
-      "eta": 3e-05,
-      "modules": [
-        "model.layers.22.mlp.down_proj"
-      ],
-      "score_file": "scoring/scores_trial_l22_t8_3em5.json",
-      "composite": 30.208333333333332,
-      "baseline": {
-        "efficacy": 21.875,
-        "generalization": 21.875,
-        "specificity": 21.875
-      },
-      "ultraedit": {
-        "efficacy": 34.375,
-        "generalization": 34.375,
-        "specificity": 21.875
+        "efficacy": 45.3125,
+        "generalization": 40.625,
+        "specificity": 15.625
       },
       "constraint_ok": true
     }
