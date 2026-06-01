@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-06-01 15:04] - core_claim_plus
+- Job `399a307b-685` found a constraint-preserving 32-edit stream over rows 0-31.
+- UltraEdit improved efficacy from 21.875 to 65.625 and generalization from 21.875 to 56.25 while improving specificity from 21.875 to 25.0.
+
 ### [2026-06-01 14:18] - core_claim_plus
 - Job `ea5cb66d-912` found a constraint-preserving held-out rows 16-31 result.
 - UltraEdit improved efficacy and generalization from 18.75 to 56.25 while preserving specificity at 31.25.
@@ -21,4 +25,4 @@
 - Current turn tightened evaluator artifact checks and prepared a paper-style Qwen gate/up module sweep for 32 edits.
 
 ## Stop Justification
-- Not stopping. Current packaged artifacts satisfy `core_claim_plus`; the next job attempts a single 32-edit stream while preserving the same constraints.
+- Not stopping. Current packaged artifacts satisfy `core_claim_plus`; the next job attempts a single 64-edit stream while preserving the same constraints.
