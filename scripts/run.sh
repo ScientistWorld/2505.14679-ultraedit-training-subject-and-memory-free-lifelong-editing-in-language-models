@@ -13,4 +13,9 @@ set -e
 
 cd /home/user
 
+export MAX_EDITS=32
+export TURN_SIZE=4
+export MODULE_SPECS="l22=model.layers.22.mlp.down_proj"
+export ETAS="3e-5 1e-4 3e-4"
+
 bash scripts/sweep_eta.sh

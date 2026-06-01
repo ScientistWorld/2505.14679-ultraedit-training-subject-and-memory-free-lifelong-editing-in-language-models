@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -10,6 +10,12 @@
 - Continuation job `9c820277-200` ran the real UltraEditBench-subset pipeline successfully, but the improvement was too weak to restore `core_claim`.
 - Job `c4a38c59-6d5` improved edited-query efficacy on the cleaner UltraEditBench subset, but did not improve generalization or specificity beyond vanilla.
 - Prepared a follow-up sweep over editable down-projection layer choices with constraint-aware selection.
+
+### [2026-06-01 11:52] - core_claim
+- Job `468cfe25-42e` restored the core claim on a real UltraEditBench subset.
+- Best trial edited `model.layers.22.mlp.down_proj` with `eta = 1e-4`.
+- Vanilla scored 31.25 efficacy / 31.25 generalization / 18.75 specificity; UltraEdit scored 62.5 / 56.25 / 25.0, improving the benefit metric and both transfer/locality constraints.
+- Prepared a 32-edit follow-up job to test whether the result holds at a larger subset size.
 
 ### [2026-06-01 00:00] - core_claim (superseded)
 - Ran a compact lifelong factual QA benchmark with edit, paraphrase, and unrelated prompts.

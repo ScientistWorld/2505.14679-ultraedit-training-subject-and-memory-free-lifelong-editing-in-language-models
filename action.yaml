@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Cleaner subset improved efficacy but not transfer/locality. This job sweeps editable down-projection layer choices and uses constraint-aware best-run selection."
+milestone: core_claim
+notes: "Core claim restored on 16 real UltraEditBench examples. This job reruns the successful l22 down-projection family on 32 examples to test a larger subset for core_claim_plus."

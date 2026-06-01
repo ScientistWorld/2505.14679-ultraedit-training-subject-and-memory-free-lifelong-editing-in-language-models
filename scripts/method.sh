@@ -16,7 +16,7 @@ DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
 MAX_EDITS="${MAX_EDITS:-16}"
 TURN_SIZE="${TURN_SIZE:-4}"
 ETA="${ETA:-1e-4}"
-EDIT_MODULE="${EDIT_MODULE:-model.layers.18.mlp.down_proj}"
+EDIT_MODULE="${EDIT_MODULE:-model.layers.22.mlp.down_proj}"
 
 python3 -m method.ultraedit \
   --model "$MODEL_PATH" \

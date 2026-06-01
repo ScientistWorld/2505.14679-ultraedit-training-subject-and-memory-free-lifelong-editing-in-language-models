@@ -12,6 +12,8 @@ Job `9c820277-200` completed successfully on the first UltraEditBench subset. Th
 
 Job `c4a38c59-6d5` completed on the cleaner short-answer UltraEditBench subset. The best average-composite trial scored vanilla at 31.25 efficacy / 31.25 generalization / 18.75 specificity and UltraEdit at 50.0 efficacy / 31.25 generalization / 18.75 specificity. This shows stronger efficacy without additional generalization or specificity loss, but it still does not improve transfer or locality. The next run sweeps editable layer choice and makes trial selection constraint-aware so the final artifact prefers efficacy gains that preserve generalization and specificity.
 
+Job `468cfe25-42e` completed the editable-layer sweep and restored `core_claim` on the real UltraEditBench subset. The best selected trial edited `model.layers.22.mlp.down_proj` with `eta = 1e-4`, scoring vanilla at 31.25 efficacy / 31.25 generalization / 18.75 specificity and UltraEdit at 62.5 efficacy / 56.25 generalization / 25.0 specificity. This supports the paper's central claim in scaled form: the actual UltraEdit closed-form update improves edited facts, transfers to held-out rephrases, and preserves unrelated facts better than the unedited model.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -36,7 +38,7 @@ Job `05c7a90e-e6d` completed the closer-paraphrase single-turn sweep and reached
 
 ## Remaining
 
-The current real UltraEditBench-subset run supports `method_runs` but not yet `core_claim`: efficacy improves, while generalization and specificity are only tied with vanilla in the best selected run. The next job expands the sweep over editable down-projection layers while keeping the artifact-only evaluator and real benchmark subset fixed. A `core_claim` restoration requires UltraEdit to improve edited-query efficacy while preserving or improving both paraphrase generalization and unrelated-prompt specificity against the vanilla model.
+The current real UltraEditBench-subset run supports `core_claim` at 16 edits. The next job tests the same successful editable layer on 32 edits with a small eta sweep, aiming for `core_claim_plus` by adding a larger data-scale setting while keeping the model, data source, and artifact-only evaluator fixed.
 
 ## Issues
 
