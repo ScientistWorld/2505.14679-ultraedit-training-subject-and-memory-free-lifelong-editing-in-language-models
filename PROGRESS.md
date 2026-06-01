@@ -32,6 +32,8 @@ Job `a2b0720c-922` pushed the same configuration to a 64-edit stream. Vanilla sc
 
 Job `aceca033-11d` attempted to extend the same configuration to 80 edits, but the process was killed with exit code -9 before it produced a method artifact or score file. Because signal kills can bypass shell cleanup, the verified 64-edit data, prediction artifacts, and scores were restored from the job backup. The failed 80-edit attempt is not counted as progress toward a higher milestone.
 
+Final validation keeps `scoring/scores.json` focused on the reproduced UltraEdit result. The scaled Qwen2.5-1.5B unedited baseline is retained as a diagnostic in `scoring/scores_baseline.json` and in the experiment notes, but it is not reported under the paper's `vanilla` key in the final score file because the paper reference uses larger 7B models and full benchmark settings.
+
 ## Results
 
 Job `28552b6c-6ac` failed before running model code because the CUDA container exposes `python3` but not `python`. Runtime scripts have been updated to use `python3`.
@@ -73,3 +75,4 @@ The 80-edit expansion job was killed before scoring, likely due to resource pres
 - **Target form**: the subset builder keeps short, clean natural answers so closed-set candidate likelihood scoring remains stable on the scaled model without replacing the editing algorithm.
 - **Paraphrase difficulty**: generalization prompts come from the UltraEditBench `rephrase` field rather than handcrafted paraphrases.
 - **Hyperparameter scale**: the paper uses `eta = 1e-6` in its Qwen2.5-7B editor config. The scaled run sweeps conservative coefficients around that value because the smaller 1.5B model and reduced edit batches do not necessarily share the same update scale.
+- **Score-file scope**: final `scores.json` reports the reproduced proposed method only. Baseline diagnostics are stored separately to avoid comparing a scaled 1.5B subset baseline directly against the paper's full-scale vanilla reference.

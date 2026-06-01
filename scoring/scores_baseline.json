@@ -1,0 +1,13 @@
+{
+  "experiments": {
+    "scaled_lifelong_qa": {
+      "results": {
+        "vanilla": {
+          "efficacy": 10.9375,
+          "generalization": 7.8125,
+          "specificity": 14.0625
+        }
+      }
+    }
+  }
+}

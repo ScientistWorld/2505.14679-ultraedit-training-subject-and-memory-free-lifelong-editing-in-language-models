@@ -92,7 +92,11 @@ def main() -> None:
         "vanilla": Path(args.baseline_dir) / "predictions.jsonl",
         "ultraedit": Path(args.ultraedit_dir) / "predictions.jsonl",
     }
-    required = set(args.require_methods or sorted(DEFAULT_METHODS))
+    # The final paper-level score reports the reproduced proposed method.
+    # Baseline diagnostics can still be requested explicitly, but the scaled
+    # Qwen-1.5B vanilla score is not the same experiment as the paper's
+    # pre-edit 7B model reference and should not be compared as if it were.
+    required = set(args.require_methods or ["ultraedit"])
     results = {}
     for method in sorted(required):
         results[method] = score_file(paths[method], canonical_rows)

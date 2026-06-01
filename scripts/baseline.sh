@@ -22,6 +22,7 @@ OUTPUT_DIR="${OUTPUT_DIR:-outputs/vanilla_scaled}"
 DATA_PATH="${DATA_PATH:-data/ultraeditbench_qa/edits.jsonl}"
 DATA_OFFSET="${DATA_OFFSET:-0}"
 MAX_EDITS="${MAX_EDITS:-64}"
+SCORES_OUTPUT="${SCORES_OUTPUT:-scoring/scores_baseline.json}"
 
 python3 -m baseline.vanilla \
   --model "$MODEL_PATH" \
@@ -30,4 +31,9 @@ python3 -m baseline.vanilla \
   --offset "$DATA_OFFSET" \
   --max-edits "$MAX_EDITS"
 
-bash scripts/evaluate.sh --data "$DATA_PATH" --offset "$DATA_OFFSET" --max-edits "$MAX_EDITS" --require-methods vanilla
+bash scripts/evaluate.sh \
+  --data "$DATA_PATH" \
+  --offset "$DATA_OFFSET" \
+  --max-edits "$MAX_EDITS" \
+  --output "$SCORES_OUTPUT" \
+  --require-methods vanilla

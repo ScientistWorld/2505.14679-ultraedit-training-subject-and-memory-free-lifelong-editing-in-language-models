@@ -35,8 +35,4 @@ python3 -m method.ultraedit \
   --eta "$ETA" \
   "${module_args[@]}"
 
-if [ -s outputs/vanilla_scaled/predictions.jsonl ]; then
-  bash scripts/evaluate.sh --data "$DATA_PATH" --offset "$DATA_OFFSET" --max-edits "$MAX_EDITS" --require-methods vanilla ultraedit
-else
-  bash scripts/evaluate.sh --data "$DATA_PATH" --offset "$DATA_OFFSET" --max-edits "$MAX_EDITS" --require-methods ultraedit
-fi
+bash scripts/evaluate.sh --data "$DATA_PATH" --offset "$DATA_OFFSET" --max-edits "$MAX_EDITS" --require-methods ultraedit

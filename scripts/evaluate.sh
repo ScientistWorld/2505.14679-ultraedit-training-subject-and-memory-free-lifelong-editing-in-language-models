@@ -16,7 +16,8 @@
 #
 # Example usage:
 #   ./evaluate.sh
-#   ./evaluate.sh --data data/ultraeditbench_qa/edits.jsonl --offset 0 --max-edits 64 --require-methods vanilla ultraedit
+#   ./evaluate.sh --data data/ultraeditbench_qa/edits.jsonl --offset 0 --max-edits 64 --require-methods ultraedit
+#   ./evaluate.sh --output scoring/scores_baseline.json --require-methods vanilla
 #
 # Called from run.sh after training, or independently.
 
