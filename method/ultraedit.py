@@ -1,246 +1,256 @@
+"""UltraEdit: training-, subject- and memory-free lifelong editing (Gu et al.).
+
+Faithful to Algorithm 1 / Eqs. 1-7 of the paper and to the released code
+(github.com/XiaojieGu/UltraEdit, ``editor/ultraedit.py``, ``token: ans``):
+
+* For every edit request (x, y) a forward pass records, at each editable
+  module, the module input h (hidden state) and a backward pass on the
+  answer cross-entropy records the gradient of the loss with respect to the
+  module output (grad y), both at every position that predicts an answer
+  token (the unmasked label positions).
+* z = [h || grad y].  Lifelong normalisation keeps running mean / std of z
+  over every feature seen so far (Eqs. 1-3), one statistic per module shape,
+  shared by all modules of that shape as in the released code; the current
+  turn's features are added before they are normalised.
+* z_hat = (z - mu) / (sigma + eps) is split into [h~ || v~] and the update
+  direction is v = -eta * ||h~||^2 * v~ (Eq. 5).
+* Delta = (H^T H + I)^-1 H^T V with the *unnormalised* hidden states H
+  (Eq. 7); W <- W + Delta^T.
+
+Options exist only to run the paper's ablations (``norm``: none / frozen;
+Table 4) and the gym's earlier simplified setting (``positions='first'``).
+``preserve_lambda`` adds an explicit key-covariance term (an experimental
+variant, not the paper's method; 0 disables it).
+"""
 from __future__ import annotations
 
-import argparse
 import json
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import torch
+import torch.nn.functional as F
 from torch import Tensor
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from data.prediction import evaluate_rows, load_jsonl
+EPS = float(torch.finfo(torch.float32).eps)
+
+MODULE_PRESETS = {
+    # Paper Table 10, Qwen2.5-7B-Instruct on UltraEditBench: layers 18-26 gate_proj + up_proj.
+    # Qwen2.5-1.5B-Instruct has the same depth (28 layers), so the indices carry over.
+    "qwen2.5-paper": [f"model.layers.{i}.mlp.gate_proj" for i in range(18, 27)]
+    + [f"model.layers.{i}.mlp.up_proj" for i in range(18, 27)],
+    # The gym's earlier simplified setting (single down-projection).
+    "l22-down": ["model.layers.22.mlp.down_proj"],
+}
 
 
-@dataclass
-class RunningStats:
-    count: int = 0
-    mean: Tensor | None = None
-    m2: Tensor | None = None
+def resolve_modules(spec: str) -> list[str]:
+    if spec in MODULE_PRESETS:
+        return list(MODULE_PRESETS[spec])
+    return [s for s in spec.split(",") if s]
 
-    def update(self, batch: Tensor) -> None:
-        batch = batch.detach().float()
-        if batch.ndim != 2 or batch.shape[0] == 0:
+
+def encode_rows(tokenizer, rows: list[dict]) -> list[tuple[list[int], list[int]]]:
+    out = []
+    for r in rows:
+        p = tokenizer(r["prompt"], add_special_tokens=True)["input_ids"]
+        a = tokenizer(r["target"], add_special_tokens=False)["input_ids"]
+        if not p or not a:
+            raise ValueError(f"empty prompt/target tokens for row {r.get('id')}")
+        out.append((list(p), list(a)))
+    return out
+
+
+def make_batch(pairs, pad_id: int, device, positions: str = "all"):
+    """Inputs = prompt + answer[:-1]; labels at the positions that predict answer tokens."""
+    seqs = [p + a[:-1] for p, a in pairs]
+    B, L = len(seqs), max(len(s) for s in seqs)
+    ids = torch.full((B, L), pad_id, dtype=torch.long)
+    att = torch.zeros((B, L), dtype=torch.long)
+    labels = torch.full((B, L), -100, dtype=torch.long)
+    sel = torch.zeros((B, L), dtype=torch.bool)
+    for b, ((p, a), s) in enumerate(zip(pairs, seqs)):
+        ids[b, : len(s)] = torch.tensor(s)
+        att[b, : len(s)] = 1
+        start = len(p) - 1
+        labels[b, start : start + len(a)] = torch.tensor(a)
+        if positions == "first":
+            sel[b, start] = True
+        else:
+            sel[b, start : start + len(a)] = True
+    return ids.to(device), att.to(device), labels.to(device), sel.to(device)
+
+
+class LifelongNormalizer:
+    """Running mean / std over editing features (paper Eqs. 1-3)."""
+
+    def __init__(self) -> None:
+        self.n = 0
+        self.mean: Tensor | None = None
+        self.m2: Tensor | None = None
+
+    def update(self, x: Tensor) -> None:
+        m = x.shape[0]
+        if m == 0:
             return
-        b_count = batch.shape[0]
-        b_mean = batch.mean(dim=0)
-        b_m2 = ((batch - b_mean) ** 2).sum(dim=0)
-        if self.mean is None or self.m2 is None:
-            self.count = b_count
-            self.mean = b_mean
-            self.m2 = b_m2
+        x = x.double()
+        bmean = x.mean(0)
+        bm2 = ((x - bmean) ** 2).sum(0)
+        if self.n == 0:
+            self.mean, self.m2, self.n = bmean, bm2, m
             return
-        delta = b_mean - self.mean
-        total = self.count + b_count
-        self.mean = self.mean + delta * (b_count / total)
-        self.m2 = self.m2 + b_m2 + delta.pow(2) * self.count * b_count / total
-        self.count = total
+        delta = bmean - self.mean
+        total = self.n + m
+        self.mean = self.mean + delta * (m / total)
+        self.m2 = self.m2 + bm2 + delta.pow(2) * (self.n * m / total)
+        self.n = total
 
-    def normalize(self, batch: Tensor, eps: float) -> Tensor:
-        if self.mean is None or self.m2 is None or self.count < 2:
-            return batch.float()
-        var = self.m2 / max(self.count - 1, 1)
-        std = torch.sqrt(torch.clamp(var, min=eps))
-        return (batch.float() - self.mean.to(batch.device)) / (std.to(batch.device) + eps)
+    def normalize(self, x: Tensor) -> Tensor:
+        std = torch.sqrt(self.m2 / (self.n - 1 + EPS))
+        return (x - self.mean.float()) / (std.float() + EPS)
 
 
 class UltraEditor:
     def __init__(
         self,
-        model: torch.nn.Module,
-        tokenizer: Any,
+        model,
+        tokenizer,
         module_names: list[str],
         eta: float,
-        eps: float = 1e-5,
-        dtype: torch.dtype = torch.float32,
+        norm: str = "lifelong",
+        positions: str = "all",
+        chunk: int = 50,
+        preserve_lambda: float = 0.0,
+        preserve_rows: list[dict] | None = None,
     ) -> None:
-        self.model = model
-        self.tokenizer = tokenizer
-        self.eta = eta
-        self.eps = eps
-        self.dtype = dtype
-        modules = dict(model.named_modules())
-        missing = [name for name in module_names if name not in modules]
+        if norm not in ("lifelong", "frozen", "none"):
+            raise ValueError(norm)
+        self.model = model.eval()
+        self.tok = tokenizer
+        self.pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+        self.eta, self.norm, self.positions, self.chunk = eta, norm, positions, chunk
+        self.device = next(model.parameters()).device
+        for p in model.parameters():
+            p.requires_grad_(False)
+        named = dict(model.named_modules())
+        missing = [n for n in module_names if n not in named]
         if missing:
-            available = [name for name in modules if any(key in name for key in ("mlp", "fc", "proj"))]
-            raise ValueError(f"Missing editable modules {missing}. Candidate modules include: {available[:30]}")
-        self.modules = {name: modules[name] for name in module_names}
-        self.module_shapes = {
-            name: (module.weight.shape[1], module.weight.shape[0])
-            for name, module in self.modules.items()
-            if hasattr(module, "weight")
-        }
-        self.stats: dict[tuple[int, int], RunningStats] = {
-            shape: RunningStats() for shape in set(self.module_shapes.values())
-        }
+            raise ValueError(f"unknown modules {missing}")
+        self.modules = {n: named[n] for n in module_names}
+        for m in self.modules.values():
+            m.weight.requires_grad_(True)
+        self.base = {n: m.weight.detach().float().clone() for n, m in self.modules.items()}
+        self.cum = {n: torch.zeros_like(w) for n, w in self.base.items()}
+        self.shape = {n: tuple(m.weight.shape) for n, m in self.modules.items()}  # (d_out, d_in)
+        self.normalizers = {s: LifelongNormalizer() for s in set(self.shape.values())}
+        self.turn = 0
+        self.preserve_lambda = preserve_lambda
+        self.C0 = self._key_covariance(preserve_rows) if preserve_lambda > 0 else None
 
-    def _example_tensors(self, prompt: str, target: str, device: torch.device) -> tuple[dict[str, Tensor], int]:
-        prompt_ids = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=True).input_ids
-        full_ids = self.tokenizer(prompt + target, return_tensors="pt", add_special_tokens=True).input_ids
-        labels = full_ids.clone()
-        labels[:, : prompt_ids.shape[1]] = -100
-        answer_positions = (labels[0] != -100).nonzero(as_tuple=False).flatten()
-        if len(answer_positions) == 0:
-            raise ValueError(f"Target produced no tokens: {target!r}")
-        batch = {"input_ids": full_ids.to(device), "labels": labels.to(device)}
-        # Hugging Face causal LMs shift labels internally: the representation at
-        # position t predicts token t+1.  The edit should therefore use the
-        # position immediately before the first answer token, not the answer
-        # token position itself.
-        predict_pos = max(int(answer_positions[0].item()) - 1, 0)
-        return batch, predict_pos
+    # ---- feature extraction -------------------------------------------------
+    def _collect(self, pairs) -> dict[str, tuple[Tensor, Tensor]]:
+        ids, att, labels, sel = make_batch(pairs, self.pad_id, self.device, self.positions)
+        caps: dict[str, dict[str, Tensor]] = {}
+        handles = []
 
-    def _collect_one(self, prompt: str, target: str) -> dict[str, tuple[Tensor, Tensor]]:
-        device = next(self.model.parameters()).device
-        captures: dict[str, dict[str, Tensor]] = {}
-        hooks = []
+        def make_hook(name):
+            def hook(mod, inputs, output):
+                caps[name] = {"h": inputs[0].detach()[sel].float()}
 
-        batch, token_pos = self._example_tensors(prompt, target, device)
+                def grad_hook(g):
+                    caps[name]["g"] = g.detach()[sel].float()
 
-        def make_hook(name: str):
-            def hook(module, inputs, output):
-                hidden = inputs[0].detach()[0, token_pos, :].float().cpu()
-                if isinstance(output, tuple):
-                    out_tensor = output[0]
-                else:
-                    out_tensor = output
-                captures[name] = {"hidden": hidden}
+                output.register_hook(grad_hook)
 
-                def grad_hook(grad: Tensor) -> None:
-                    captures[name]["grad"] = grad.detach()[0, token_pos, :].float().cpu()
-
-                out_tensor.register_hook(grad_hook)
             return hook
 
-        for name, module in self.modules.items():
-            hooks.append(module.register_forward_hook(make_hook(name)))
-        self.model.zero_grad(set_to_none=True)
-        loss = self.model(**batch).loss
-        loss.backward()
-        for hook in hooks:
-            hook.remove()
-        result: dict[str, tuple[Tensor, Tensor]] = {}
-        for name, values in captures.items():
-            result[name] = (values["hidden"], values["grad"])
-        return result
+        for n, m in self.modules.items():
+            handles.append(m.register_forward_hook(make_hook(n)))
+        try:
+            with torch.enable_grad():
+                hidden = self.model.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state
+                mask = labels != -100
+                logits = self.model.lm_head(hidden[mask]).float()
+                loss = F.cross_entropy(logits, labels[mask], reduction="sum")
+                loss.backward()
+        finally:
+            for h in handles:
+                h.remove()
+        for m in self.modules.values():
+            m.weight.grad = None
+        return {n: (c["h"], c["g"]) for n, c in caps.items()}
 
     @torch.no_grad()
-    def _apply_module_update(self, name: str, hidden: Tensor, grad: Tensor) -> dict[str, float]:
-        module = self.modules[name]
-        if not hasattr(module, "weight"):
-            raise TypeError(f"Editable module {name} has no weight")
-        weight = module.weight
-        z = torch.cat([hidden, grad], dim=1)
-        stats = self.stats[self.module_shapes[name]]
-        stats.update(z)
-        z_hat = stats.normalize(z, self.eps)
-        h_hat = z_hat[:, : hidden.shape[1]].to(device=weight.device, dtype=torch.float32)
-        g_hat = z_hat[:, hidden.shape[1] :].to(device=weight.device, dtype=torch.float32)
-        h_solve = hidden.to(device=weight.device, dtype=torch.float32)
-        saliency = h_hat.pow(2).sum(dim=1, keepdim=True)
-        v = -self.eta * saliency * g_hat
-        eye = torch.eye(h_solve.shape[0], device=weight.device, dtype=torch.float32)
-        # Ridge identity: (H^T H + I)^-1 H^T V = H^T (H H^T + I)^-1 V.
-        # This is equivalent to Eq. 7 and keeps large MLP down-projections cheap.
-        coeff = torch.linalg.solve(h_solve @ h_solve.T + eye, v)
-        delta = h_solve.T @ coeff
-        delta_float = delta.T.to(device=weight.device, dtype=torch.float32)
-        delta_w = delta.T.to(device=weight.device, dtype=weight.dtype)
-        weight.add_(delta_w)
-        return {
-            "delta_norm": float(delta_w.float().norm().cpu()),
-            "delta_float_norm": float(delta_float.norm().cpu()),
-            "delta_abs_max": float(delta_float.abs().max().cpu()),
-            "delta_nonzero": float((delta_w != 0).sum().cpu()),
-            "hidden_norm": float(hidden.float().norm(dim=1).mean().cpu()),
-            "normalized_hidden_norm": float(h_hat.float().norm(dim=1).mean().cpu()),
-            "grad_norm": float(grad.float().norm(dim=1).mean().cpu()),
-            "normalized_grad_norm": float(g_hat.float().norm(dim=1).mean().cpu()),
-            "v_norm": float(v.float().norm(dim=1).mean().cpu()),
-            "solve_rank": float(h_solve.shape[0]),
-            "hidden_dim": float(hidden.shape[1]),
-            "output_dim": float(grad.shape[1]),
-        }
+    def _key_covariance(self, rows: list[dict] | None) -> dict[str, Tensor]:
+        """Mean outer product of module inputs over generic text (unedited model)."""
+        if not rows:
+            raise ValueError("preserve_lambda > 0 needs preserve_rows")
+        pairs = encode_rows(self.tok, rows)
+        sums = {n: torch.zeros(s[1], s[1], device=self.device) for n, s in self.shape.items()}
+        count = 0
+        for i in range(0, len(pairs), 64):
+            chunk = [(p + a, [a[-1]]) for p, a in pairs[i : i + 64]]  # full text as input
+            ids, att, _, _ = make_batch(chunk, self.pad_id, self.device)
+            keep = att.bool()
+            caps = {}
+            handles = [
+                m.register_forward_hook(lambda mod, inp, out, n=n: caps.__setitem__(n, inp[0][keep].float()))
+                for n, m in self.modules.items()
+            ]
+            try:
+                self.model.model(input_ids=ids, attention_mask=att, use_cache=False)
+            finally:
+                for h in handles:
+                    h.remove()
+            for n, k in caps.items():
+                sums[n] += k.T @ k
+            count += int(keep.sum())
+        return {n: s / count for n, s in sums.items()}
 
-    def edit_batch(self, batch: list[dict[str, str]]) -> dict[str, Any]:
-        per_module: dict[str, list[tuple[Tensor, Tensor]]] = {name: [] for name in self.modules}
-        self.model.train()
-        for row in batch:
-            captured = self._collect_one(row["edit_prompt"], row["target"])
-            for name, pair in captured.items():
-                per_module[name].append(pair)
-        update_info = {}
-        for name, pairs in per_module.items():
-            hidden = torch.stack([p[0] for p in pairs], dim=0)
-            grad = torch.stack([p[1] for p in pairs], dim=0)
-            update_info[name] = self._apply_module_update(name, hidden, grad)
-        return update_info
+    # ---- one editing turn ---------------------------------------------------
+    def edit_turn(self, rows: list[dict]) -> None:
+        pairs = encode_rows(self.tok, rows)
+        hs: dict[str, list[Tensor]] = {n: [] for n in self.modules}
+        gs: dict[str, list[Tensor]] = {n: [] for n in self.modules}
+        for i in range(0, len(pairs), self.chunk):
+            for n, (h, g) in self._collect(pairs[i : i + self.chunk]).items():
+                hs[n].append(h)
+                gs[n].append(g)
+        H = {n: torch.cat(v) for n, v in hs.items()}
+        G = {n: torch.cat(v) for n, v in gs.items()}
+        if self.norm == "lifelong" or (self.norm == "frozen" and self.turn == 0):
+            for n in self.modules:
+                self.normalizers[self.shape[n]].update(torch.cat([H[n], G[n]], 1))
+        with torch.no_grad():
+            for n, m in self.modules.items():
+                h, g = H[n], G[n]
+                d_in = h.shape[1]
+                z = torch.cat([h, g], 1)
+                z_hat = z if self.norm == "none" else self.normalizers[self.shape[n]].normalize(z)
+                h_t, v_t = z_hat[:, :d_in], z_hat[:, d_in:]
+                v = -self.eta * h_t.pow(2).sum(1, keepdim=True) * v_t
+                if self.C0 is None and h.shape[0] < d_in:
+                    # (H^T H + I)^-1 H^T V == H^T (H H^T + I)^-1 V  (push-through identity)
+                    eye = torch.eye(h.shape[0], device=h.device)
+                    delta = h.T @ torch.linalg.solve(h @ h.T + eye, v)
+                else:
+                    A = h.T @ h + torch.eye(d_in, device=h.device)
+                    if self.C0 is not None:
+                        A = A + self.preserve_lambda * self.C0[n]
+                    delta = torch.linalg.solve(A, h.T @ v)
+                self.cum[n] += delta.T
+                m.weight.copy_((self.base[n] + self.cum[n]).to(m.weight.dtype))
+        self.turn += 1
 
-
-def infer_default_modules(model: torch.nn.Module, limit: int) -> list[str]:
-    names = []
-    for name, module in model.named_modules():
-        if isinstance(module, torch.nn.Linear) and ("mlp" in name or "feed_forward" in name):
-            names.append(name)
-    if not names:
-        names = [name for name, module in model.named_modules() if isinstance(module, torch.nn.Linear)]
-    return names[-limit:]
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--data", default="data/scaled_qa/edits.jsonl")
-    parser.add_argument("--output-dir", default="outputs/ultraedit_scaled")
-    parser.add_argument("--module", action="append", default=[])
-    parser.add_argument("--module-limit", type=int, default=1)
-    parser.add_argument("--eta", type=float, default=1e-3)
-    parser.add_argument("--turn-size", type=int, default=2)
-    parser.add_argument("--offset", type=int, default=0)
-    parser.add_argument("--max-edits", type=int, default=8)
-    parser.add_argument("--device", default="auto")
-    args = parser.parse_args()
-
-    out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rows = load_jsonl(Path(args.data))[args.offset : args.offset + args.max_edits]
-
-    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    device_map = "auto" if args.device == "auto" else None
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model,
-        local_files_only=True,
-        trust_remote_code=True,
-        torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-        device_map=device_map,
-    )
-    if args.device != "auto":
-        model.to(args.device)
-    modules = args.module or infer_default_modules(model, args.module_limit)
-    before = evaluate_rows(model, tokenizer, rows)
-    editor = UltraEditor(model, tokenizer, modules, eta=args.eta)
-    turns = []
-    for start in range(0, len(rows), args.turn_size):
-        batch = rows[start : start + args.turn_size]
-        info = editor.edit_batch(batch)
-        turns.append({"start": start, "count": len(batch), "updates": info})
-    after = evaluate_rows(model, tokenizer, rows)
-    (out_dir / "predictions_before.jsonl").write_text("\n".join(json.dumps(x) for x in before) + "\n")
-    (out_dir / "predictions.jsonl").write_text("\n".join(json.dumps(x) for x in after) + "\n")
-    (out_dir / "run_info.json").write_text(json.dumps({
-        "model": args.model,
-        "data": args.data,
-        "offset": args.offset,
-        "modules": modules,
-        "eta": args.eta,
-        "turn_size": args.turn_size,
-        "max_edits": len(rows),
-        "turns": turns,
-    }, indent=2))
+    def delta(self) -> dict[str, Tensor]:
+        return {f"{n}.weight": c for n, c in self.cum.items()}
 
 
-if __name__ == "__main__":
-    main()
+def load_jsonl(path: str | Path, limit: int | None = None) -> list[dict]:
+    rows = []
+    with open(path) as f:
+        for line in f:
+            if line.strip():
+                rows.append(json.loads(line))
+                if limit is not None and len(rows) >= limit:
+                    break
+    return rows

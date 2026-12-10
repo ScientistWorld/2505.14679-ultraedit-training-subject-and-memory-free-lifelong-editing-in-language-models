@@ -1,58 +1,55 @@
 {
   "experiments": {
-    "scaled_lifelong_qa": {
-      "description": "UltraEditBench factual QA editing using the paper's efficacy, generalization, and specificity metrics. Paper numbers are the Mistral-7B-v0.3 Table 3/Table 5 reference; reproduced scores use a smaller Qwen2.5-1.5B subset for budget.",
+    "ultraeditbench_lifelong_20k": {
+      "description": "Lifelong editing of Qwen2.5-1.5B-Instruct with 20,000 UltraEditBench edits in turns of 100 (the paper's edit count and turn size; the model is scaled down from the paper's 7B+ backbones). The method is run by the evaluator on a hidden stream and its returned weight delta is scored with teacher-forced token-level top-1 accuracy, the paper's protocol. Specificity is measured as agreement with the unedited model on unrelated probes (the paper compares to the unrelated gold answer; see _paper_reported), so paper specificity values are not on this scale.",
       "weight": 1.0,
       "primary_metric": "efficacy",
       "metrics": {
         "efficacy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Exact-match success on edited prompts."
+          "description": "Token-level top-1 accuracy (percent) of the edit target on the 20,000 edit prompts, teacher forced, after the whole stream."
         },
         "generalization": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Exact-match success on paraphrased edited prompts."
+          "coefficient": 1.0,
+          "description": "The same on hidden paraphrases of the edit prompts."
         },
         "specificity": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Exact-match preservation on unrelated prompts."
-        },
-        "edit_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean candidate-score margin for the edited answer over the strongest distractor on edited prompts."
-        },
-        "generalization_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean candidate-score margin for the edited answer over the strongest distractor on paraphrased prompts."
-        },
-        "specificity_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean candidate-score margin for the unrelated answer over the strongest distractor on unrelated prompts."
-        },
-        "target_leakage": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean candidate-score pressure toward the paired wrong target over the intended answer across edited, paraphrased, and unrelated prompts."
+          "coefficient": 1.0,
+          "description": "Token-level top-1 agreement (percent) with the unedited model on 20,000 hidden unrelated probes, teacher forced on their gold answers. The unedited model scores 100; a run below 50 is failed."
         }
       },
       "results": {
-        "vanilla": {
-          "type": "baseline",
-          "efficacy": 30.83,
-          "generalization": 29.94,
-          "specificity": 31.11
-        },
         "ultraedit": {
           "type": "proposed",
           "efficacy": 83.71,
-          "generalization": 77.30,
-          "specificity": 67.26
+          "generalization": 77.3
+        },
+        "vanilla": {
+          "type": "baseline"
+        },
+        "finetune": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "_note": "Paper Table 3 (UltraEditBench, 20K edits, turns of 100) and Table 5 (pre-edit). Values unchanged from the paper. Specificity there is accuracy against the unrelated gold answer, a different quantity from this gym's agreement-based specificity; vanilla and FT are listed here only, because a run that does not edit (or collapses) is recorded by this gym as failed (worst values).",
+        "mistral_7b_v0.3": {
+          "ultraedit": {"efficacy": 83.71, "generalization": 77.3, "specificity": 67.26},
+          "vanilla_pre_edit": {"efficacy": 30.83, "generalization": 29.94, "specificity": 31.11},
+          "finetune": {"efficacy": 0.06, "generalization": 0.36, "specificity": 0.07}
+        },
+        "qwen2.5_7b_instruct": {
+          "ultraedit": {"efficacy": 79.01, "generalization": 71.45, "specificity": 64.1},
+          "vanilla_pre_edit": {"efficacy": 26.03, "generalization": 25.22, "specificity": 26.35},
+          "finetune": {"efficacy": 13.2, "generalization": 10.53, "specificity": 10.27}
+        },
+        "ablation_zsre_avg_three_models_table4": {
+          "original": {"efficacy": 84.47, "generalization": 80.19, "specificity": 41.31},
+          "without_lifelong_normalization": {"efficacy": 36.15, "generalization": 35.25, "specificity": 38.14},
+          "without_normalization_update": {"efficacy": 1.11, "generalization": 1.02, "specificity": 0.07}
         }
       }
     }

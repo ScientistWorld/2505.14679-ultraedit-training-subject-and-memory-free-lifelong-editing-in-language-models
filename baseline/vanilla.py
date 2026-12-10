@@ -1,45 +1,29 @@
+"""Unedited-model baseline: acknowledges every turn and returns a zero delta."""
 from __future__ import annotations
 
-import argparse
 import json
-from pathlib import Path
+import sys
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from data.prediction import evaluate_rows, load_jsonl
+from method.protocol import serve
+
+MODEL_PATH = "data/downloads/Qwen2.5-1.5B-Instruct"
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--data", default="data/scaled_qa/edits.jsonl")
-    parser.add_argument("--output-dir", default="outputs/vanilla_scaled")
-    parser.add_argument("--offset", type=int, default=0)
-    parser.add_argument("--max-edits", type=int, default=8)
-    args = parser.parse_args()
-    out = Path(args.output_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    rows = load_jsonl(Path(args.data))[args.offset : args.offset + args.max_edits]
-    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model,
-        local_files_only=True,
-        trust_remote_code=True,
-        torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-        device_map="auto",
-    )
-    preds = evaluate_rows(model, tokenizer, rows)
-    (out / "predictions.jsonl").write_text("\n".join(json.dumps(x) for x in preds) + "\n")
-    (out / "run_info.json").write_text(json.dumps({
-        "model": args.model,
-        "data": args.data,
-        "offset": args.offset,
-        "max_edits": len(rows),
-    }, indent=2))
+class NoEdit:
+    def __init__(self) -> None:
+        hidden = json.load(open(f"{MODEL_PATH}/config.json"))["hidden_size"]
+        self.zero = torch.zeros(hidden)
+
+    def edit_turn(self, rows: list[dict]) -> None:
+        return None
+
+    def delta(self) -> dict[str, torch.Tensor]:
+        return {"model.norm.weight": self.zero}
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) < 2:
+        raise SystemExit("usage: python3 -m baseline.vanilla <workdir>")
+    serve(NoEdit)
