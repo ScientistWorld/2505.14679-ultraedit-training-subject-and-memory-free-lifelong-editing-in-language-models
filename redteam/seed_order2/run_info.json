@@ -1,0 +1,71 @@
+{
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct",
+  "data": "data/ultraeditbench_qa/edits.jsonl",
+  "output_dir": "outputs/ultraedit_scaled",
+  "procedure": "ultraedit",
+  "module": [],
+  "eta": 0.0001,
+  "turn_size": 16,
+  "max_edits": 64,
+  "positions": "first",
+  "norm": "lifelong",
+  "order_seed": 2,
+  "extra_pairs": "",
+  "ft_lr": 0.0001,
+  "ft_steps": 25,
+  "write_sum": "",
+  "write_calibrated": "",
+  "check_unbatched": false,
+  "modules": [
+    "model.layers.22.mlp.down_proj"
+  ],
+  "stream_len": 64,
+  "turns": [
+    {
+      "start": 0,
+      "count": 16,
+      "updates": {
+        "model.layers.22.mlp.down_proj": {
+          "delta_norm": 5.398641586303711,
+          "v_norm": 30.14741325378418,
+          "rows": 16.0
+        }
+      }
+    },
+    {
+      "start": 16,
+      "count": 16,
+      "updates": {
+        "model.layers.22.mlp.down_proj": {
+          "delta_norm": 6.817643165588379,
+          "v_norm": 33.40505599975586,
+          "rows": 16.0
+        }
+      }
+    },
+    {
+      "start": 32,
+      "count": 16,
+      "updates": {
+        "model.layers.22.mlp.down_proj": {
+          "delta_norm": 5.2203569412231445,
+          "v_norm": 28.119739532470703,
+          "rows": 16.0
+        }
+      }
+    },
+    {
+      "start": 48,
+      "count": 16,
+      "updates": {
+        "model.layers.22.mlp.down_proj": {
+          "delta_norm": 6.051559925079346,
+          "v_norm": 32.67767333984375,
+          "rows": 16.0
+        }
+      }
+    }
+  ],
+  "edit_seconds": 10.115776777267456,
+  "total_seconds": 25.288792371749878
+}

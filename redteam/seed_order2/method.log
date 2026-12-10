@@ -1,0 +1,27 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:47,  7.04it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 494.01it/s]Loading weights:  49%|████▉     | 167/338 [00:00<00:00, 564.01it/s]Loading weights:  68%|██████▊   | 229/338 [00:00<00:00, 571.94it/s]Loading weights:  86%|████████▌ | 291/338 [00:00<00:00, 572.36it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 536.78it/s]
+{
+ "model": "data/downloads/Qwen2.5-1.5B-Instruct",
+ "data": "data/ultraeditbench_qa/edits.jsonl",
+ "output_dir": "outputs/ultraedit_scaled",
+ "procedure": "ultraedit",
+ "module": [],
+ "eta": 0.0001,
+ "turn_size": 16,
+ "max_edits": 64,
+ "positions": "first",
+ "norm": "lifelong",
+ "order_seed": 2,
+ "extra_pairs": "",
+ "ft_lr": 0.0001,
+ "ft_steps": 25,
+ "write_sum": "",
+ "write_calibrated": "",
+ "check_unbatched": false,
+ "modules": [
+  "model.layers.22.mlp.down_proj"
+ ],
+ "stream_len": 64,
+ "edit_seconds": 10.115776777267456,
+ "total_seconds": 25.288792371749878
+}

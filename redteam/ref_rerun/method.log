@@ -1,0 +1,32 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<05:01,  1.12it/s]Loading weights:  10%|▉         | 33/338 [00:01<00:07, 41.61it/s]Loading weights:  13%|█▎        | 45/338 [00:01<00:07, 40.07it/s]Loading weights:  16%|█▌        | 54/338 [00:01<00:06, 46.82it/s]Loading weights:  19%|█▊        | 63/338 [00:01<00:06, 42.73it/s]Loading weights:  21%|██        | 70/338 [00:01<00:05, 45.92it/s]Loading weights:  23%|██▎       | 77/338 [00:02<00:05, 45.76it/s]Loading weights:  26%|██▌       | 87/338 [00:02<00:06, 40.90it/s]Loading weights:  29%|██▉       | 99/338 [00:02<00:05, 47.13it/s]Loading weights:  31%|███       | 105/338 [00:02<00:05, 39.52it/s]Loading weights:  33%|███▎      | 112/338 [00:02<00:05, 41.88it/s]Loading weights:  37%|███▋      | 124/338 [00:03<00:04, 47.01it/s]Loading weights:  40%|████      | 136/338 [00:03<00:04, 44.09it/s]Loading weights:  44%|████▍     | 149/338 [00:03<00:03, 52.36it/s]Loading weights:  47%|████▋     | 160/338 [00:03<00:03, 56.80it/s]Loading weights:  51%|█████     | 171/338 [00:03<00:02, 58.15it/s]Loading weights:  53%|█████▎    | 178/338 [00:04<00:02, 57.28it/s]Loading weights:  54%|█████▍    | 184/338 [00:04<00:02, 54.89it/s]Loading weights:  56%|█████▌    | 190/338 [00:04<00:02, 50.88it/s]Loading weights:  58%|█████▊    | 196/338 [00:04<00:02, 49.81it/s]Loading weights:  59%|█████▉    | 201/338 [00:04<00:03, 44.83it/s]Loading weights:  62%|██████▏   | 209/338 [00:04<00:02, 46.83it/s]Loading weights:  65%|██████▌   | 220/338 [00:04<00:02, 56.10it/s]Loading weights:  68%|██████▊   | 231/338 [00:05<00:01, 59.39it/s]Loading weights:  70%|███████   | 237/338 [00:05<00:01, 50.93it/s]Loading weights:  72%|███████▏  | 243/338 [00:05<00:01, 49.26it/s]Loading weights:  74%|███████▍  | 251/338 [00:05<00:02, 42.58it/s]Loading weights:  76%|███████▌  | 256/338 [00:05<00:02, 34.12it/s]Loading weights:  79%|███████▉  | 268/338 [00:05<00:01, 47.15it/s]Loading weights:  81%|████████  | 274/338 [00:06<00:01, 47.12it/s]Loading weights:  83%|████████▎ | 280/338 [00:06<00:01, 43.95it/s]Loading weights:  86%|████████▌ | 291/338 [00:06<00:00, 54.31it/s]Loading weights:  88%|████████▊ | 297/338 [00:06<00:00, 46.09it/s]Loading weights:  90%|████████▉ | 303/338 [00:06<00:00, 46.33it/s]Loading weights:  92%|█████████▏| 311/338 [00:06<00:00, 50.09it/s]Loading weights:  94%|█████████▍| 317/338 [00:07<00:00, 39.44it/s]Loading weights:  97%|█████████▋| 327/338 [00:07<00:00, 49.08it/s]Loading weights: 100%|██████████| 338/338 [00:07<00:00, 46.35it/s]
+{
+ "model": "data/downloads/Qwen2.5-1.5B-Instruct",
+ "data": "data/ultraeditbench_qa/edits.jsonl",
+ "output_dir": "outputs/ultraedit_scaled",
+ "procedure": "ultraedit",
+ "module": [],
+ "eta": 0.0001,
+ "turn_size": 16,
+ "max_edits": 64,
+ "positions": "first",
+ "norm": "lifelong",
+ "order_seed": -1,
+ "extra_pairs": "",
+ "ft_lr": 0.0001,
+ "ft_steps": 25,
+ "write_sum": "",
+ "write_calibrated": "",
+ "check_unbatched": true,
+ "modules": [
+  "model.layers.22.mlp.down_proj"
+ ],
+ "stream_len": 64,
+ "edit_seconds": 25.832258701324463,
+ "total_seconds": 59.25329351425171,
+ "unbatched_check": {
+  "max_abs_score_diff": 0.078125,
+  "mean_abs_score_diff": 0.006684355157009069,
+  "prediction_flips_on_48_test_prompts": 0
+ }
+}

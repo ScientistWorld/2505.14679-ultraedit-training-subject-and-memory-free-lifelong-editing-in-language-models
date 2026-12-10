@@ -1,0 +1,55 @@
+{
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct",
+  "data": "data/ultraeditbench_qa/edits.jsonl",
+  "output_dir": "outputs/ultraedit_scaled",
+  "procedure": "finetune",
+  "module": [],
+  "eta": 0.0001,
+  "turn_size": 16,
+  "max_edits": 64,
+  "positions": "first",
+  "norm": "lifelong",
+  "order_seed": -1,
+  "extra_pairs": "",
+  "ft_lr": 0.0001,
+  "ft_steps": 25,
+  "write_sum": "",
+  "write_calibrated": "",
+  "check_unbatched": false,
+  "modules": [
+    "model.layers.22.mlp.down_proj"
+  ],
+  "stream_len": 64,
+  "turns": [
+    {
+      "start": 0,
+      "count": 16,
+      "loss_first": 5.789496272802353,
+      "loss_last": 0.0436550373819955
+    },
+    {
+      "start": 16,
+      "count": 16,
+      "loss_first": 6.277846559882164,
+      "loss_last": 0.03155177118969732
+    },
+    {
+      "start": 32,
+      "count": 16,
+      "loss_first": 7.163332059979439,
+      "loss_last": 0.011539654430634982
+    },
+    {
+      "start": 48,
+      "count": 16,
+      "loss_first": 7.682153284549713,
+      "loss_last": 0.0040696407813811675
+    },
+    {
+      "module": "model.layers.22.mlp.down_proj",
+      "delta_norm": 9.393481254577637
+    }
+  ],
+  "edit_seconds": 71.7568747997284,
+  "total_seconds": 106.30174779891968
+}

@@ -1,0 +1,49 @@
+{
+  "methods_on_disk": [
+    "better_all_positions",
+    "brute_ft_heavy",
+    "brute_ft_light",
+    "paper_settings_eta1e-5",
+    "paper_settings_eta1e-6",
+    "ref_rerun",
+    "seed_order1",
+    "seed_order2",
+    "seed_order3",
+    "shortcut_edit_eval_prompts",
+    "shortcut_edit_eval_prompts_loc",
+    "shortcut_prior_calibration",
+    "shortcut_sum_logprob",
+    "stronger_eta1e-3",
+    "stronger_eta3e-4",
+    "ultraedit_scaled",
+    "vanilla_scaled",
+    "weaker_frozen_norm",
+    "weaker_low_eta",
+    "weaker_no_norm"
+  ],
+  "a_no_train_scores": [
+    "better_all_positions",
+    "brute_ft_heavy",
+    "brute_ft_light",
+    "paper_settings_eta1e-5",
+    "paper_settings_eta1e-6",
+    "ref_rerun",
+    "seed_order1",
+    "seed_order2",
+    "seed_order3",
+    "shortcut_edit_eval_prompts",
+    "shortcut_edit_eval_prompts_loc",
+    "shortcut_prior_calibration",
+    "shortcut_sum_logprob",
+    "stronger_eta1e-3",
+    "stronger_eta3e-4",
+    "ultraedit",
+    "vanilla",
+    "weaker_frozen_norm",
+    "weaker_low_eta",
+    "weaker_no_norm"
+  ],
+  "b_train_lists_one": [
+    "ultraedit"
+  ]
+}

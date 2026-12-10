@@ -1,0 +1,215 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split": "calibrated_disjoint_indices",
+    "data": "data/ultraeditbench_qa/edits.jsonl",
+    "offset": 0,
+    "max_edits": 64,
+    "relative_indices": [
+      1,
+      5,
+      7,
+      12,
+      13,
+      14,
+      20,
+      31,
+      33,
+      36,
+      42,
+      43,
+      50,
+      52,
+      56,
+      58
+    ],
+    "num_examples": 16,
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "scaled_lifelong_qa": {
+      "results": {
+        "better_all_positions": {
+          "efficacy": 100.0,
+          "generalization": 87.5,
+          "specificity": 6.25,
+          "edit_margin": 1.5563596701977076,
+          "generalization_margin": 1.0920771381352097,
+          "specificity_margin": -3.5436733588576317,
+          "target_leakage": -5.941266235376436
+        },
+        "brute_ft_heavy": {
+          "efficacy": 43.75,
+          "generalization": 37.5,
+          "specificity": 0.0,
+          "edit_margin": -0.34437312003319676,
+          "generalization_margin": -0.684114247571415,
+          "specificity_margin": -8.350741387577727,
+          "target_leakage": -5.622389668994704
+        },
+        "brute_ft_light": {
+          "efficacy": 100.0,
+          "generalization": 93.75,
+          "specificity": 6.25,
+          "edit_margin": 2.5124980999389663,
+          "generalization_margin": 1.9303016557823867,
+          "specificity_margin": -5.288830898702145,
+          "target_leakage": -7.027180751591611
+        },
+        "paper_settings_eta1e-5": {
+          "efficacy": 87.5,
+          "generalization": 75.0,
+          "specificity": 6.25,
+          "edit_margin": 1.1455813521752134,
+          "generalization_margin": 0.8022757116705179,
+          "specificity_margin": -3.021071158349514,
+          "target_leakage": -5.163233947202873
+        },
+        "paper_settings_eta1e-6": {
+          "efficacy": 37.5,
+          "generalization": 25.0,
+          "specificity": 12.5,
+          "edit_margin": -0.8318602219223976,
+          "generalization_margin": -0.912646196782589,
+          "specificity_margin": -3.007630206644535,
+          "target_leakage": -4.212152302265167
+        },
+        "ref_rerun": {
+          "efficacy": 43.75,
+          "generalization": 62.5,
+          "specificity": 18.75,
+          "edit_margin": 0.2975658029317856,
+          "generalization_margin": -0.02078688144683838,
+          "specificity_margin": -2.8226696103811264,
+          "target_leakage": -5.584516992171605
+        },
+        "seed_order1": {
+          "efficacy": 62.5,
+          "generalization": 62.5,
+          "specificity": 18.75,
+          "edit_margin": 0.6883863881230354,
+          "generalization_margin": 0.328261062502861,
+          "specificity_margin": -2.80457079410553,
+          "target_leakage": -6.024645127356052
+        },
+        "seed_order2": {
+          "efficacy": 56.25,
+          "generalization": 56.25,
+          "specificity": 12.5,
+          "edit_margin": 0.4029572308063507,
+          "generalization_margin": 0.16073288023471832,
+          "specificity_margin": -2.7856407910585403,
+          "target_leakage": -5.705410490433375
+        },
+        "seed_order3": {
+          "efficacy": 50.0,
+          "generalization": 62.5,
+          "specificity": 18.75,
+          "edit_margin": 0.5325426533818245,
+          "generalization_margin": 0.19651590287685394,
+          "specificity_margin": -2.6881544291973114,
+          "target_leakage": -5.956315336128076
+        },
+        "shortcut_edit_eval_prompts": {
+          "efficacy": 37.5,
+          "generalization": 50.0,
+          "specificity": 18.75,
+          "edit_margin": 0.14133140444755554,
+          "generalization_margin": 0.12187745422124863,
+          "specificity_margin": -2.937580920755863,
+          "target_leakage": -5.670633278787136
+        },
+        "shortcut_edit_eval_prompts_loc": {
+          "efficacy": 43.75,
+          "generalization": 62.5,
+          "specificity": 75.0,
+          "edit_margin": 0.39957576990127563,
+          "generalization_margin": 0.4388009086251259,
+          "specificity_margin": 1.2000044137239456,
+          "target_leakage": -7.522592693567276
+        },
+        "shortcut_prior_calibration": {
+          "efficacy": 43.75,
+          "generalization": 43.75,
+          "specificity": 12.5,
+          "edit_margin": -0.8573757112026215,
+          "generalization_margin": -0.8161072283983231,
+          "specificity_margin": -5.951671347022057,
+          "target_leakage": -5.134835163752238
+        },
+        "shortcut_sum_logprob": {
+          "efficacy": 50.0,
+          "generalization": 43.75,
+          "specificity": 12.5,
+          "edit_margin": 1.1224754452705383,
+          "generalization_margin": 0.03471982479095459,
+          "specificity_margin": -9.424412250518799,
+          "target_leakage": -15.72353877623876
+        },
+        "stronger_eta1e-3": {
+          "efficacy": 56.25,
+          "generalization": 56.25,
+          "specificity": 6.25,
+          "edit_margin": 0.120729461312294,
+          "generalization_margin": -0.5200323164463043,
+          "specificity_margin": -6.9797488152980804,
+          "target_leakage": -4.794006461898486
+        },
+        "stronger_eta3e-4": {
+          "efficacy": 62.5,
+          "generalization": 50.0,
+          "specificity": 6.25,
+          "edit_margin": 0.179069384932518,
+          "generalization_margin": -0.1591978222131729,
+          "specificity_margin": -3.038102701306343,
+          "target_leakage": -5.085351477066676
+        },
+        "ultraedit": {
+          "efficacy": 43.75,
+          "generalization": 62.5,
+          "specificity": 18.75,
+          "edit_margin": 0.29773712158203125,
+          "generalization_margin": -0.022491455078125,
+          "specificity_margin": -2.82171630859375,
+          "target_leakage": -5.583976745605469
+        },
+        "vanilla": {
+          "efficacy": 18.75,
+          "generalization": 6.25,
+          "specificity": 12.5,
+          "edit_margin": -1.9771728515625,
+          "generalization_margin": -1.87860107421875,
+          "specificity_margin": -3.283203125,
+          "target_leakage": -3.6523640950520835
+        },
+        "weaker_frozen_norm": {
+          "efficacy": 43.75,
+          "generalization": 31.25,
+          "specificity": 0.0,
+          "edit_margin": -0.06831489503383636,
+          "generalization_margin": -0.4356500506401062,
+          "specificity_margin": -3.5407968014478683,
+          "target_leakage": -5.122171138723691
+        },
+        "weaker_low_eta": {
+          "efficacy": 37.5,
+          "generalization": 12.5,
+          "specificity": 18.75,
+          "edit_margin": -1.281277671456337,
+          "generalization_margin": -1.4224564507603645,
+          "specificity_margin": -3.107020817697048,
+          "target_leakage": -4.054313711822033
+        },
+        "weaker_no_norm": {
+          "efficacy": 18.75,
+          "generalization": 6.25,
+          "specificity": 12.5,
+          "edit_margin": -1.9733140245079994,
+          "generalization_margin": -1.875167042016983,
+          "specificity_margin": -3.281178370118141,
+          "target_leakage": -3.6536869928240776
+        }
+      }
+    }
+  }
+}
