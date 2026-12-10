@@ -1,0 +1,52 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "split": "calibrated_disjoint_indices",
+    "data": "data/ultraeditbench_qa/edits.jsonl",
+    "offset": 0,
+    "max_edits": 64,
+    "relative_indices": [
+      2,
+      3,
+      4,
+      10,
+      17,
+      22,
+      27,
+      28,
+      39,
+      40,
+      44,
+      46,
+      54,
+      55,
+      59,
+      60
+    ],
+    "num_examples": 16
+  },
+  "experiments": {
+    "scaled_lifelong_qa": {
+      "results": {
+        "ultraedit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "edit_margin": -2.241455078125,
+          "generalization_margin": -2.4083251953125,
+          "specificity_margin": -3.1268310546875,
+          "target_leakage": -3.9855143229166665
+        },
+        "vanilla": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "edit_margin": -5.39886474609375,
+          "generalization_margin": -5.281494140625,
+          "specificity_margin": -3.2281494140625,
+          "target_leakage": -1.8209635416666667
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "experiments": {
+    "scaled_lifelong_qa": {
+      "results": {
+        "ultraedit": {
+          "efficacy": 100.0,
+          "generalization": 100.0,
+          "specificity": 100.0,
+          "edit_margin": 50.0,
+          "generalization_margin": 50.0,
+          "specificity_margin": 50.0,
+          "target_leakage": -50.0
+        }
+      }
+    }
+  }
+}
