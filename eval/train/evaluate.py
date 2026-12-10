@@ -309,9 +309,15 @@ def main() -> None:
             known_idx.append(i)
             known_items.append((p, a))
             known_mask.append(mask)
-    meta["n_unrelated_known"] = len(known_items)
-    meta["n_known_positions"] = int(sum(int(m.sum()) for m in known_mask))
-    if not known_items:
+    # second base pass on exactly the batches used for scoring below: a position counts only if
+    # it is right in both passes, so the unedited model (and a zero delta) scores exactly 100
+    again, _ = scorer.argmax(known_items)
+    for j, ((p, a), pr) in enumerate(zip(known_items, again)):
+        known_mask[j] = known_mask[j] & (pr == torch.tensor(scorer.encode(p, a)[1]))
+    known_valid = [j for j, mk in enumerate(known_mask) if bool(mk.any())]
+    meta["n_unrelated_known"] = len(known_valid)
+    meta["n_known_positions"] = int(sum(int(known_mask[j].sum()) for j in known_valid))
+    if not known_valid:
         raise SystemExit("the unedited model gets no unrelated answer token right")
     meta["unedited_model"] = {"efficacy": mean100(base_eff), "generalization": mean100(base_gen), "specificity": 100.0}
 
@@ -362,7 +368,8 @@ def main() -> None:
             apply(delta)
             eff, f1 = scorer.accuracy(edit_items)
             gen, f2 = scorer.accuracy(para)
-            spe, f3 = scorer.accuracy(known_items, known_mask)
+            spe_all, f3 = scorer.accuracy(known_items, known_mask)
+            spe = [spe_all[j] for j in known_valid]
             restore(delta.keys())
             if not (f1 and f2 and f3):
                 raise EditorFailure("non-finite logits")
@@ -373,7 +380,7 @@ def main() -> None:
                 (Path(args.keep_raw) / f"{name}.json").write_text(json.dumps(
                     {"ids": [r["id"] for r in edits],
                      "efficacy": [round(x, 4) for x in eff], "generalization": [round(x, 4) for x in gen],
-                     "specificity": [round(x, 4) for x in spe], "specificity_index": known_idx,
+                     "specificity": [round(x, 4) for x in spe], "specificity_index": [known_idx[j] for j in known_valid],
                      "raw": raw, "snapshots": snaps}))
             reasons = []
             if raw["efficacy"] < meta["unedited_model"]["efficacy"] + MIN_EFFICACY_GAIN:

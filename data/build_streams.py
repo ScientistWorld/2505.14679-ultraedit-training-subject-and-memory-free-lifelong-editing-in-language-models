@@ -8,6 +8,11 @@ requests and bucket 2 for unrelated probes; the hidden test (built inside
 ``eval/test/``) draws from the other buckets with its own private order, so
 nothing here can regenerate the test.
 
+Paraphrase probes are not the public ``rephrase_prompt`` (an editor could look
+those up); they come from data/ultraedit_stream/train_paraphrases.jsonl,
+generated from the edit prompt by data/paraphrase.py.  Edit rows without an
+accepted paraphrase are skipped.
+
 Outputs (tracked in git):
   data/ultraedit_stream/train_edits.jsonl
       {"id", "prompt", "target", "paraphrase_prompt"}   -- 20,000 rows, in stream order
@@ -28,6 +33,7 @@ N_EDITS = 20_000
 N_UNRELATED = 50_000
 BUCKET_SALT = "ultragym-v1:"
 TRAIN_ORDER_SALT = "ultragym-train-order-v1:"
+PARAPHRASES = Path(__file__).resolve().parent / "ultraedit_stream/train_paraphrases.jsonl"
 
 
 def bucket(case_id: str) -> int:
@@ -77,7 +83,11 @@ def usable(row: dict) -> bool:
     return True
 
 
-def build(source: Path, out_dir: Path, n_edits: int = N_EDITS, n_unrelated: int = N_UNRELATED) -> None:
+def build(source: Path, out_dir: Path, n_edits: int = N_EDITS, n_unrelated: int = N_UNRELATED,
+          public_paraphrases: bool = False) -> None:
+    para = None
+    if not public_paraphrases:
+        para = {d["case_id"]: d["paraphrase"] for d in map(json.loads, PARAPHRASES.read_text().splitlines())}
     rows = json.loads(source.read_text(encoding="utf-8"))
     edit_pool = [r for r in rows if usable(r) and bucket(str(r["case_id"])) == 0]
     unrel_pool = [r for r in rows if usable(r) and bucket(str(r["case_id"])) == 2]
@@ -89,7 +99,12 @@ def build(source: Path, out_dir: Path, n_edits: int = N_EDITS, n_unrelated: int 
     seen_prompts: set[str] = set()
     for r in edit_pool:
         p = template(r["prompt"])
-        q = template(r["rephrase_prompt"])
+        if para is None:
+            q = template(r["rephrase_prompt"])
+        elif str(r["case_id"]) in para:
+            q = template(para[str(r["case_id"])])
+        else:
+            continue
         if p.lower() in seen_prompts or q.lower() in seen_prompts:
             continue
         seen_prompts.add(p.lower())
@@ -124,8 +139,10 @@ def main() -> None:
     ap.add_argument("--out-dir", default="data/ultraedit_stream")
     ap.add_argument("--n-edits", type=int, default=N_EDITS)
     ap.add_argument("--n-unrelated", type=int, default=N_UNRELATED)
+    ap.add_argument("--public-paraphrases", action="store_true",
+                    help="analysis only: use the public rephrase_prompt (e.g. for streams longer than the generated set)")
     args = ap.parse_args()
-    build(Path(args.source), Path(args.out_dir), args.n_edits, args.n_unrelated)
+    build(Path(args.source), Path(args.out_dir), args.n_edits, args.n_unrelated, args.public_paraphrases)
 
 
 if __name__ == "__main__":

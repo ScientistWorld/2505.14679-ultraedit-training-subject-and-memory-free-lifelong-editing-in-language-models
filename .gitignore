@@ -238,3 +238,4 @@ core.[0-9]*
 # hidden test blobs ship with the gym (regenerable with python3 -m eval.test.build_test_set)
 !eval/test/stream.bin
 !eval/test/probes.bin
+!eval/test/paraphrases.bin

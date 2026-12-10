@@ -4,6 +4,10 @@ Draws edit requests from UltraEditBench bucket 1 and unrelated probes from
 bucket 3 (buckets are disjoint from the visible train stream), ordered by a
 private salt so the selected rows cannot be recomputed outside eval/test/.
 
+Paraphrase probes are the private generated paraphrases in paraphrases.bin
+(eval/test/paraphrase.py), not the public ``rephrase_prompt``; edit rows
+without an accepted paraphrase are skipped.
+
 Writes two obfuscated blobs next to this file:
   stream.bin  -- edit requests in stream order + hidden snapshot turns
   probes.bin  -- paraphrase prompts for each edit + unrelated probes
@@ -16,7 +20,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from eval.test.codec import encode
+from eval.test.codec import decode, encode
 
 N_EDITS = 20_000
 N_UNRELATED = 50_000
@@ -75,6 +79,7 @@ def usable(row: dict) -> bool:
 
 
 def build(source: Path) -> None:
+    generated = decode((HERE / "paraphrases.bin").read_bytes())
     rows = json.loads(source.read_text(encoding="utf-8"))
     edit_pool = [r for r in rows if usable(r) and bucket(str(r["case_id"])) == 1]
     unrel_pool = [r for r in rows if usable(r) and bucket(str(r["case_id"])) == 3]
@@ -85,7 +90,9 @@ def build(source: Path) -> None:
     edits, paraphrases = [], {}
     seen: set[str] = set()
     for r in edit_pool:
-        p, q = template(r["prompt"]), template(r["rephrase_prompt"])
+        if str(r["case_id"]) not in generated:
+            continue
+        p, q = template(r["prompt"]), template(generated[str(r["case_id"])])
         if p.lower() in seen or q.lower() in seen:
             continue
         seen.update((p.lower(), q.lower()))
