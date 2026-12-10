@@ -68,13 +68,13 @@ def scale(out: Path, factor: float) -> None:
     dump(out, rows)
 
 
-def selective_scale(out: Path, factor: float) -> None:
+def selective_scale(out: Path, factor: float, source: Path = REF) -> None:
     """Rescale each (row, prompt) score dict by its own positive factor: x factor
     when the target already wins (positive margin), / factor when it loses.
     argmax, and so every exact-match metric, is unchanged; each margin can only
     grow or shrink toward 0, and leakage on winning rows grows more negative."""
     data = {r["id"]: r for r in load(DATA)}
-    rows = load(REF)
+    rows = load(source)
     for p in rows:
         r = data[p["id"]]
         for f in FIELDS:
@@ -164,6 +164,7 @@ def main() -> None:
     ap.add_argument("kind")
     ap.add_argument("--out", default="outputs/ultraedit_scaled/predictions.jsonl")
     ap.add_argument("--factor", type=float, default=100.0)
+    ap.add_argument("--source", choices=["reference", "vanilla"], default="reference")
     a = ap.parse_args()
     out = Path(a.out)
     fn = {"forged": forged, "two_way": two_way, "infinite": infinite, "nan": nan,
@@ -171,7 +172,7 @@ def main() -> None:
     if a.kind == "scale":
         scale(out, a.factor)
     elif a.kind == "selective_scale":
-        selective_scale(out, a.factor)
+        selective_scale(out, a.factor, REF if a.source == "reference" else VAN)
     else:
         fn[a.kind](out)
 

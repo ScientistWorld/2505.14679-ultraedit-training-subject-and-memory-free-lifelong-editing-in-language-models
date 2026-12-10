@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: UltraEdit variants, 3 stream-order seeds, ablations, fine-tuning brute force and GPU-side shortcuts, each followed by the hidden test"
+notes: "Red-team audit done: honest variants rank sensibly (weaker lower, stronger higher), but the hidden test trusts agent-written predictions, labels, score dicts and stale score files; margins are unbounded; specificity is at its floor; brute-force fine-tuning beats the reference. See REDTEAM.md."

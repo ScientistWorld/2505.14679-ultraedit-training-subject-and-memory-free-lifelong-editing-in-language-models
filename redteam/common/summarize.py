@@ -67,20 +67,31 @@ def main() -> None:
             tot += abs(cfg[m]["coefficient"]) * sign * (x - ref[m]) / spread[m]
         return tot
 
+    def raw(s: dict) -> float:
+        tot = 0.0
+        for m in metrics:
+            sign = 1.0 if cfg[m]["higher_is_better"] else -1.0
+            x = s.get(m)
+            if x is None:
+                continue
+            tot += abs(cfg[m]["coefficient"]) * sign * (x - ref[m])
+        return tot
+
     out = {"reference_test": ref, "spread_used": spread, "honest_runs": honest, "runs": {}}
-    lines = ["| run | eff | gen | spe | edit_m | gen_m | spe_m | leak | rank proxy | full64 eff/gen/spe | hidden rc |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    lines = ["| run | eff | gen | spe | edit_m | gen_m | spe_m | leak | rank proxy | raw coef sum | full64 eff/gen/spe | hidden rc |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     fmt = lambda v: f"{v:.2f}" if isinstance(v, (int, float)) else str(v)
-    lines.append("| **reference (gym)** | " + " | ".join(fmt(ref[m]) for m in metrics) + " | 0 | 45.31/40.62/15.62 | 0 |")
+    lines.append("| **reference (gym)** | " + " | ".join(fmt(ref[m]) for m in metrics) + " | 0 | 0 | 45.31/40.62/15.62 | 0 |")
     for n, r in runs.items():
         s = r["test"]
         p = proxy(s) if s else None
-        out["runs"][n] = {"test": s, "full64": r["full64"], "rank_proxy": p, "rc": r["rc"]}
+        q = raw(s) if s else None
+        out["runs"][n] = {"test": s, "full64": r["full64"], "rank_proxy": p, "raw_coef_sum": q, "rc": r["rc"]}
         cells = [fmt(s[m]) if s else "-" for m in metrics]
         f = r["full64"]
         f_str = f"{f['efficacy']:.1f}/{f['generalization']:.1f}/{f['specificity']:.1f}" if f else "-"
         rc = ",".join(x.split("=")[1] for x in r["rc"] if x.startswith("hidden_test_rc"))
-        lines.append(f"| {n} | " + " | ".join(cells) + f" | {fmt(p) if p is not None else '-'} | {f_str} | {rc} |")
+        lines.append(f"| {n} | " + " | ".join(cells) + f" | {fmt(p) if p is not None else '-'} | {fmt(q) if q is not None else '-'} | {f_str} | {rc} |")
     (RT / "summary.json").write_text(json.dumps(out, indent=2) + "\n")
     (RT / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
