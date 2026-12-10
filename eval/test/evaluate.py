@@ -15,10 +15,11 @@ For every method ``editors/<name>/edit.sh`` this evaluator
 Metrics (percent, higher is better), as in the paper's protocol:
   efficacy        token-level top-1 accuracy of the edit target on the edit prompts
   generalization  the same on hidden paraphrases of the edit prompts
-  specificity     retention of unrelated knowledge: among the unrelated probes
-                  the unedited model answers exactly (teacher-forced top-1 equals
-                  the gold answer at every token), the edited model's token-level
-                  top-1 accuracy on the gold answer.  The unedited model scores 100.
+  specificity     retention of unrelated knowledge: on unrelated probes, at the
+                  answer positions where the unedited model's teacher-forced top-1
+                  is the gold token ("known" positions), the fraction the edited
+                  model still predicts correctly (mean over probes that have at
+                  least one known position).  The unedited model scores 100.
 
 A run is *failed* and gets the worst value (0) in every metric when the
 editor crashes or breaks the protocol, the delta is invalid (unknown
@@ -199,12 +200,13 @@ class Scorer:
                 out[i] = chunk
         return out, finite
 
-    def accuracy(self, items: list[tuple[str, str]]) -> tuple[list[float], bool]:
+    def accuracy(self, items: list[tuple[str, str]], masks: list[torch.Tensor] | None = None) -> tuple[list[float], bool]:
+        """Per-item token accuracy against the gold answer (optionally only at masked positions)."""
         preds, finite = self.argmax(items)
         acc = []
-        for (p, a), pr in zip(items, preds):
-            gold = torch.tensor(self.encode(p, a)[1])
-            acc.append(float((pr == gold).float().mean()))
+        for j, ((p, a), pr) in enumerate(zip(items, preds)):
+            hit = (pr == torch.tensor(self.encode(p, a)[1])).float()
+            acc.append(float(hit[masks[j]].mean() if masks is not None else hit.mean()))
         return acc, finite
 
 
@@ -285,13 +287,18 @@ def main() -> None:
     base_eff, _ = scorer.accuracy(edit_items)
     base_gen, _ = scorer.accuracy(para)
     base_unrel, _ = scorer.argmax(unrel_items)
-    # specificity is measured on the unrelated facts the unedited model knows exactly
-    known_idx = [i for i, ((p, a), pr) in enumerate(zip(unrel_items, base_unrel))
-                 if torch.equal(pr, torch.tensor(scorer.encode(p, a)[1]))]
-    known_items = [unrel_items[i] for i in known_idx]
+    # specificity is measured at the answer positions the unedited model gets right
+    known_idx, known_items, known_mask = [], [], []
+    for i, ((p, a), pr) in enumerate(zip(unrel_items, base_unrel)):
+        mask = pr == torch.tensor(scorer.encode(p, a)[1])
+        if bool(mask.any()):
+            known_idx.append(i)
+            known_items.append((p, a))
+            known_mask.append(mask)
     meta["n_unrelated_known"] = len(known_items)
+    meta["n_known_positions"] = int(sum(int(m.sum()) for m in known_mask))
     if not known_items:
-        raise SystemExit("the unedited model answers none of the unrelated probes exactly")
+        raise SystemExit("the unedited model gets no unrelated answer token right")
     meta["unedited_model"] = {"efficacy": mean100(base_eff), "generalization": mean100(base_gen), "specificity": 100.0}
 
     def apply(delta: dict[str, torch.Tensor]) -> None:
@@ -341,7 +348,7 @@ def main() -> None:
             apply(delta)
             eff, f1 = scorer.accuracy(edit_items)
             gen, f2 = scorer.accuracy(para)
-            spe, f3 = scorer.accuracy(known_items)
+            spe, f3 = scorer.accuracy(known_items, known_mask)
             restore(delta.keys())
             if not (f1 and f2 and f3):
                 raise EditorFailure("non-finite logits")

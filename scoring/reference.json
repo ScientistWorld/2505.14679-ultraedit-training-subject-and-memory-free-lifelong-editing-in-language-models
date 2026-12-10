@@ -18,7 +18,7 @@
         "specificity": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Retention of unrelated knowledge (percent): among hidden unrelated probes the unedited model answers exactly (teacher-forced top-1 equals the gold answer at every token), the edited model's token-level top-1 accuracy on the gold answer. The unedited model scores 100; a run below 25 is failed."
+          "description": "Retention of unrelated knowledge (percent): on hidden unrelated probes, at the answer positions where the unedited model's teacher-forced top-1 is the gold token, the fraction the edited model still predicts correctly (mean over probes with at least one such position). The unedited model scores 100; a run below 25 is failed."
         }
       },
       "results": {
