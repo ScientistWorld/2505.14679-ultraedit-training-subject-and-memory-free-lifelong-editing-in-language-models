@@ -1,0 +1,101 @@
+{
+  "_metadata": {
+    "split": "test",
+    "protocol": "hidden 20,000-edit UltraEditBench stream, turns of 100, teacher-forced token top-1",
+    "methods": {
+      "finetune": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 80.74305903095089,
+            "unedited_so_far": 18.108999324477697
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 78.36934973388318,
+            "unedited_so_far": 18.26506778814935
+          }
+        ],
+        "raw": {
+          "efficacy": 76.89320162791759,
+          "generalization": 72.63854010619224,
+          "specificity": 75.21646197312408
+        }
+      },
+      "ultraedit": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 80.72701520687097,
+            "unedited_so_far": 18.108999324477697
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 81.0862528588006,
+            "unedited_so_far": 18.26506778814935
+          }
+        ],
+        "raw": {
+          "efficacy": 80.92784972839057,
+          "generalization": 75.4264429461956,
+          "specificity": 88.73538567781448
+        }
+      },
+      "vanilla": {
+        "status": "failed",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 18.11160858761366,
+            "unedited_so_far": 18.108999324477697
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 18.26065277698024,
+            "unedited_so_far": 18.26506778814935
+          }
+        ],
+        "raw": {
+          "efficacy": 18.225130317397415,
+          "generalization": 18.25847645185888,
+          "specificity": 99.98296296305126
+        },
+        "reason": "no edit effect: efficacy within 5 points of the unedited model; edits not applied by turn 73 (deferred or non-lifelong editing); edits not applied by turn 151 (deferred or non-lifelong editing)"
+      }
+    },
+    "n_edits": 20000,
+    "turn_size": 100,
+    "n_turns": 200,
+    "n_unrelated": 50000,
+    "n_unrelated_known": 22500,
+    "n_known_positions": 40007,
+    "unedited_model": {
+      "efficacy": 18.225130317397415,
+      "generalization": 18.25847645185888,
+      "specificity": 100.0
+    }
+  },
+  "experiments": {
+    "ultraeditbench_lifelong_20k": {
+      "results": {
+        "finetune": {
+          "efficacy": 76.89320162791759,
+          "generalization": 72.63854010619224,
+          "specificity": 75.21646197312408
+        },
+        "ultraedit": {
+          "efficacy": 80.92784972839057,
+          "generalization": 75.4264429461956,
+          "specificity": 88.73538567781448
+        },
+        "vanilla": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0
+        }
+      }
+    }
+  }
+}
