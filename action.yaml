@@ -1,6 +1,8 @@
-# Train/test scoring is complete.
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validation fixed: scores.json now avoids comparing scaled vanilla to paper vanilla; python3 validate.py passes and milestone remains core_claim_plus."
+notes: ""
