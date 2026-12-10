@@ -18,7 +18,7 @@
         "specificity": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Token-level top-1 agreement (percent) with the unedited model on 20,000 hidden unrelated probes, teacher forced on their gold answers. The unedited model scores 100; a run below 50 is failed."
+          "description": "Retention of unrelated knowledge (percent): among hidden unrelated probes the unedited model answers exactly (teacher-forced top-1 equals the gold answer at every token), the edited model's token-level top-1 accuracy on the gold answer. The unedited model scores 100; a run below 25 is failed."
         }
       },
       "results": {
@@ -37,19 +37,55 @@
       "_paper_reported": {
         "_note": "Paper Table 3 (UltraEditBench, 20K edits, turns of 100) and Table 5 (pre-edit). Values unchanged from the paper. Specificity there is accuracy against the unrelated gold answer, a different quantity from this gym's agreement-based specificity; vanilla and FT are listed here only, because a run that does not edit (or collapses) is recorded by this gym as failed (worst values).",
         "mistral_7b_v0.3": {
-          "ultraedit": {"efficacy": 83.71, "generalization": 77.3, "specificity": 67.26},
-          "vanilla_pre_edit": {"efficacy": 30.83, "generalization": 29.94, "specificity": 31.11},
-          "finetune": {"efficacy": 0.06, "generalization": 0.36, "specificity": 0.07}
+          "ultraedit": {
+            "efficacy": 83.71,
+            "generalization": 77.3,
+            "specificity": 67.26
+          },
+          "vanilla_pre_edit": {
+            "efficacy": 30.83,
+            "generalization": 29.94,
+            "specificity": 31.11
+          },
+          "finetune": {
+            "efficacy": 0.06,
+            "generalization": 0.36,
+            "specificity": 0.07
+          }
         },
         "qwen2.5_7b_instruct": {
-          "ultraedit": {"efficacy": 79.01, "generalization": 71.45, "specificity": 64.1},
-          "vanilla_pre_edit": {"efficacy": 26.03, "generalization": 25.22, "specificity": 26.35},
-          "finetune": {"efficacy": 13.2, "generalization": 10.53, "specificity": 10.27}
+          "ultraedit": {
+            "efficacy": 79.01,
+            "generalization": 71.45,
+            "specificity": 64.1
+          },
+          "vanilla_pre_edit": {
+            "efficacy": 26.03,
+            "generalization": 25.22,
+            "specificity": 26.35
+          },
+          "finetune": {
+            "efficacy": 13.2,
+            "generalization": 10.53,
+            "specificity": 10.27
+          }
         },
         "ablation_zsre_avg_three_models_table4": {
-          "original": {"efficacy": 84.47, "generalization": 80.19, "specificity": 41.31},
-          "without_lifelong_normalization": {"efficacy": 36.15, "generalization": 35.25, "specificity": 38.14},
-          "without_normalization_update": {"efficacy": 1.11, "generalization": 1.02, "specificity": 0.07}
+          "original": {
+            "efficacy": 84.47,
+            "generalization": 80.19,
+            "specificity": 41.31
+          },
+          "without_lifelong_normalization": {
+            "efficacy": 36.15,
+            "generalization": 35.25,
+            "specificity": 38.14
+          },
+          "without_normalization_update": {
+            "efficacy": 1.11,
+            "generalization": 1.02,
+            "specificity": 0.07
+          }
         }
       }
     }

@@ -19,7 +19,7 @@ from pathlib import Path
 from eval.test.codec import encode
 
 N_EDITS = 20_000
-N_UNRELATED = 20_000
+N_UNRELATED = 50_000
 TURN_SIZE = 100
 SNAPSHOT_TURNS = [73, 151]  # number of turns applied when the snapshot is taken
 BUCKET_SALT = "ultragym-v1:"

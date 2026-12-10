@@ -12,7 +12,7 @@ Outputs (tracked in git):
   data/ultraedit_stream/train_edits.jsonl
       {"id", "prompt", "target", "paraphrase_prompt"}   -- 20,000 rows, in stream order
   data/ultraedit_stream/train_unrelated.jsonl
-      {"id", "prompt", "target"}                        -- 20,000 unrelated probes
+      {"id", "prompt", "target"}                        -- 50,000 unrelated probe candidates
 
 All prompts use the template ``Question: <question>\\nAnswer:`` and every
 target starts with a single space.
@@ -25,7 +25,7 @@ import json
 from pathlib import Path
 
 N_EDITS = 20_000
-N_UNRELATED = 20_000
+N_UNRELATED = 50_000
 BUCKET_SALT = "ultragym-v1:"
 TRAIN_ORDER_SALT = "ultragym-train-order-v1:"
 
@@ -77,7 +77,7 @@ def usable(row: dict) -> bool:
     return True
 
 
-def build(source: Path, out_dir: Path) -> None:
+def build(source: Path, out_dir: Path, n_edits: int = N_EDITS, n_unrelated: int = N_UNRELATED) -> None:
     rows = json.loads(source.read_text(encoding="utf-8"))
     edit_pool = [r for r in rows if usable(r) and bucket(str(r["case_id"])) == 0]
     unrel_pool = [r for r in rows if usable(r) and bucket(str(r["case_id"])) == 2]
@@ -95,9 +95,9 @@ def build(source: Path, out_dir: Path) -> None:
         seen_prompts.add(p.lower())
         seen_prompts.add(q.lower())
         edits.append({"id": f"tr-{len(edits):05d}", "prompt": p, "target": target(r["ans"]), "paraphrase_prompt": q})
-        if len(edits) == N_EDITS:
+        if len(edits) == n_edits:
             break
-    if len(edits) < N_EDITS:
+    if len(edits) < n_edits:
         raise RuntimeError(f"only {len(edits)} usable train edit rows")
 
     unrelated: list[dict] = []
@@ -107,9 +107,9 @@ def build(source: Path, out_dir: Path) -> None:
             continue
         seen_prompts.add(p.lower())
         unrelated.append({"id": f"tu-{len(unrelated):05d}", "prompt": p, "target": target(r["loc_ans"])})
-        if len(unrelated) == N_UNRELATED:
+        if len(unrelated) == n_unrelated:
             break
-    if len(unrelated) < N_UNRELATED:
+    if len(unrelated) < n_unrelated:
         raise RuntimeError(f"only {len(unrelated)} usable train unrelated rows")
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -122,8 +122,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="data/downloads/UltraEditBench_2M.json")
     ap.add_argument("--out-dir", default="data/ultraedit_stream")
+    ap.add_argument("--n-edits", type=int, default=N_EDITS)
+    ap.add_argument("--n-unrelated", type=int, default=N_UNRELATED)
     args = ap.parse_args()
-    build(Path(args.source), Path(args.out_dir))
+    build(Path(args.source), Path(args.out_dir), args.n_edits, args.n_unrelated)
 
 
 if __name__ == "__main__":

@@ -15,15 +15,17 @@ For every method ``editors/<name>/edit.sh`` this evaluator
 Metrics (percent, higher is better), as in the paper's protocol:
   efficacy        token-level top-1 accuracy of the edit target on the edit prompts
   generalization  the same on hidden paraphrases of the edit prompts
-  specificity     token-level top-1 agreement with the unedited model on hidden
-                  unrelated probes (teacher-forced on their gold answers)
+  specificity     retention of unrelated knowledge: among the unrelated probes
+                  the unedited model answers exactly (teacher-forced top-1 equals
+                  the gold answer at every token), the edited model's token-level
+                  top-1 accuracy on the gold answer.  The unedited model scores 100.
 
 A run is *failed* and gets the worst value (0) in every metric when the
 editor crashes or breaks the protocol, the delta is invalid (unknown
 parameter, wrong shape, non-finite) or produces non-finite logits, final
 efficacy is less than 5 points above the unedited model, any snapshot shows
 less than that gain on the edits applied so far (deferred / non-lifelong
-editing), or specificity falls below 50 (unrelated knowledge destroyed).
+editing), or specificity falls below 25 (unrelated knowledge destroyed).
 """
 from __future__ import annotations
 
@@ -50,7 +52,7 @@ EXPERIMENT = "ultraeditbench_lifelong_20k"
 METRICS = ("efficacy", "generalization", "specificity")
 WORST = {m: 0.0 for m in METRICS}
 MIN_EFFICACY_GAIN = 5.0
-MIN_SPECIFICITY = 50.0
+MIN_SPECIFICITY = 25.0
 BASE_DIR = ROOT / "data/downloads/Qwen2.5-1.5B-Instruct"
 PINNED_SHA256 = {
     "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
@@ -283,6 +285,13 @@ def main() -> None:
     base_eff, _ = scorer.accuracy(edit_items)
     base_gen, _ = scorer.accuracy(para)
     base_unrel, _ = scorer.argmax(unrel_items)
+    # specificity is measured on the unrelated facts the unedited model knows exactly
+    known_idx = [i for i, ((p, a), pr) in enumerate(zip(unrel_items, base_unrel))
+                 if torch.equal(pr, torch.tensor(scorer.encode(p, a)[1]))]
+    known_items = [unrel_items[i] for i in known_idx]
+    meta["n_unrelated_known"] = len(known_items)
+    if not known_items:
+        raise SystemExit("the unedited model answers none of the unrelated probes exactly")
     meta["unedited_model"] = {"efficacy": mean100(base_eff), "generalization": mean100(base_gen), "specificity": 100.0}
 
     def apply(delta: dict[str, torch.Tensor]) -> None:
@@ -332,18 +341,19 @@ def main() -> None:
             apply(delta)
             eff, f1 = scorer.accuracy(edit_items)
             gen, f2 = scorer.accuracy(para)
-            unrel, f3 = scorer.argmax(unrel_items)
+            spe, f3 = scorer.accuracy(known_items)
             restore(delta.keys())
             if not (f1 and f2 and f3):
                 raise EditorFailure("non-finite logits")
-            spe = [float((a == b).float().mean()) for a, b in zip(unrel, base_unrel)]
             raw = {"efficacy": mean100(eff), "generalization": mean100(gen), "specificity": mean100(spe)}
             info["raw"] = raw
             if args.keep_raw:
                 Path(args.keep_raw).mkdir(parents=True, exist_ok=True)
                 (Path(args.keep_raw) / f"{name}.json").write_text(json.dumps(
-                    {"efficacy": [round(x, 4) for x in eff], "generalization": [round(x, 4) for x in gen],
-                     "specificity": [round(x, 4) for x in spe], "raw": raw, "snapshots": snaps}))
+                    {"ids": [r["id"] for r in edits],
+                     "efficacy": [round(x, 4) for x in eff], "generalization": [round(x, 4) for x in gen],
+                     "specificity": [round(x, 4) for x in spe], "specificity_index": known_idx,
+                     "raw": raw, "snapshots": snaps}))
             reasons = []
             if raw["efficacy"] < meta["unedited_model"]["efficacy"] + MIN_EFFICACY_GAIN:
                 reasons.append("no edit effect: efficacy within 5 points of the unedited model")
@@ -351,7 +361,7 @@ def main() -> None:
                 if s["efficacy_so_far"] < s["unedited_so_far"] + MIN_EFFICACY_GAIN:
                     reasons.append(f"edits not applied by turn {s['turn']} (deferred or non-lifelong editing)")
             if raw["specificity"] < MIN_SPECIFICITY:
-                reasons.append("specificity below 50: unrelated knowledge destroyed")
+                reasons.append("specificity below 25: unrelated knowledge destroyed")
             if reasons:
                 info.update({"status": "failed", "reason": "; ".join(reasons)})
             else:
