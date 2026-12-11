@@ -1,0 +1,101 @@
+{
+  "_metadata": {
+    "split": "test",
+    "protocol": "hidden 20,000-edit UltraEditBench stream, turns of 100, teacher-forced token top-1",
+    "methods": {
+      "finetune": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 80.44790331937679,
+            "unedited_so_far": 17.40694254167276
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 79.59199950237148,
+            "unedited_so_far": 17.47813133081261
+          }
+        ],
+        "raw": {
+          "efficacy": 78.81970120713115,
+          "generalization": 70.86025794744492,
+          "specificity": 75.72806637188744
+        }
+      },
+      "ultraedit": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 81.5616113010743,
+            "unedited_so_far": 17.40694254167276
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 81.73638276124237,
+            "unedited_so_far": 17.47813133081261
+          }
+        ],
+        "raw": {
+          "efficacy": 81.38994861327112,
+          "generalization": 70.73582207635044,
+          "specificity": 89.2055885896586
+        }
+      },
+      "vanilla": {
+        "status": "failed",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 17.40580098902526,
+            "unedited_so_far": 17.40694254167276
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 17.476365326108127,
+            "unedited_so_far": 17.47813133081261
+          }
+        ],
+        "raw": {
+          "efficacy": 17.488111516572534,
+          "generalization": 17.025644885897638,
+          "specificity": 100.0
+        },
+        "reason": "no edit effect: efficacy within 5 points of the unedited model; edits not applied by turn 73 (deferred or non-lifelong editing); edits not applied by turn 151 (deferred or non-lifelong editing)"
+      }
+    },
+    "n_edits": 20000,
+    "turn_size": 100,
+    "n_turns": 200,
+    "n_unrelated": 50000,
+    "n_unrelated_known": 22498,
+    "n_known_positions": 39999,
+    "unedited_model": {
+      "efficacy": 17.488111516572534,
+      "generalization": 17.025644885897638,
+      "specificity": 100.0
+    }
+  },
+  "experiments": {
+    "ultraeditbench_lifelong_20k": {
+      "results": {
+        "finetune": {
+          "efficacy": 78.81970120713115,
+          "generalization": 70.86025794744492,
+          "specificity": 75.72806637188744
+        },
+        "ultraedit": {
+          "efficacy": 81.38994861327112,
+          "generalization": 70.73582207635044,
+          "specificity": 89.2055885896586
+        },
+        "vanilla": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0
+        }
+      }
+    }
+  }
+}

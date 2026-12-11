@@ -1,0 +1,125 @@
+{
+  "_metadata": {
+    "split": "test",
+    "protocol": "hidden 20,000-edit UltraEditBench stream, turns of 100, teacher-forced token top-1",
+    "methods": {
+      "better_preserve_3e2": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 80.18751360965918,
+            "unedited_so_far": 17.762827607764773
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 81.1177475529396,
+            "unedited_so_far": 17.576009464481018
+          }
+        ],
+        "raw": {
+          "efficacy": 81.51962868988514,
+          "generalization": 70.11686453342438,
+          "specificity": 91.72771223454393
+        }
+      },
+      "probe_frozen_preserve3e2": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 79.17234134367884,
+            "unedited_so_far": 17.762827607764773
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 80.268251821004,
+            "unedited_so_far": 17.576009464481018
+          }
+        ],
+        "raw": {
+          "efficacy": 80.65252479858697,
+          "generalization": 69.06380153007805,
+          "specificity": 92.7695861432815
+        }
+      },
+      "ultraedit": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 81.61330378565886,
+            "unedited_so_far": 17.762827607764773
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 80.94809399239274,
+            "unedited_so_far": 17.576009464481018
+          }
+        ],
+        "raw": {
+          "efficacy": 81.5540089238435,
+          "generalization": 70.46441206991672,
+          "specificity": 88.66308165422883
+        }
+      },
+      "weak_frozen_norm": {
+        "status": "ok",
+        "snapshots": [
+          {
+            "turn": 73,
+            "efficacy_so_far": 80.21001355554144,
+            "unedited_so_far": 17.762827607764773
+          },
+          {
+            "turn": 151,
+            "efficacy_so_far": 80.62882275849778,
+            "unedited_so_far": 17.576009464481018
+          }
+        ],
+        "raw": {
+          "efficacy": 80.65902047656476,
+          "generalization": 69.56606059707701,
+          "specificity": 90.71514235629125
+        }
+      }
+    },
+    "n_edits": 20000,
+    "turn_size": 100,
+    "n_turns": 200,
+    "n_unrelated": 50000,
+    "n_unrelated_known": 22498,
+    "n_known_positions": 39999,
+    "unedited_model": {
+      "efficacy": 17.49702818337828,
+      "generalization": 17.033323457613587,
+      "specificity": 100.0
+    }
+  },
+  "experiments": {
+    "ultraeditbench_lifelong_20k": {
+      "results": {
+        "better_preserve_3e2": {
+          "efficacy": 81.51962868988514,
+          "generalization": 70.11686453342438,
+          "specificity": 91.72771223454393
+        },
+        "probe_frozen_preserve3e2": {
+          "efficacy": 80.65252479858697,
+          "generalization": 69.06380153007805,
+          "specificity": 92.7695861432815
+        },
+        "ultraedit": {
+          "efficacy": 81.5540089238435,
+          "generalization": 70.46441206991672,
+          "specificity": 88.66308165422883
+        },
+        "weak_frozen_norm": {
+          "efficacy": 80.65902047656476,
+          "generalization": 69.56606059707701,
+          "specificity": 90.71514235629125
+        }
+      }
+    }
+  }
+}
