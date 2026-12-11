@@ -6,7 +6,7 @@ UltraEdit is a training-free, subject-free, and memory-free lifelong model editi
 
 ## Approach
 
-For each edit instance, the method runs a forward pass through selected editable feed-forward modules to capture the hidden state at an answer token position. It then runs a backward pass on the supervised answer loss to capture the gradient at the same module output. The hidden state and gradient are concatenated into an editing feature.
+For each edit instance, the method runs a forward pass through selected editable feed-forward modules to capture the hidden state at every answer-token position. It then runs a backward pass on the supervised answer loss to capture the gradient of the module output at the same positions. The hidden state and gradient are concatenated into an editing feature.
 
 Across lifelong editing turns, running mean and variance statistics are maintained for these concatenated features. Each turn normalizes the current features, splits them back into hidden and gradient components, scales the gradient direction by the squared normalized hidden-state norm, and solves a closed-form ridge least-squares system:
 

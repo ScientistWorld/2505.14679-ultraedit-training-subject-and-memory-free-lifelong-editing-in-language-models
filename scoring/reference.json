@@ -1,7 +1,7 @@
 {
   "experiments": {
     "ultraeditbench_lifelong_20k": {
-      "description": "Lifelong editing of Qwen2.5-1.5B-Instruct with 20,000 UltraEditBench edits in turns of 100 (the paper's edit count and turn size; the model is scaled down from the paper's 7B+ backbones). The method is run by the evaluator on a hidden stream and its returned weight delta is scored with teacher-forced token-level top-1 accuracy, the paper's protocol. Specificity is measured as agreement with the unedited model on unrelated probes (the paper compares to the unrelated gold answer; see _paper_reported), so paper specificity values are not on this scale.",
+      "description": "Lifelong editing of Qwen2.5-1.5B-Instruct with 20,000 UltraEditBench edits in turns of 100 (the paper's edit count and turn size; the backbone is scaled down from the paper's 7B+ models). The evaluator runs each editor on a hidden stream, builds base + returned weight delta itself and scores it with teacher-forced token-level top-1 accuracy, the paper's metric. Generalization uses hidden paraphrases generated inside eval/test/ (the public rephrases are visible to editors). Specificity is retention of the unrelated-probe answer tokens the unedited model gets right (the paper reports absolute accuracy against the unrelated gold answer; see _paper_reported), so paper specificity values are not on this scale. The `ultraedit` entry under results is the paper's Mistral-7B-v0.3 UltraEditBench row (Table 3), kept unchanged.",
       "weight": 1.0,
       "primary_metric": "efficacy",
       "metrics": {
@@ -13,7 +13,7 @@
         "generalization": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "The same on hidden paraphrases of the edit prompts."
+          "description": "The same on hidden paraphrases of the edit prompts (generated inside eval/test/, not the public rephrase_prompt)."
         },
         "specificity": {
           "higher_is_better": true,
@@ -35,7 +35,7 @@
         }
       },
       "_paper_reported": {
-        "_note": "Paper Table 3 (UltraEditBench, 20K edits, turns of 100) and Table 5 (pre-edit). Values unchanged from the paper. Specificity there is accuracy against the unrelated gold answer, a different quantity from this gym's agreement-based specificity; vanilla and FT are listed here only, because a run that does not edit (or collapses) is recorded by this gym as failed (worst values).",
+        "_note": "Paper Table 3 (UltraEditBench, 20K edits, turns of 100) and Table 5 (pre-edit). Values unchanged from the paper. Specificity there is accuracy against the unrelated gold answer, a different quantity from this gym's retention-based specificity; vanilla and FT are listed here only, because a run that does not edit (or collapses) is recorded by this gym as failed (worst values).",
         "mistral_7b_v0.3": {
           "ultraedit": {
             "efficacy": 83.71,

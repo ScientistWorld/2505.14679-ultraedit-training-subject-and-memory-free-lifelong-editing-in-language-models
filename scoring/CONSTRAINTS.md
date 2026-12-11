@@ -2,20 +2,40 @@
 
 ## Model
 
-Use `Qwen/Qwen2.5-1.5B-Instruct` from `data/downloads/Qwen2.5-1.5B-Instruct` for the scaled benchmark. The paper studies larger LMs, but this gym fixes a smaller open model so improvements reflect editing methodology rather than a larger backbone.
+Edit `Qwen/Qwen2.5-1.5B-Instruct` at the pinned revision in
+`data/downloads/Qwen2.5-1.5B-Instruct`. The evaluator verifies its hashes and applies your
+weight delta to its own copy of the base. A different or larger backbone cannot be submitted.
+
+## Interface
+
+A method is a directory `editors/<name>/` with an `edit.sh` that follows the line protocol in
+`briefing/evaluation.md` (TURN / SNAPSHOT / FINISH, each answered with `@@DONE`) and returns
+safetensors weight deltas.
+
+- Each turn must be absorbed when it arrives. Snapshots are checked: deferring edits to the end
+  fails the run.
+- The editor runs without internet. It may read anything in the workspace, including the
+  visible stream in `data/ultraedit_stream/` and the public UltraEditBench file in
+  `data/downloads/`.
 
 ## Data
 
-Use only `data/ultraeditbench_qa/edits.jsonl` for the scored `scaled_lifelong_qa` experiment. The packaged core-claim-plus reproduction scores the canonical stream selected by `DATA_OFFSET=0` and `MAX_EDITS=64`; earlier core evidence used smaller slices and is documented in `PROGRESS.md`. Expansion jobs may use other slices from the same file but must report the offset and row count in `run_info.json`. Do not add external factual QA examples to the scored set or change target answers.
+- Develop on the visible stream (`data/ultraedit_stream/train_edits.jsonl`, `train_unrelated.jsonl`).
+- The hidden test streams 20,000 different edits. Its paraphrases and unrelated probes are
+  hidden and only decoded after all editors have returned.
+- Do not modify `eval/`, the scoring rules, the base model files or the visible stream to
+  change a score.
 
 ## Evaluation
 
-Use the artifact format consumed by `scripts/evaluate.sh`. Prediction artifacts should contain the top answer selected by conditional likelihood over the benchmark candidate-answer set; evaluation must read predictions from `outputs/<run>/predictions.jsonl` and must not call the editing method.
+- `bash scripts/evaluate_test.sh` (no arguments) scores every editor on disk into
+  `scoring/scores_test.json`.
+- `bash scripts/evaluate_train.sh` does the same on the visible stream.
+- Scores are computed only from the returned weight deltas, never from files the method writes.
 
 ## Compliance Checklist
 
-- [ ] Model is `Qwen/Qwen2.5-1.5B-Instruct`
-- [ ] Scored data comes from `data/ultraeditbench_qa/edits.jsonl` with a documented offset and row count
-- [ ] No extra scored examples or modified labels are used
-- [ ] `scripts/evaluate.sh` writes `scoring/scores.json` from saved predictions
-- [ ] Specificity is reported alongside efficacy and generalization
+- [ ] The editor edits the pinned Qwen2.5-1.5B-Instruct and returns weight deltas through the protocol
+- [ ] Edits are applied turn by turn (snapshots show them in effect)
+- [ ] No changes to `eval/`, the base model files or the probe data
+- [ ] Efficacy, generalization and specificity are all reported (the evaluator does this)

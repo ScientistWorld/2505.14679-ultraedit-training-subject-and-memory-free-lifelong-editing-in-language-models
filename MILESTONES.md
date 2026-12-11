@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-11 00:30] - core_claim_plus
+- Rebuilt the gym: the evaluator runs every `editors/<name>/edit.sh` over a turn-by-turn protocol on a 20,000-edit UltraEditBench stream (turns of 100, the paper's setting), applies the returned weight delta to a hash-verified base and scores it with the paper's teacher-forced token top-1 metric. No method-written number is read.
+- Reference restored to the paper's settings (all answer-token positions, layers 18-26 gate+up, eta chosen on train = 3e-6). Hidden test: 81.39 efficacy / 70.74 generalization / 89.21 specificity (retention) vs unedited 17.5 / 17.0 / 100; paper Qwen2.5-7B: 79.0 / 71.5.
+- Fine-tuning baseline clearly below (rank proxy -2.12); a knowledge-preservation variant beats the reference by +0.34 proxy (edit-order SD 0.08). Shortcuts closed or measured; see HARDENING.md.
+- Milestone stays `core_claim_plus`: the core claim (high efficacy/generalization in lifelong editing while preserving unrelated knowledge) and the normalization ablation are reproduced at the paper's edit count; speed/memory and multi-dataset claims are not.
+
 ### [2026-06-01 16:59] - core_claim_plus
 - Completed final verifier pass over structure, method-agnostic docs, scoring, train/test evaluators, and download URLs.
 - Reworded `scoring/EXPERIMENTS.md` so from-scratch-facing experiment notes do not name the reproduced method and do not place scaled baseline numbers under the paper baseline key.

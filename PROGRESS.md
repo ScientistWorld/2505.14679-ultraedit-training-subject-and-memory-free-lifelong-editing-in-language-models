@@ -1,5 +1,21 @@
 # Progress
 
+## Current state (hardening iteration, 2026-12)
+
+The gym was rebuilt. Read `HARDENING.md` first; everything below the "History" heading describes
+the retired 64-edit, prediction-file gym and its numbers no longer apply.
+
+- Task: lifelong editing of Qwen2.5-1.5B-Instruct with 20,000 UltraEditBench edits in turns of 100.
+- Methods are editors (`editors/<name>/edit.sh`) driven by the evaluator; scores come only from the
+  returned weight delta (`briefing/evaluation.md`).
+- Reference (`editors/ultraedit`, `method/ultraedit.py`): paper settings (all answer tokens,
+  layers 18-26 gate+up, lifelong normalization, ridge solve), eta 3e-6 chosen on train.
+  Hidden test 81.39 / 70.74 / 89.21; train 81.79 / 73.96 / 88.50.
+- Baselines: `vanilla` (fails: no edit effect), `finetune` (test 78.82 / 70.86 / 75.73).
+
+## History
+
+
 ## What Works
 
 Implemented a scaled UltraEdit reproduction environment. The method code follows the paper's core computation: forward hooks capture module hidden states, backward hooks capture answer-loss gradients, concatenated features update running normalization statistics, normalized features form a norm-scaled target direction, and a closed-form ridge update is applied to editable module weights.
