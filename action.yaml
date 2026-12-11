@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening verification v3: token-level known-position retention specificity (exact-match subset was ~55 probes), eta grid 3e-7..3e-5, FT baselines, 60K-edit scale probe, test variants+shortcuts+seeds, final reference scoring alone"
+notes: "Hardening verification v4: generated paraphrase probes (closes public-rephrase lookup), exact-100 unedited specificity, rerun train selection + test variants/shortcuts/seeds/FT, final reference scoring alone"

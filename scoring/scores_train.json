@@ -8,19 +8,19 @@
         "snapshots": [
           {
             "turn": 50,
-            "efficacy_so_far": 80.02830083608627,
-            "unedited_so_far": 18.61499339878559
+            "efficacy_so_far": 80.13666187733412,
+            "unedited_so_far": 17.64156254827976
           },
           {
             "turn": 150,
-            "efficacy_so_far": 77.27933822457989,
-            "unedited_so_far": 18.510429118722676
+            "efficacy_so_far": 79.413902541399,
+            "unedited_so_far": 17.76826930637161
           }
         ],
         "raw": {
-          "efficacy": 77.22692276440561,
-          "generalization": 71.25788865104317,
-          "specificity": 74.52619958719129
+          "efficacy": 79.1112744640559,
+          "generalization": 72.4141966104135,
+          "specificity": 75.14883216963796
         }
       },
       "ultraedit": {
@@ -28,19 +28,19 @@
         "snapshots": [
           {
             "turn": 50,
-            "efficacy_so_far": 79.70297108501195,
-            "unedited_so_far": 18.61499339878559
+            "efficacy_so_far": 80.7526246020198,
+            "unedited_so_far": 17.64156254827976
           },
           {
             "turn": 150,
-            "efficacy_so_far": 80.29674181014299,
-            "unedited_so_far": 18.510429118722676
+            "efficacy_so_far": 81.95816284557183,
+            "unedited_so_far": 17.76826930637161
           }
         ],
         "raw": {
-          "efficacy": 80.90554388381541,
-          "generalization": 75.12487259842456,
-          "specificity": 88.30692116752166
+          "efficacy": 81.78825780667364,
+          "generalization": 73.96098432257772,
+          "specificity": 88.50049780557245
         }
       },
       "vanilla": {
@@ -48,19 +48,19 @@
         "snapshots": [
           {
             "turn": 50,
-            "efficacy_so_far": 18.623993398845197,
-            "unedited_so_far": 18.61499339878559
+            "efficacy_so_far": 17.65458635777235,
+            "unedited_so_far": 17.64156254827976
           },
           {
             "turn": 150,
-            "efficacy_so_far": 18.50626245205601,
-            "unedited_so_far": 18.510429118722676
+            "efficacy_so_far": 17.762713750749825,
+            "unedited_so_far": 17.76826930637161
           }
         ],
         "raw": {
-          "efficacy": 18.542211079895495,
-          "generalization": 18.589632572084664,
-          "specificity": 99.98670684154555
+          "efficacy": 17.709919221252203,
+          "generalization": 17.392845688760282,
+          "specificity": 100.0
         },
         "reason": "no edit effect: efficacy within 5 points of the unedited model; edits not applied by turn 50 (deferred or non-lifelong editing); edits not applied by turn 150 (deferred or non-lifelong editing)"
       }
@@ -70,11 +70,11 @@
     "n_turns": 200,
     "max_edits": 20000,
     "n_unrelated": 50000,
-    "n_unrelated_known": 22568,
-    "n_known_positions": 40064,
+    "n_unrelated_known": 22564,
+    "n_known_positions": 40062,
     "unedited_model": {
-      "efficacy": 18.542211079895495,
-      "generalization": 18.589632572084664,
+      "efficacy": 17.709919221252203,
+      "generalization": 17.392845688760282,
       "specificity": 100.0
     }
   },
@@ -82,14 +82,14 @@
     "ultraeditbench_lifelong_20k": {
       "results": {
         "finetune": {
-          "efficacy": 77.22692276440561,
-          "generalization": 71.25788865104317,
-          "specificity": 74.52619958719129
+          "efficacy": 79.1112744640559,
+          "generalization": 72.4141966104135,
+          "specificity": 75.14883216963796
         },
         "ultraedit": {
-          "efficacy": 80.90554388381541,
-          "generalization": 75.12487259842456,
-          "specificity": 88.30692116752166
+          "efficacy": 81.78825780667364,
+          "generalization": 73.96098432257772,
+          "specificity": 88.50049780557245
         },
         "vanilla": {
           "efficacy": 0.0,
