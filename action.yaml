@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening verification v4: generated paraphrase probes (closes public-rephrase lookup), exact-100 unedited specificity, rerun train selection + test variants/shortcuts/seeds/FT, final reference scoring alone"
+notes: "Hardening done (see HARDENING.md). Evaluator runs every editors/<name>/edit.sh over a turn-by-turn protocol on a hidden 20K-edit UltraEditBench stream (turns of 100), scores only the returned weight delta with the paper's teacher-forced token top-1 metric; specificity = retention of known unrelated answer tokens (unedited = 100); hidden generated paraphrases; snapshots enforce lifelong editing; failures -> 0 everywhere. Reference (paper settings, eta 3e-6 chosen on train) test 81.39/70.74/89.21 vs unedited 17.5/17.0/100; FT baseline below (proxy -2.12); better variant +0.34 proxy vs edit-order SD 0.08; shortcuts closed or measured (para lookup now -0.02). scores_*.json regenerated from reference runs alone; validate.py passes."
